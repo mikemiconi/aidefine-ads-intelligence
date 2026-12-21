@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="{{lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#070e22">
+<meta name="description" content="{{description}}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{{title}} · AiDefine">
+<meta property="og:description" content="{{description}}">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>{{title}} · AiDefine Ads Intelligence</title>
+<link rel="icon" type="image/svg+xml" href="assets/aidefine.svg">
+<link rel="alternate" hreflang="it" href="index.html">
+<link rel="alternate" hreflang="en" href="en.html">
+<link rel="preload" href="assets/montserrat.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/site.js" defer></script>
+</head>
+<body data-ok="{{correct}}" data-review="{{review}}">
+<a href="#demo" class="skip">{{skip}}</a>
+<div class="cosmos">
+<header class="wide">
+  <a class="brand" href="#home" aria-label="AiDefine"><img src="assets/aidefine.svg" alt="AiDefine" width="154" height="45"></a>
+  <nav aria-label="{{nav}}"><a href="#demo">{{lab}}</a><a href="#install">{{install}}</a><a href="#book">{{book}}</a><a class="language" lang="{{otherlang}}" href="{{otherpage}}">{{other}}</a></nav>
+</header>
+<div id="home" role="region" aria-label="AiDefine Ads Intelligence">
+<section class="hero wide">
+  <div class="universe" aria-hidden="true">
+    <i class="orbit o1"></i><i class="orbit o2"></i><i class="orbit o3"></i>
+    <img class="mainplanet" src="assets/Growth_Systems.webp" width="1100" height="1100" alt="" fetchpriority="high">
+    <img class="moon" src="assets/Company_Brain.webp" width="1100" height="1100" alt="">
+  </div>
+  <div class="intro">
+    <p class="product"><span class="marker"></span>AiDefine Ads Intelligence</p>
+    <h1><span>{{h1}}</span><br>{{h2}} {{h3}}</h1>
+    <p class="lead">{{lead}}</p>
+    <div class="actions">
+      <a class="button primary" href="downloads/ads-decision.zip" download>{{download}} <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg></a>
+      <a class="button secondary" href="#demo">{{try}} <span aria-hidden="true">↓</span></a>
+    </div>
+    <p class="fine">{{fine}}</p>
+  </div>
+</section>
+</div></div>
+<main>
+<section class="lab wide" id="demo">
+  <div class="heading"><div><p class="kicker">Ads Field Lab</p><h2>{{demoTitle}}</h2></div>
+  <a class="textlink" href="downloads/report-{{lang}}.pdf">{{report}} <span aria-hidden="true">↗</span></a></div>
+  <p class="rules">{{rules}}</p>
+  <noscript><p>{{noScript}} <a href="downloads/workbook-{{lang}}.pdf">{{workbook}}</a></p></noscript>
+  <div class="exercises">{{exercises}}</div>
+  <div class="under"><span>{{simulated}}</span><a class="textlink" href="downloads/workbook-{{lang}}.pdf" download>{{workbook}} <span aria-hidden="true">↓</span></a></div>
+</section>
+<section class="start" id="install">
+ <div class="wide split">
+  <div><p class="kicker">{{install}}</p><h2>{{steps}}</h2><p>{{prepare}}</p>
+  <a class="button primary" href="downloads/ads-decision.zip" download>{{download}} <span aria-hidden="true">↓</span></a></div>
+  <div class="guide">
+   <h3>Codex</h3>
+   <ol><li>{{step1}} <code>.agents/skills/ads-decision/SKILL.md</code></li><li>{{step2}}</li></ol>
+   <div class="copyline"><code>$ads-decision start</code><button class="copy" type="button" data-done="{{copied}}" data-help="{{copyhelp}}">{{copy}}</button></div>
+   <div role="status" id="copymsg"></div>
+   <details><summary>{{check}}</summary><p>{{verify}}</p><code>python3 -B scripts/analyze.py doctor</code></details>
+   <details><summary>{{chat}}</summary><p>{{chatsteps}}</p><a class="textlink" rel="noreferrer" href="https://help.openai.com/en/articles/20001066-skills-in-chatgpt">{{guide}} ↗</a></details>
+   <details><summary>{{privacy}}</summary><p>{{privacytext}}</p></details>
+  </div>
+ </div>
+</section>
+<section class="book wide" id="book">
+ <img src="assets/book.jpg" loading="lazy" alt="{{cover}}" width="160" height="256">
+ <div><p class="kicker">{{manual}}</p><h2>ChatGPT Ads</h2><p class="bookname">Dalle conversazioni ai clienti</p><p>{{booktext}}</p><a class="textlink" rel="noreferrer" href="https://www.amazon.it/dp/B0HKJSNCQY">{{more}} ↗</a></div>
+</section>
+</main>
+<footer><div class="wide">
+ <div><strong>AiDefine Ads Intelligence</strong> <span>v{{version}}</span><p>{{independent}}</p></div>
+ <div class="resources"><a href="downloads/aidefine-ads-intelligence.zip" download>{{source}} ↓</a><a href="https://github.com/mikemiconi/aidefine-ads-intelligence" rel="noreferrer">GitHub ↗</a><a href="downloads/SHA256SUMS">SHA-256</a><a href="LICENSE.txt">MIT</a><a href="NOTICE.txt">{{rights}}</a><a href="assets/OFL.txt">Montserrat</a><a href="downloads/bitstream-vera-license.txt">Bitstream Vera</a></div>
+</div></footer>
+</body></html>

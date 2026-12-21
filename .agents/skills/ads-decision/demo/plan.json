@@ -1,0 +1,42 @@
+{
+  "tenant_id": "demo",
+  "synthetic_only": true,
+  "mode": "PREPARE",
+  "profile": "forecast",
+  "language": "en",
+  "as_of": "2026-11-12",
+  "period": "week",
+  "simulation": {
+    "fixed_total": 500,
+    "max_loss": 50,
+    "target_cpa": 15,
+    "target_roas": 2,
+    "elasticities": [
+      0.5,
+      0.8,
+      1
+    ],
+    "channels": [
+      {
+        "name": "A",
+        "current": 200,
+        "proposed": 250,
+        "min": 150,
+        "max": 260,
+        "conversions": 12,
+        "conversion_value": 620,
+        "currency": "EUR"
+      },
+      {
+        "name": "B",
+        "current": 300,
+        "proposed": 250,
+        "min": 200,
+        "max": 320,
+        "conversions": 18,
+        "conversion_value": 910,
+        "currency": "EUR"
+      }
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "tenant_id": "demo",
+  "synthetic_only": true,
+  "language": "it",
+  "as_of": "2026-11-12",
+  "policy": {
+    "expected_event": "registration",
+    "target_cpa": 12,
+    "min_conversions": 8,
+    "test_cap": 30,
+    "max_loss": 20
+  }
+}

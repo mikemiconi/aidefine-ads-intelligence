@@ -1,0 +1,840 @@
+{
+  "validation": {
+    "tenant_id": "demo",
+    "checked_at": "2026-12-21T13:42:42+00:00",
+    "received": 63,
+    "accepted": 63,
+    "duplicate_rows_removed": 0,
+    "missing_fields": {
+      "campaign_id": 0,
+      "source_platform": 0,
+      "account_id": 0,
+      "date": 0,
+      "spend": 0,
+      "event_verified": 0,
+      "conversions": 0,
+      "collection_timestamp": 0,
+      "currency": 0,
+      "timezone": 0,
+      "attribution_window": 0,
+      "attribution_model": 0,
+      "conversion_definition": 0,
+      "conversion_origin": 0,
+      "provenance": 0
+    },
+    "warnings": [],
+    "ignored_columns": 0,
+    "errors": [],
+    "valid": true
+  },
+  "mode": "PREPARE",
+  "groups": [
+    {
+      "totals": {
+        "account_id": "acct0",
+        "campaign_id": "S01",
+        "campaign_name": "Atlante",
+        "source_platform": "chatgpt",
+        "industry": "training",
+        "objective": "registration",
+        "conversion_definition": "registration",
+        "event_name": "registration",
+        "attribution_model": "last_click",
+        "attribution_window": "7d_click",
+        "timezone": "Europe/Rome",
+        "currency": "EUR",
+        "data_source": "artificial_fixture",
+        "provenance": "synthetic",
+        "country": "it",
+        "funnel_stage": "lower",
+        "conversion_origin": "platform",
+        "reporting_status": "final",
+        "event_verified": true,
+        "spend": "5163",
+        "impressions": "378000",
+        "clicks": "9667",
+        "sessions": "6930",
+        "conversions": "1143",
+        "crm_conversions": "819",
+        "conversion_value": "34290",
+        "revenue": "36576",
+        "tenant_id": "demo",
+        "reach": null,
+        "n_rows": 63,
+        "period": [
+          "2026-08-30",
+          "2026-10-31"
+        ],
+        "observed_days": 63
+      },
+      "kpis": {
+        "cpm": {
+          "value": "13.65873015873015873015873016",
+          "numerator": "5163",
+          "denominator": "378000",
+          "definition": "cpm (spend * 1000 / impressions)",
+          "factor": 1000,
+          "formula": "spend * 1000 / impressions",
+          "unit": "EUR",
+          "source": "artificial_fixture",
+          "confidence": "observed",
+          "reason": null
+        },
+        "cpc": {
+          "value": "0.5340850315506361849591393400",
+          "numerator": "5163",
+          "denominator": "9667",
+          "definition": "cpc (spend * 1 / clicks)",
+          "factor": 1,
+          "formula": "spend * 1 / clicks",
+          "unit": "EUR",
+          "source": "artificial_fixture",
+          "confidence": "observed",
+          "reason": null
+        },
+        "ctr": {
+          "value": "2.557407407407407407407407407",
+          "numerator": "9667",
+          "denominator": "378000",
+          "definition": "ctr (clicks * 100 / impressions)",
+          "factor": 100,
+          "formula": "clicks * 100 / impressions",
+          "unit": "%",
+          "source": "artificial_fixture",
+          "confidence": "observed",
+          "reason": null
+        },
+        "link_ctr": {
+          "value": null,
+          "numerator": null,
+          "denominator": "378000",
+          "definition": "link ctr (link_clicks * 100 / impressions)",
+          "factor": 100,
+          "formula": "link_clicks * 100 / impressions",
+          "unit": "%",
+          "source": "artificial_fixture",
+          "confidence": "unavailable",
+          "reason": "missing link_clicks"
+        },
+        "cpa": {
+          "value": "4.517060367454068241469816273",
+          "numerator": "5163",
+          "denominator": "1143",
+          "definition": "cpa (spend * 1 / conversions)",
+          "factor": 1,
+          "formula": "spend * 1 / conversions",
+          "unit": "EUR",
+          "source": "artificial_fixture",
+          "confidence": "observed",
+          "reason": null
+        },
+        "cpl": {
+          "value": null,
+          "numerator": "5163",
+          "denominator": null,
+          "definition": "cpl (spend * 1 / leads)",
+          "factor": 1,
+          "formula": "spend * 1 / leads",
+          "unit": "EUR",
+          "source": "artificial_fixture",
+          "confidence": "unavailable",
+          "reason": "missing leads"
+        },
+        "cost_qualified_lead": {
+          "value": null,
+          "numerator": "5163",
+          "denominator": null,
+          "definition": "cost qualified lead (spend * 1 / qualified_leads)",
+          "factor": 1,
+          "formula": "spend * 1 / qualified_leads",
+          "unit": "EUR",
+          "source": "artificial_fixture",
+          "confidence": "unavailable",
+          "reason": "missing qualified_leads"
+        },
+        "cost_registration": {
+          "value": null,
+          "numerator": "5163",
+          "denominator": null,
+          "definition": "cost registration (spend * 1 / registrations)",
+          "factor": 1,
+          "formula": "spend * 1 / registrations",
+          "unit": "EUR",
+          "source": "artificial_fixture",
+          "confidence": "unavailable",
+          "reason": "missing registrations"
+        },
+        "cvr": {
+          "value": "11.82373021619944139857246302",
+          "numerator": "1143",
+          "denominator": "9667",
+          "definition": "cvr (conversions * 100 / clicks)",
+          "factor": 100,
+          "formula": "conversions * 100 / clicks",
+          "unit": "%",
+          "source": "artificial_fixture",
+          "confidence": "observed",
+          "reason": null
+        },
+        "roas": {
+          "value": "6.641487507263219058686809994",
+          "numerator": "34290",
+          "denominator": "5163",
+          "definition": "roas (conversion_value * 1 / spend)",
+          "factor": 1,
+          "formula": "conversion_value * 1 / spend",
+          "unit": "x",
+          "source": "artificial_fixture",
+          "confidence": "observed",
+          "reason": null
+        },
+        "mer": {
+          "value": null,
+          "numerator": "36576",
+          "denominator": null,
+          "definition": "mer (revenue * 1 / marketing_spend)",
+          "factor": 1,
+          "formula": "revenue * 1 / marketing_spend",
+          "unit": "x",
+          "source": "artificial_fixture",
+          "confidence": "unavailable",
+          "reason": "missing marketing_spend"
+        },
+        "cac": {
+          "value": null,
+          "numerator": null,
+          "denominator": null,
+          "definition": "cac (acquisition_spend * 1 / new_customers)",
+          "factor": 1,
+          "formula": "acquisition_spend * 1 / new_customers",
+          "unit": "EUR",
+          "source": "artificial_fixture",
+          "confidence": "unavailable",
+          "reason": "missing acquisition_spend, new_customers"
+        },
+        "ltv_cac": {
+          "value": null,
+          "numerator": null,
+          "denominator": null,
+          "definition": "ltv cac (lifetime_value_total * 1 / acquisition_spend)",
+          "factor": 1,
+          "formula": "lifetime_value_total * 1 / acquisition_spend",
+          "unit": "x",
+          "source": "artificial_fixture",
+          "confidence": "unavailable",
+          "reason": "missing lifetime_value_total, acquisition_spend"
+        },
+        "frequency": {
+          "value": null,
+          "numerator": "378000",
+          "denominator": null,
+          "definition": "frequency (impressions * 1 / reach)",
+          "factor": 1,
+          "formula": "impressions * 1 / reach",
+          "unit": "x",
+          "source": "artificial_fixture",
+          "confidence": "unavailable",
+          "reason": "missing reach"
+        },
+        "cost_lpv": {
+          "value": null,
+          "numerator": "5163",
+          "denominator": null,
+          "definition": "cost lpv (spend * 1 / landing_page_views)",
+          "factor": 1,
+          "formula": "spend * 1 / landing_page_views",
+          "unit": "EUR",
+          "source": "artificial_fixture",
+          "confidence": "unavailable",
+          "reason": "missing landing_page_views"
+        },
+        "cost_engaged_session": {
+          "value": null,
+          "numerator": "5163",
+          "denominator": null,
+          "definition": "cost engaged session (spend * 1 / engaged_sessions)",
+          "factor": 1,
+          "formula": "spend * 1 / engaged_sessions",
+          "unit": "EUR",
+          "source": "artificial_fixture",
+          "confidence": "unavailable",
+          "reason": "missing engaged_sessions"
+        },
+        "video_completion_rate": {
+          "value": null,
+          "numerator": null,
+          "denominator": null,
+          "definition": "video completion rate (video_completions * 100 / video_starts)",
+          "factor": 100,
+          "formula": "video_completions * 100 / video_starts",
+          "unit": "%",
+          "source": "artificial_fixture",
+          "confidence": "unavailable",
+          "reason": "missing video_completions, video_starts"
+        },
+        "click_to_view": {
+          "value": null,
+          "numerator": null,
+          "denominator": null,
+          "definition": "click to view (landing_page_views * 100 / link_clicks)",
+          "factor": 100,
+          "formula": "landing_page_views * 100 / link_clicks",
+          "unit": "%",
+          "source": "artificial_fixture",
+          "confidence": "unavailable",
+          "reason": "missing landing_page_views, link_clicks"
+        },
+        "lead_to_qualified": {
+          "value": null,
+          "numerator": null,
+          "denominator": null,
+          "definition": "lead to qualified (qualified_leads * 100 / leads)",
+          "factor": 100,
+          "formula": "qualified_leads * 100 / leads",
+          "unit": "%",
+          "source": "artificial_fixture",
+          "confidence": "unavailable",
+          "reason": "missing qualified_leads, leads"
+        },
+        "session_to_lead": {
+          "value": null,
+          "numerator": null,
+          "denominator": "6930",
+          "definition": "session to lead (leads * 100 / sessions)",
+          "factor": 100,
+          "formula": "leads * 100 / sessions",
+          "unit": "%",
+          "source": "artificial_fixture",
+          "confidence": "unavailable",
+          "reason": "missing leads"
+        },
+        "session_to_purchase": {
+          "value": null,
+          "numerator": null,
+          "denominator": "6930",
+          "definition": "session to purchase (purchases * 100 / sessions)",
+          "factor": 100,
+          "formula": "purchases * 100 / sessions",
+          "unit": "%",
+          "source": "artificial_fixture",
+          "confidence": "unavailable",
+          "reason": "missing purchases"
+        },
+        "budget_utilization": {
+          "value": null,
+          "numerator": "5163",
+          "denominator": null,
+          "definition": "budget utilization (spend * 100 / budget)",
+          "factor": 100,
+          "formula": "spend * 100 / budget",
+          "unit": "%",
+          "source": "artificial_fixture",
+          "confidence": "unavailable",
+          "reason": "missing budget"
+        },
+        "budget_pacing": {
+          "value": null,
+          "numerator": "5163",
+          "denominator": null,
+          "definition": "budget pacing (spend * 100 / expected_spend)",
+          "factor": 100,
+          "formula": "spend * 100 / expected_spend",
+          "unit": "%",
+          "source": "artificial_fixture",
+          "confidence": "unavailable",
+          "reason": "missing expected_spend"
+        },
+        "contribution_margin": {
+          "value": null,
+          "numerator": null,
+          "denominator": "36576",
+          "definition": "contribution margin (pre_ad_margin * 100 / revenue)",
+          "factor": 100,
+          "formula": "pre_ad_margin * 100 / revenue",
+          "unit": "%",
+          "source": "artificial_fixture",
+          "confidence": "unavailable",
+          "reason": "missing pre_ad_margin"
+        },
+        "break_even_roas": {
+          "value": null,
+          "numerator": "36576",
+          "denominator": null,
+          "definition": "break even roas (revenue * 1 / pre_ad_margin)",
+          "factor": 1,
+          "formula": "revenue * 1 / pre_ad_margin",
+          "unit": "x",
+          "source": "artificial_fixture",
+          "confidence": "unavailable",
+          "reason": "missing pre_ad_margin"
+        },
+        "break_even_cpa": {
+          "value": null,
+          "numerator": null,
+          "denominator": null,
+          "definition": "break even cpa (pre_ad_margin * 1 / purchases)",
+          "factor": 1,
+          "formula": "pre_ad_margin * 1 / purchases",
+          "unit": "EUR",
+          "source": "artificial_fixture",
+          "confidence": "unavailable",
+          "reason": "missing pre_ad_margin, purchases"
+        },
+        "revenue_per_click": {
+          "value": "3.783593669183821247543188166",
+          "numerator": "36576",
+          "denominator": "9667",
+          "definition": "revenue per click (revenue * 1 / clicks)",
+          "factor": 1,
+          "formula": "revenue * 1 / clicks",
+          "unit": "EUR",
+          "source": "artificial_fixture",
+          "confidence": "observed",
+          "reason": null
+        }
+      },
+      "findings": [
+        {
+          "severity": "INFORMATIONAL",
+          "code": "CLICK_SESSION_GAP",
+          "evidence": {
+            "clicks": "9667",
+            "sessions": "6930"
+          },
+          "possible": "different populations, consent or latency",
+          "verify": "reconcile attribution scope",
+          "action": "retain separate totals"
+        },
+        {
+          "severity": "INFORMATIONAL",
+          "code": "CRM_GAP",
+          "evidence": {
+            "crm_conversions": "819",
+            "conversions": "1143"
+          },
+          "possible": "different populations, consent or latency",
+          "verify": "reconcile attribution scope",
+          "action": "retain separate totals"
+        },
+        {
+          "code": "EVENT_DROP",
+          "severity": "HIGH",
+          "evidence": {
+            "signal": "conversions_down",
+            "observed": "0",
+            "median": "17.5",
+            "mad": "1.5",
+            "robust_score": "-4.183300132670377739890860129",
+            "n": 8,
+            "date": "2026-10-31",
+            "hypothesis": "tracking interruption or lower demand",
+            "check": "compare like-for-like breakdowns and event logs",
+            "causal": false
+          },
+          "possible": "scope, delay or reporting gap",
+          "verify": "check receipt of attributed events and latency",
+          "action": "review before increasing"
+        }
+      ],
+      "anomalies": {
+        "status": "weekday",
+        "alerts": [
+          {
+            "signal": "conversions_down",
+            "observed": "0",
+            "median": "17.5",
+            "mad": "1.5",
+            "robust_score": "-4.183300132670377739890860129",
+            "n": 8,
+            "date": "2026-10-31",
+            "hypothesis": "tracking interruption or lower demand",
+            "check": "compare like-for-like breakdowns and event logs",
+            "causal": false
+          },
+          {
+            "signal": "roas_down",
+            "observed": "0",
+            "median": "6.5625",
+            "mad": "0.4991394148020654044750430295",
+            "robust_score": "-8.867954478851225945101103835",
+            "n": 8,
+            "date": "2026-10-31",
+            "hypothesis": "mix, delivery or measurement change",
+            "check": "compare like-for-like breakdowns and event logs",
+            "causal": false
+          }
+        ]
+      },
+      "decision": {
+        "decision": "INVESTIGATE",
+        "objective": "registration",
+        "confidence": "limited",
+        "evidence": {
+          "spend": "5163",
+          "currency": "EUR",
+          "event_name": "registration",
+          "event_verified": true,
+          "conversions": "1143",
+          "conversion_value": "34290",
+          "period": [
+            "2026-08-30",
+            "2026-10-31"
+          ],
+          "cpa": "4.517060367454068241469816273",
+          "roas": "6.641487507263219058686809994",
+          "min_conversions": null,
+          "target_cpa": null,
+          "target_roas": null
+        },
+        "data_quality": [
+          "CLICK_SESSION_GAP",
+          "CRM_GAP",
+          "EVENT_DROP"
+        ],
+        "financial_implications": {
+          "observed_spend": "5163",
+          "max_extra_proposed": "0",
+          "authorized_extra": 0
+        },
+        "recommended_action": "Reconcile scope, measurement and spend.",
+        "alternative": "Maintain spend and collect further evidence.",
+        "budget_boundary": "0",
+        "currency": "EUR",
+        "stop_conditions": [
+          "tracking_failure",
+          "cap_reached",
+          "scope_changed"
+        ],
+        "review_date": "2026-11-19",
+        "required_approval": "human_budget_owner",
+        "assumptions": [
+          "attribution_is_not_lift",
+          "policy_from_user",
+          "no_execution"
+        ],
+        "missing": [
+          "min_conversions",
+          "target_cpa_or_roas",
+          "test_cap"
+        ]
+      },
+      "benchmark": {
+        "status": "insufficient benchmark evidence",
+        "reference": null,
+        "excluded": []
+      },
+      "freshness": [
+        "CURRENT"
+      ],
+      "collections": [
+        "2026-11-12T08:00:00+00:00"
+      ],
+      "proposal": {
+        "tenant_id": "demo",
+        "mode": "PREPARE",
+        "requires_approval": true,
+        "dispatchable": false,
+        "proposal": {
+          "decision": "INVESTIGATE",
+          "objective": "registration",
+          "confidence": "limited",
+          "evidence": {
+            "spend": "5163",
+            "currency": "EUR",
+            "event_name": "registration",
+            "event_verified": true,
+            "conversions": "1143",
+            "conversion_value": "34290",
+            "period": [
+              "2026-08-30",
+              "2026-10-31"
+            ],
+            "cpa": "4.517060367454068241469816273",
+            "roas": "6.641487507263219058686809994",
+            "min_conversions": null,
+            "target_cpa": null,
+            "target_roas": null
+          },
+          "data_quality": [
+            "CLICK_SESSION_GAP",
+            "CRM_GAP",
+            "EVENT_DROP"
+          ],
+          "financial_implications": {
+            "observed_spend": "5163",
+            "max_extra_proposed": "0",
+            "authorized_extra": 0
+          },
+          "recommended_action": "Reconcile scope, measurement and spend.",
+          "alternative": "Maintain spend and collect further evidence.",
+          "budget_boundary": "0",
+          "currency": "EUR",
+          "stop_conditions": [
+            "tracking_failure",
+            "cap_reached",
+            "scope_changed"
+          ],
+          "review_date": "2026-11-19",
+          "required_approval": "human_budget_owner",
+          "assumptions": [
+            "attribution_is_not_lift",
+            "policy_from_user",
+            "no_execution"
+          ],
+          "missing": [
+            "min_conversions",
+            "target_cpa_or_roas",
+            "test_cap"
+          ]
+        },
+        "action": "review_only"
+      },
+      "forecast": {
+        "status": "baseline",
+        "method": "trailing 7-day mean, overlapping rolling origins. Empirical p90 absolute errors, ratio bounds propagated. No guaranteed coverage.",
+        "from": "2026-11-01",
+        "through": "2026-11-07",
+        "days": 7,
+        "metrics": {
+          "spend": {
+            "estimate": "573",
+            "empirical_range": [
+              "567",
+              "579"
+            ],
+            "mae": "3.2",
+            "folds": 50,
+            "benchmark_model": {
+              "model": "four matching weekdays",
+              "mae": "2.025862068965517241379310345",
+              "same_origins_baseline_mae": "3.172413793103448275862068966",
+              "folds": 29,
+              "selected": false
+            }
+          },
+          "impressions": {
+            "estimate": "42000",
+            "empirical_range": [
+              "42000",
+              "42000"
+            ],
+            "mae": "0",
+            "folds": 50,
+            "benchmark_model": {
+              "model": "four matching weekdays",
+              "mae": "0",
+              "same_origins_baseline_mae": "0",
+              "folds": 29,
+              "selected": false
+            }
+          },
+          "clicks": {
+            "estimate": "1071",
+            "empirical_range": [
+              "1064",
+              "1078"
+            ],
+            "mae": "1.84",
+            "folds": 50,
+            "benchmark_model": {
+              "model": "four matching weekdays",
+              "mae": "2.637931034482758620689655172",
+              "same_origins_baseline_mae": "1.827586206896551724137931034",
+              "folds": 29,
+              "selected": false
+            }
+          },
+          "conversions": {
+            "estimate": "111",
+            "empirical_range": [
+              "106",
+              "116"
+            ],
+            "mae": "1.96",
+            "folds": 50,
+            "benchmark_model": {
+              "model": "four matching weekdays",
+              "mae": "2.655172413793103448275862069",
+              "same_origins_baseline_mae": "2.241379310344827586206896552",
+              "folds": 29,
+              "selected": false
+            }
+          },
+          "conversion_value": {
+            "estimate": "3330",
+            "empirical_range": [
+              "3180",
+              "3480"
+            ],
+            "mae": "58.8",
+            "folds": 50,
+            "benchmark_model": {
+              "model": "four matching weekdays",
+              "mae": "79.65517241379310344827586207",
+              "same_origins_baseline_mae": "67.24137931034482758620689655",
+              "folds": 29,
+              "selected": false
+            }
+          },
+          "revenue": {
+            "estimate": "3552",
+            "empirical_range": [
+              "3392",
+              "3712"
+            ],
+            "mae": "62.72",
+            "folds": 50,
+            "benchmark_model": {
+              "model": "four matching weekdays",
+              "mae": "84.96551724137931034482758621",
+              "same_origins_baseline_mae": "71.72413793103448275862068966",
+              "folds": 29,
+              "selected": false
+            }
+          },
+          "cpa": {
+            "estimate": "5.162162162162162162162162162",
+            "empirical_range": [
+              "4.887931034482758620689655172",
+              "5.462264150943396226415094340"
+            ]
+          },
+          "roas": {
+            "estimate": "5.811518324607329842931937173",
+            "empirical_range": [
+              "5.492227979274611398963730570",
+              "6.137566137566137566137566138"
+            ]
+          }
+        }
+      },
+      "period_comparison": {
+        "comparable": true,
+        "delta": {
+          "cpm": "-0.02380952380952380952380953",
+          "cpc": "0.0025464731347084288260758849",
+          "ctr": "-0.016666666666666666666666667",
+          "link_ctr": null,
+          "cpa": "0.677787162162162162162162162",
+          "cpl": null,
+          "cost_qualified_lead": null,
+          "cost_registration": null,
+          "cvr": "-1.50969478700571137545927462",
+          "roas": "-0.878377145775945418392104639",
+          "mer": null,
+          "cac": null,
+          "ltv_cac": null,
+          "frequency": null,
+          "cost_lpv": null,
+          "cost_engaged_session": null,
+          "video_completion_rate": null,
+          "click_to_view": null,
+          "lead_to_qualified": null,
+          "session_to_lead": null,
+          "session_to_purchase": null,
+          "budget_utilization": null,
+          "budget_pacing": null,
+          "contribution_margin": null,
+          "break_even_roas": null,
+          "break_even_cpa": null,
+          "revenue_per_click": "-0.483102331841827640146967878"
+        },
+        "marginal_cpa": null,
+        "marginal_roas": null,
+        "basis": "descriptive difference, no causal estimate",
+        "periods": [
+          [
+            "2026-10-18",
+            "2026-10-24"
+          ],
+          [
+            "2026-10-25",
+            "2026-10-31"
+          ]
+        ]
+      }
+    }
+  ],
+  "as_of": "2026-11-12",
+  "language": "en",
+  "profile": "forecast",
+  "tenant_id": "demo",
+  "simulation": {
+    "type": "simulation_only",
+    "assumption": "outcome ratio = (new/current)^elasticity, 1 means linear. Constant value per event, no cross-channel attribution sum.",
+    "currency": "EUR",
+    "total": "500",
+    "increment_at_risk": "50",
+    "channels": [
+      {
+        "name": "A",
+        "current": "200",
+        "proposed": "250",
+        "outcomes": {
+          "conservative": {
+            "elasticity": "0.5",
+            "conversions": "13.41640786499873817845504201",
+            "conversion_value": "693.1810730249348058868438371",
+            "cpa": "18.63389981249824747007644724",
+            "roas": "2.772724292099739223547375348",
+            "meets_cpa": false,
+            "meets_roas": true
+          },
+          "central": {
+            "elasticity": "0.8",
+            "conversions": "14.34528749685055478571959748",
+            "conversion_value": "741.1731873372786639288458698",
+            "cpa": "17.42732587652122051088308819",
+            "roas": "2.964692749349114655715383479",
+            "meets_cpa": false,
+            "meets_roas": true
+          },
+          "optimistic": {
+            "elasticity": "1",
+            "conversions": "15.00",
+            "conversion_value": "775.00",
+            "cpa": "16.66666666666666666666666667",
+            "roas": "3.10",
+            "meets_cpa": false,
+            "meets_roas": true
+          }
+        }
+      },
+      {
+        "name": "B",
+        "current": "300",
+        "proposed": "250",
+        "outcomes": {
+          "conservative": {
+            "elasticity": "1",
+            "conversions": "15.00000000000000000000000000",
+            "conversion_value": "758.3333333333333333333333333",
+            "cpa": "16.66666666666666666666666667",
+            "roas": "3.033333333333333333333333333",
+            "meets_cpa": false,
+            "meets_roas": true
+          },
+          "central": {
+            "elasticity": "0.8",
+            "conversions": "15.55705934004972152271144264",
+            "conversion_value": "786.4957777469581436481896001",
+            "cpa": "16.06987506671045334856327098",
+            "roas": "3.145983110987832574592758400",
+            "meets_cpa": false,
+            "meets_roas": true
+          },
+          "optimistic": {
+            "elasticity": "0.5",
+            "conversions": "16.43167672515498340370909348",
+            "conversion_value": "830.7125455495019387430708372",
+            "cpa": "15.21451548625461426269360508",
+            "roas": "3.322850182198007754972283349",
+            "meets_cpa": false,
+            "meets_roas": true
+          }
+        }
+      }
+    ],
+    "authorized": false
+  }
+}

@@ -1,0 +1,9 @@
+* -text
+# Preserve the exact reviewed bytes across operating systems for release.files.
+*.py diff=python
+*.png binary
+*.jpg binary
+*.webp binary
+*.pdf binary
+*.woff2 binary
+*.xlsx binary

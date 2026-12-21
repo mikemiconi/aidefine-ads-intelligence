@@ -1,0 +1,6 @@
+table,segment,metric,unit,p25,median,p75,window,note
+1. By campaign type,All campaigns,Click-through rate,%,1.4,1.6,2.2,2025-11 to 2026-10,
+1. By campaign type,All campaigns,Conversion rate (purchases per click),%,2.7,3.5,6,2025-11 to 2026-10,
+1. By campaign type,All campaigns,ROAS (Google-reported purchase value per $1 of spend),x,3.5,6.0,8.7,2025-11 to 2026-10,
+1. By campaign type,All campaigns,Cost per click,USD,0.48,0.77,1.2,2025-11 to 2026-10,
+1. By campaign type,All campaigns,Cost per purchase,USD,13,22,34,2025-11 to 2026-10,

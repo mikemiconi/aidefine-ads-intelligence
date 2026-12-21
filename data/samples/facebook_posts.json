@@ -1,0 +1,57 @@
+[
+  {
+    "campaign_name": "UCI post row 1",
+    "source_platform": "facebook_page",
+    "data_source": "UCI 368 / Moro, Rita and Vala (2016)",
+    "provenance": "observational",
+    "impressions": 5091,
+    "reach": 2752,
+    "creative_format": "Photo",
+    "x_scope": "lifetime_post",
+    "x_paid_flag": "0"
+  },
+  {
+    "campaign_name": "UCI post row 2",
+    "source_platform": "facebook_page",
+    "data_source": "UCI 368 / Moro, Rita and Vala (2016)",
+    "provenance": "observational",
+    "impressions": 19057,
+    "reach": 10460,
+    "creative_format": "Status",
+    "x_scope": "lifetime_post",
+    "x_paid_flag": "0"
+  },
+  {
+    "campaign_name": "UCI post row 3",
+    "source_platform": "facebook_page",
+    "data_source": "UCI 368 / Moro, Rita and Vala (2016)",
+    "provenance": "observational",
+    "impressions": 4373,
+    "reach": 2413,
+    "creative_format": "Photo",
+    "x_scope": "lifetime_post",
+    "x_paid_flag": "0"
+  },
+  {
+    "campaign_name": "UCI post row 4",
+    "source_platform": "facebook_page",
+    "data_source": "UCI 368 / Moro, Rita and Vala (2016)",
+    "provenance": "observational",
+    "impressions": 87991,
+    "reach": 50128,
+    "creative_format": "Photo",
+    "x_scope": "lifetime_post",
+    "x_paid_flag": "1"
+  },
+  {
+    "campaign_name": "UCI post row 5",
+    "source_platform": "facebook_page",
+    "data_source": "UCI 368 / Moro, Rita and Vala (2016)",
+    "provenance": "observational",
+    "impressions": 13594,
+    "reach": 7244,
+    "creative_format": "Photo",
+    "x_scope": "lifetime_post",
+    "x_paid_flag": "0"
+  }
+]

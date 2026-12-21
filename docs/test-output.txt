@@ -1,0 +1,90 @@
+test_command (test_connectors.Providers.test_command) ... ok
+test_denial (test_connectors.Providers.test_denial) ... ok
+test_failures (test_connectors.Providers.test_failures) ... ok
+test_fallbacks (test_connectors.Providers.test_fallbacks) ... ok
+test_ga4 (test_connectors.Providers.test_ga4) ... ok
+test_google_cost_micros (test_connectors.Providers.test_google_cost_micros) ... ok
+test_meta (test_connectors.Providers.test_meta) ... ok
+test_openai_pages (test_connectors.Providers.test_openai_pages) ... ok
+test_openai_spend (test_connectors.Providers.test_openai_spend) ... ok
+test_pg_query (test_connectors.Providers.test_pg_query) ... ok
+test_reported_zero (test_connectors.Providers.test_reported_zero) ... ok
+test_retry (test_connectors.Providers.test_retry) ... ok
+test_sheets_and_drive (test_connectors.Providers.test_sheets_and_drive) ... ok
+test_tiktok (test_connectors.Providers.test_tiktok) ... ok
+test_above_target_is_hold_despite_volume (test_field_lab.LabTest.test_above_target_is_hold_despite_volume) ... ok
+test_bad_numeric_rejected (test_field_lab.LabTest.test_bad_numeric_rejected) ... ok
+test_cli_bad_input (test_field_lab.LabTest.test_cli_bad_input) ... ok
+test_cli_examples_exit_and_no_causality_claim (test_field_lab.LabTest.test_cli_examples_exit_and_no_causality_claim) ... ok
+test_measured_zero (test_field_lab.LabTest.test_measured_zero) ... ok
+test_missing_is_not_zero (test_field_lab.LabTest.test_missing_is_not_zero) ... ok
+test_scope_mismatch (test_field_lab.LabTest.test_scope_mismatch) ... ok
+test_small_sample_is_not_scale (test_field_lab.LabTest.test_small_sample_is_not_scale) ... ok
+test_verified_cpa_and_bounded_decision (test_field_lab.LabTest.test_verified_cpa_and_bounded_decision) ... ok
+test_wrong_event_with_numeric_count (test_field_lab.LabTest.test_wrong_event_with_numeric_count) ... ok
+test_anomalies_backtest (test_intelligence.Advanced.test_anomalies_backtest) ... ok
+test_extras (test_intelligence.Advanced.test_extras) ... ok
+test_history_priority (test_intelligence.Advanced.test_history_priority) ... ok
+test_injection (test_intelligence.Advanced.test_injection) ... ok
+test_observations (test_intelligence.Advanced.test_observations) ... ok
+test_period_profiles (test_intelligence.Advanced.test_period_profiles) ... ok
+test_profiles (test_intelligence.Advanced.test_profiles) ... ok
+test_public_evidence (test_intelligence.Advanced.test_public_evidence) ... ok
+test_read_only (test_intelligence.Advanced.test_read_only) ... ok
+test_scenario (test_intelligence.Advanced.test_scenario) ... ok
+test_scope_and_retention (test_intelligence.Advanced.test_scope_and_retention) ... ok
+test_36_campaigns (test_intelligence.Metrics.test_36_campaigns) ... ok
+test_breakdowns (test_intelligence.Metrics.test_breakdowns) ... ok
+test_compare (test_intelligence.Metrics.test_compare) ... ok
+test_decision_space (test_intelligence.Metrics.test_decision_space) ... ok
+test_math (test_intelligence.Metrics.test_math) ... ok
+test_mixed_coverage (test_intelligence.Metrics.test_mixed_coverage) ... ok
+test_reporting_scope (test_intelligence.Metrics.test_reporting_scope) ... ok
+test_split (test_intelligence.Metrics.test_split) ... ok
+test_weighted (test_intelligence.Metrics.test_weighted) ... ok
+test_duplicates (test_intelligence.Readers.test_duplicates) ... ok
+test_excel (test_intelligence.Readers.test_excel) ... ok
+test_exotic_inputs (test_intelligence.Readers.test_exotic_inputs) ... ok
+test_fx (test_intelligence.Readers.test_fx) ... ok
+test_invalid_inputs (test_intelligence.Readers.test_invalid_inputs) ... ok
+test_italian (test_intelligence.Readers.test_italian) ... ok
+test_missing_and_zero (test_intelligence.Readers.test_missing_and_zero) ... ok
+test_quarantine (test_intelligence.Readers.test_quarantine) ... ok
+test_tsv_and_nested (test_intelligence.Readers.test_tsv_and_nested) ... ok
+test_zip_attack (test_intelligence.Readers.test_zip_attack) ... ok
+test_demo_cannot_set_client_thresholds (test_release.Distribution.test_demo_cannot_set_client_thresholds) ... ok
+test_distribution_identity (test_release.Distribution.test_distribution_identity) ... ok
+test_inventory_excludes_unreviewed_content (test_release.Distribution.test_inventory_excludes_unreviewed_content) ... ok
+test_isolated_skill_and_legacy (test_release.Distribution.test_isolated_skill_and_legacy) ... ok
+test_manifest_paths (test_release.Distribution.test_manifest_paths) ... ok
+test_repeatable_no_overwrite (test_release.Distribution.test_repeatable_no_overwrite) ... ok
+test_selfcheck (test_release.Distribution.test_selfcheck) ... ok
+test_static_site (test_release.Distribution.test_static_site) ... ok
+
+----------------------------------------------------------------------
+Ran 62 tests in 1.065s
+
+OK
+Name                                Stmts   Miss Branch BrPart  Cover   Missing
+-------------------------------------------------------------------------------
+field_lab.py                           74     13     24      5    82%   29, 31, 43, 46, 111-118, 122
+src/aidefine_ads/__init__.py            1      0      0      0   100%
+src/aidefine_ads/__main__.py            2      2      0      0     0%   1-3
+src/aidefine_ads/analytics.py         133     15     74     13    86%   50, 90, 100, 150, 186, 188, 197-201, 282->281, 286->281, 295, 316, 318, 330
+src/aidefine_ads/benchmarks.py         56      8     34     10    80%   26, 34, 36, 52, 66, 71, 73, 76->75, 78->75, 81
+src/aidefine_ads/cli.py                60     12     24      5    75%   28-32, 38-46, 50, 54, 59
+src/aidefine_ads/connectors.py        216     17    116     17    90%   103, 194, 218, 254, 276, 290, 292, 297, 317, 321, 326, 344, 371, 374, 380, 394, 424
+src/aidefine_ads/decisions.py         111      5     76      3    96%   29, 31, 41-42, 290
+src/aidefine_ads/engine.py             90      7     46      6    90%   46-47, 69, 89, 112, 114, 131
+src/aidefine_ads/governance.py         28      0      8      0   100%
+src/aidefine_ads/health.py             17      2      0      0    88%   16-17
+src/aidefine_ads/ingestion.py         150     22     80     17    83%   38, 43, 64, 77->88, 90, 100, 107, 111, 123-125, 140, 142, 148, 153, 165, 169-172, 183, 189, 219
+src/aidefine_ads/insights.py          128     12     66     13    87%   34, 63, 68, 72, 124, 126, 142, 145, 188->184, 223, 231, 233, 294
+src/aidefine_ads/normalization.py     109     12     66     12    86%   12, 21, 23, 28, 32, 55, 57, 70, 72, 157, 176, 189
+src/aidefine_ads/pdf_report.py         82      8     26      4    87%   35, 37-39, 104, 107-109
+src/aidefine_ads/reporting.py         181     12     68      7    91%   188-195, 204-206, 245, 285, 372, 551, 567
+src/aidefine_ads/schemas.py           147     18     92     15    86%   225, 231-232, 234, 240, 245, 262, 268, 270, 275, 280, 298, 313, 315, 317, 359-360, 362
+src/aidefine_ads/storage.py            70      9     30      8    81%   51-52, 54, 60, 62, 78, 95, 101, 113
+src/aidefine_ads/utils.py               8      1      2      1    80%   9
+-------------------------------------------------------------------------------
+TOTAL                                1663    175    832    136    87%

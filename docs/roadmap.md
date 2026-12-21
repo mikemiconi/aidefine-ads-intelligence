@@ -1,0 +1,9 @@
+# Next validation gates
+
+1. **Offline pilot on ChatGPT Ads.** With explicit authorization, compare one aggregate daily export with the account owner's independently produced summary. Match event definition, time basis, click/view settings, dates, cost units, verified conversions and all missing values. Acceptance requires no unexplained discrepancy and zero proposed incremental spend for unreliable tracking. No such customer file was used here.
+2. **Skill experience.** Two real Codex conversations have passed. In an eligible user-managed workspace test the ZIP in ChatGPT. Record invocation evidence, command, report, localization and unsupported-runtime fallback. Keep same-name installations isolated.
+3. **Authorized reads.** Start with ChatGPT Ads. Establish a scoped host, authenticated transport, date and timezone contract and read-only reconciliation. Test multiple pages, revocation, expired tokens, partial reports and quota handling before adding other platforms. Revisit provider approvals. Keep the export path available.
+4. **Quantitative evaluation.** Compare against historical decisions, hold out later time periods, stratify errors and calibration by volume and delay, and test whether a weekday or more advanced model outperforms the simple baseline. Only use client-cleared aggregates. Test learning with independently scored new cases before making teaching claims.
+5. **Operations.** Verify database isolation and deletion with a nonprivileged staging role. Establish Hermes policy and review queue contracts. Any future campaign management requires separate authorization, threat review and release. No automated publishing or spending is on by default.
+
+The code is available under MIT. Keep the public distribution free of personal data. Verify credit, source inventory and checksums for every new release.

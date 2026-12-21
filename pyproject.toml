@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aidefine-ads-intelligence"
+version = "0.1.1rc1"
+description = "Local reporting and decision support for aggregate advertising exports"
+requires-python = ">=3.11"
+dependencies = []
+license = "MIT"
+license-files = ["LICENSE", "NOTICE.md"]
+
+[project.optional-dependencies]
+excel = ["openpyxl>=3.1.5,<4", "defusedxml>=0.7.1,<1"]
+pdf = ["reportlab>=4.2,<6"]
+zones = ["tzdata>=2025.2"]
+qa = ["coverage>=7,<8", "ruff>=0.13,<1", "mypy>=1.15,<3", "PyYAML>=6,<7"]
+
+[project.scripts]
+aidefine-ads = "aidefine_ads.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 96
+[tool.ruff.lint]
+select = ["E4","E7","E9","F","I","B","UP"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*.py" = ["E402"]  # tests support direct checkout without installation
+
+[tool.mypy]
+python_version = "3.11"
+ignore_missing_imports = true
+check_untyped_defs = true

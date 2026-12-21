@@ -1,0 +1,1443 @@
+{
+  "validation": {
+    "tenant_id": "demo",
+    "checked_at": "2026-12-21T13:42:42+00:00",
+    "received": 3,
+    "accepted": 3,
+    "duplicate_rows_removed": 0,
+    "missing_fields": {
+      "campaign_id": 0,
+      "source_platform": 0,
+      "account_id": 0,
+      "date": 0,
+      "spend": 0,
+      "event_verified": 0,
+      "conversions": 1,
+      "collection_timestamp": 0,
+      "currency": 0,
+      "timezone": 0,
+      "attribution_window": 0,
+      "attribution_model": 0,
+      "conversion_definition": 0,
+      "conversion_origin": 0,
+      "provenance": 0
+    },
+    "warnings": [],
+    "ignored_columns": 0,
+    "errors": [],
+    "valid": true
+  },
+  "mode": "READ",
+  "groups": [
+    {
+      "totals": {
+        "account_id": "acct0",
+        "campaign_id": "S01",
+        "campaign_name": "Atlante",
+        "source_platform": "chatgpt",
+        "industry": "training",
+        "objective": "registration",
+        "conversion_definition": "registration",
+        "event_name": "registration",
+        "attribution_model": "last_click",
+        "attribution_window": "7d_click",
+        "timezone": "Europe/Rome",
+        "currency": "EUR",
+        "data_source": "artificial_fixture",
+        "provenance": "synthetic",
+        "country": "it",
+        "funnel_stage": "lower",
+        "conversion_origin": "platform",
+        "reporting_status": "final",
+        "event_verified": true,
+        "spend": "42",
+        "impressions": "6000",
+        "clicks": "160",
+        "sessions": "110",
+        "conversions": "10",
+        "crm_conversions": "13",
+        "conversion_value": "380",
+        "tenant_id": "demo",
+        "revenue": null,
+        "n_rows": 1,
+        "period": [
+          "2026-10-31",
+          "2026-10-31"
+        ],
+        "observed_days": 1
+      },
+      "kpis": {
+        "cpm": {
+          "value": "7",
+          "numerator": "42",
+          "denominator": "6000",
+          "definition": "cpm (spend * 1000 / impressions)",
+          "factor": 1000,
+          "formula": "spend * 1000 / impressions",
+          "unit": "EUR",
+          "source": "artificial_fixture",
+          "confidence": "observed",
+          "reason": null
+        },
+        "cpc": {
+          "value": "0.2625",
+          "numerator": "42",
+          "denominator": "160",
+          "definition": "cpc (spend * 1 / clicks)",
+          "factor": 1,
+          "formula": "spend * 1 / clicks",
+          "unit": "EUR",
+          "source": "artificial_fixture",
+          "confidence": "observed",
+          "reason": null
+        },
+        "ctr": {
+          "value": "2.666666666666666666666666667",
+          "numerator": "160",
+          "denominator": "6000",
+          "definition": "ctr (clicks * 100 / impressions)",
+          "factor": 100,
+          "formula": "clicks * 100 / impressions",
+          "unit": "%",
+          "source": "artificial_fixture",
+          "confidence": "observed",
+          "reason": null
+        },
+        "link_ctr": {
+          "value": null,
+          "numerator": null,
+          "denominator": "6000",
+          "definition": "link ctr (link_clicks * 100 / impressions)",
+          "factor": 100,
+          "formula": "link_clicks * 100 / impressions",
+          "unit": "%",
+          "source": "artificial_fixture",
+          "confidence": "unavailable",
+          "reason": "missing link_clicks"
+        },
+        "cpa": {
+          "value": "4.2",
+          "numerator": "42",
+          "denominator": "10",
+          "definition": "cpa (spend * 1 / conversions)",
+          "factor": 1,
+          "formula": "spend * 1 / conversions",
+          "unit": "EUR",
+          "source": "artificial_fixture",
+          "confidence": "observed",
+          "reason": null
+        },
+        "cpl": {
+          "value": null,
+          "numerator": "42",
+          "denominator": null,
+          "definition": "cpl (spend * 1 / leads)",
+          "factor": 1,
+          "formula": "spend * 1 / leads",
+          "unit": "EUR",
+          "source": "artificial_fixture",
+          "confidence": "unavailable",
+          "reason": "missing leads"
+        },
+        "cost_qualified_lead": {
+          "value": null,
+          "numerator": "42",
+          "denominator": null,
+          "definition": "cost qualified lead (spend * 1 / qualified_leads)",
+          "factor": 1,
+          "formula": "spend * 1 / qualified_leads",
+          "unit": "EUR",
+          "source": "artificial_fixture",
+          "confidence": "unavailable",
+          "reason": "missing qualified_leads"
+        },
+        "cost_registration": {
+          "value": null,
+          "numerator": "42",
+          "denominator": null,
+          "definition": "cost registration (spend * 1 / registrations)",
+          "factor": 1,
+          "formula": "spend * 1 / registrations",
+          "unit": "EUR",
+          "source": "artificial_fixture",
+          "confidence": "unavailable",
+          "reason": "missing registrations"
+        },
+        "cvr": {
+          "value": "6.25",
+          "numerator": "10",
+          "denominator": "160",
+          "definition": "cvr (conversions * 100 / clicks)",
+          "factor": 100,
+          "formula": "conversions * 100 / clicks",
+          "unit": "%",
+          "source": "artificial_fixture",
+          "confidence": "observed",
+          "reason": null
+        },
+        "roas": {
+          "value": "9.047619047619047619047619048",
+          "numerator": "380",
+          "denominator": "42",
+          "definition": "roas (conversion_value * 1 / spend)",
+          "factor": 1,
+          "formula": "conversion_value * 1 / spend",
+          "unit": "x",
+          "source": "artificial_fixture",
+          "confidence": "observed",
+          "reason": null
+        },
+        "mer": {
+          "value": null,
+          "numerator": null,
+          "denominator": null,
+          "definition": "mer (revenue * 1 / marketing_spend)",
+          "factor": 1,
+          "formula": "revenue * 1 / marketing_spend",
+          "unit": "x",
+          "source": "artificial_fixture",
+          "confidence": "unavailable",
+          "reason": "missing revenue, marketing_spend"
+        },
+        "cac": {
+          "value": null,
+          "numerator": null,
+          "denominator": null,
+          "definition": "cac (acquisition_spend * 1 / new_customers)",
+          "factor": 1,
+          "formula": "acquisition_spend * 1 / new_customers",
+          "unit": "EUR",
+          "source": "artificial_fixture",
+          "confidence": "unavailable",
+          "reason": "missing acquisition_spend, new_customers"
+        },
+        "ltv_cac": {
+          "value": null,
+          "numerator": null,
+          "denominator": null,
+          "definition": "ltv cac (lifetime_value_total * 1 / acquisition_spend)",
+          "factor": 1,
+          "formula": "lifetime_value_total * 1 / acquisition_spend",
+          "unit": "x",
+          "source": "artificial_fixture",
+          "confidence": "unavailable",
+          "reason": "missing lifetime_value_total, acquisition_spend"
+        },
+        "frequency": {
+          "value": null,
+          "numerator": "6000",
+          "denominator": null,
+          "definition": "frequency (impressions * 1 / reach)",
+          "factor": 1,
+          "formula": "impressions * 1 / reach",
+          "unit": "x",
+          "source": "artificial_fixture",
+          "confidence": "unavailable",
+          "reason": "missing reach"
+        },
+        "cost_lpv": {
+          "value": null,
+          "numerator": "42",
+          "denominator": null,
+          "definition": "cost lpv (spend * 1 / landing_page_views)",
+          "factor": 1,
+          "formula": "spend * 1 / landing_page_views",
+          "unit": "EUR",
+          "source": "artificial_fixture",
+          "confidence": "unavailable",
+          "reason": "missing landing_page_views"
+        },
+        "cost_engaged_session": {
+          "value": null,
+          "numerator": "42",
+          "denominator": null,
+          "definition": "cost engaged session (spend * 1 / engaged_sessions)",
+          "factor": 1,
+          "formula": "spend * 1 / engaged_sessions",
+          "unit": "EUR",
+          "source": "artificial_fixture",
+          "confidence": "unavailable",
+          "reason": "missing engaged_sessions"
+        },
+        "video_completion_rate": {
+          "value": null,
+          "numerator": null,
+          "denominator": null,
+          "definition": "video completion rate (video_completions * 100 / video_starts)",
+          "factor": 100,
+          "formula": "video_completions * 100 / video_starts",
+          "unit": "%",
+          "source": "artificial_fixture",
+          "confidence": "unavailable",
+          "reason": "missing video_completions, video_starts"
+        },
+        "click_to_view": {
+          "value": null,
+          "numerator": null,
+          "denominator": null,
+          "definition": "click to view (landing_page_views * 100 / link_clicks)",
+          "factor": 100,
+          "formula": "landing_page_views * 100 / link_clicks",
+          "unit": "%",
+          "source": "artificial_fixture",
+          "confidence": "unavailable",
+          "reason": "missing landing_page_views, link_clicks"
+        },
+        "lead_to_qualified": {
+          "value": null,
+          "numerator": null,
+          "denominator": null,
+          "definition": "lead to qualified (qualified_leads * 100 / leads)",
+          "factor": 100,
+          "formula": "qualified_leads * 100 / leads",
+          "unit": "%",
+          "source": "artificial_fixture",
+          "confidence": "unavailable",
+          "reason": "missing qualified_leads, leads"
+        },
+        "session_to_lead": {
+          "value": null,
+          "numerator": null,
+          "denominator": "110",
+          "definition": "session to lead (leads * 100 / sessions)",
+          "factor": 100,
+          "formula": "leads * 100 / sessions",
+          "unit": "%",
+          "source": "artificial_fixture",
+          "confidence": "unavailable",
+          "reason": "missing leads"
+        },
+        "session_to_purchase": {
+          "value": null,
+          "numerator": null,
+          "denominator": "110",
+          "definition": "session to purchase (purchases * 100 / sessions)",
+          "factor": 100,
+          "formula": "purchases * 100 / sessions",
+          "unit": "%",
+          "source": "artificial_fixture",
+          "confidence": "unavailable",
+          "reason": "missing purchases"
+        },
+        "budget_utilization": {
+          "value": null,
+          "numerator": "42",
+          "denominator": null,
+          "definition": "budget utilization (spend * 100 / budget)",
+          "factor": 100,
+          "formula": "spend * 100 / budget",
+          "unit": "%",
+          "source": "artificial_fixture",
+          "confidence": "unavailable",
+          "reason": "missing budget"
+        },
+        "budget_pacing": {
+          "value": null,
+          "numerator": "42",
+          "denominator": null,
+          "definition": "budget pacing (spend * 100 / expected_spend)",
+          "factor": 100,
+          "formula": "spend * 100 / expected_spend",
+          "unit": "%",
+          "source": "artificial_fixture",
+          "confidence": "unavailable",
+          "reason": "missing expected_spend"
+        },
+        "contribution_margin": {
+          "value": null,
+          "numerator": null,
+          "denominator": null,
+          "definition": "contribution margin (pre_ad_margin * 100 / revenue)",
+          "factor": 100,
+          "formula": "pre_ad_margin * 100 / revenue",
+          "unit": "%",
+          "source": "artificial_fixture",
+          "confidence": "unavailable",
+          "reason": "missing pre_ad_margin, revenue"
+        },
+        "break_even_roas": {
+          "value": null,
+          "numerator": null,
+          "denominator": null,
+          "definition": "break even roas (revenue * 1 / pre_ad_margin)",
+          "factor": 1,
+          "formula": "revenue * 1 / pre_ad_margin",
+          "unit": "x",
+          "source": "artificial_fixture",
+          "confidence": "unavailable",
+          "reason": "missing revenue, pre_ad_margin"
+        },
+        "break_even_cpa": {
+          "value": null,
+          "numerator": null,
+          "denominator": null,
+          "definition": "break even cpa (pre_ad_margin * 1 / purchases)",
+          "factor": 1,
+          "formula": "pre_ad_margin * 1 / purchases",
+          "unit": "EUR",
+          "source": "artificial_fixture",
+          "confidence": "unavailable",
+          "reason": "missing pre_ad_margin, purchases"
+        },
+        "revenue_per_click": {
+          "value": null,
+          "numerator": null,
+          "denominator": "160",
+          "definition": "revenue per click (revenue * 1 / clicks)",
+          "factor": 1,
+          "formula": "revenue * 1 / clicks",
+          "unit": "EUR",
+          "source": "artificial_fixture",
+          "confidence": "unavailable",
+          "reason": "missing revenue"
+        }
+      },
+      "findings": [
+        {
+          "severity": "INFORMATIONAL",
+          "code": "CLICK_SESSION_GAP",
+          "evidence": {
+            "clicks": "160",
+            "sessions": "110"
+          },
+          "possible": "different populations, consent or latency",
+          "verify": "reconcile attribution scope",
+          "action": "retain separate totals"
+        },
+        {
+          "severity": "INFORMATIONAL",
+          "code": "CRM_GAP",
+          "evidence": {
+            "crm_conversions": "13",
+            "conversions": "10"
+          },
+          "possible": "different populations, consent or latency",
+          "verify": "reconcile attribution scope",
+          "action": "retain separate totals"
+        }
+      ],
+      "anomalies": {
+        "status": "insufficient_complete_history",
+        "alerts": []
+      },
+      "decision": {
+        "decision": "BOUNDED_TEST",
+        "objective": "registration",
+        "confidence": "rule_based",
+        "evidence": {
+          "spend": "42",
+          "currency": "EUR",
+          "event_name": "registration",
+          "event_verified": true,
+          "conversions": "10",
+          "conversion_value": "380",
+          "period": [
+            "2026-10-31",
+            "2026-10-31"
+          ],
+          "cpa": "4.2",
+          "roas": "9.047619047619047619047619048",
+          "min_conversions": "8",
+          "target_cpa": "12",
+          "target_roas": null
+        },
+        "data_quality": [
+          "CLICK_SESSION_GAP",
+          "CRM_GAP"
+        ],
+        "financial_implications": {
+          "observed_spend": "42",
+          "max_extra_proposed": "20",
+          "authorized_extra": 0
+        },
+        "recommended_action": "Proponi un test con tetto di spesa da approvare.",
+        "alternative": "Mantieni la spesa e raccogli altre prove.",
+        "budget_boundary": "20",
+        "currency": "EUR",
+        "stop_conditions": [
+          "tracking_failure",
+          "cap_reached",
+          "scope_changed"
+        ],
+        "review_date": "2026-11-19",
+        "required_approval": "human_budget_owner",
+        "assumptions": [
+          "attribution_is_not_lift",
+          "policy_from_user",
+          "no_execution"
+        ],
+        "missing": []
+      },
+      "benchmark": {
+        "status": "insufficient benchmark evidence",
+        "reference": null,
+        "excluded": []
+      },
+      "freshness": [
+        "CURRENT"
+      ],
+      "collections": [
+        "2026-11-12T08:00:00+00:00"
+      ]
+    },
+    {
+      "totals": {
+        "account_id": "acct0",
+        "campaign_id": "S02",
+        "campaign_name": "Salice",
+        "source_platform": "chatgpt",
+        "industry": "training",
+        "objective": "registration",
+        "conversion_definition": "registration",
+        "event_name": "page_view",
+        "attribution_model": "last_click",
+        "attribution_window": "7d_click",
+        "timezone": "Europe/Rome",
+        "currency": "EUR",
+        "data_source": "artificial_fixture",
+        "provenance": "synthetic",
+        "country": "it",
+        "funnel_stage": "lower",
+        "conversion_origin": "platform",
+        "reporting_status": "final",
+        "event_verified": false,
+        "spend": "56",
+        "impressions": "6000",
+        "clicks": "160",
+        "sessions": "110",
+        "crm_conversions": "13",
+        "tenant_id": "demo",
+        "conversions": null,
+        "conversion_value": null,
+        "revenue": null,
+        "n_rows": 1,
+        "period": [
+          "2026-10-31",
+          "2026-10-31"
+        ],
+        "observed_days": 1
+      },
+      "kpis": {
+        "cpm": {
+          "value": "9.333333333333333333333333333",
+          "numerator": "56",
+          "denominator": "6000",
+          "definition": "cpm (spend * 1000 / impressions)",
+          "factor": 1000,
+          "formula": "spend * 1000 / impressions",
+          "unit": "EUR",
+          "source": "artificial_fixture",
+          "confidence": "descriptive",
+          "reason": null
+        },
+        "cpc": {
+          "value": "0.35",
+          "numerator": "56",
+          "denominator": "160",
+          "definition": "cpc (spend * 1 / clicks)",
+          "factor": 1,
+          "formula": "spend * 1 / clicks",
+          "unit": "EUR",
+          "source": "artificial_fixture",
+          "confidence": "descriptive",
+          "reason": null
+        },
+        "ctr": {
+          "value": "2.666666666666666666666666667",
+          "numerator": "160",
+          "denominator": "6000",
+          "definition": "ctr (clicks * 100 / impressions)",
+          "factor": 100,
+          "formula": "clicks * 100 / impressions",
+          "unit": "%",
+          "source": "artificial_fixture",
+          "confidence": "descriptive",
+          "reason": null
+        },
+        "link_ctr": {
+          "value": null,
+          "numerator": null,
+          "denominator": "6000",
+          "definition": "link ctr (link_clicks * 100 / impressions)",
+          "factor": 100,
+          "formula": "link_clicks * 100 / impressions",
+          "unit": "%",
+          "source": "artificial_fixture",
+          "confidence": "unavailable",
+          "reason": "missing link_clicks"
+        },
+        "cpa": {
+          "value": null,
+          "numerator": "56",
+          "denominator": null,
+          "definition": "cpa (spend * 1 / conversions)",
+          "factor": 1,
+          "formula": "spend * 1 / conversions",
+          "unit": "EUR",
+          "source": "artificial_fixture",
+          "confidence": "unavailable",
+          "reason": "missing conversions"
+        },
+        "cpl": {
+          "value": null,
+          "numerator": "56",
+          "denominator": null,
+          "definition": "cpl (spend * 1 / leads)",
+          "factor": 1,
+          "formula": "spend * 1 / leads",
+          "unit": "EUR",
+          "source": "artificial_fixture",
+          "confidence": "unavailable",
+          "reason": "missing leads"
+        },
+        "cost_qualified_lead": {
+          "value": null,
+          "numerator": "56",
+          "denominator": null,
+          "definition": "cost qualified lead (spend * 1 / qualified_leads)",
+          "factor": 1,
+          "formula": "spend * 1 / qualified_leads",
+          "unit": "EUR",
+          "source": "artificial_fixture",
+          "confidence": "unavailable",
+          "reason": "missing qualified_leads"
+        },
+        "cost_registration": {
+          "value": null,
+          "numerator": "56",
+          "denominator": null,
+          "definition": "cost registration (spend * 1 / registrations)",
+          "factor": 1,
+          "formula": "spend * 1 / registrations",
+          "unit": "EUR",
+          "source": "artificial_fixture",
+          "confidence": "unavailable",
+          "reason": "missing registrations"
+        },
+        "cvr": {
+          "value": null,
+          "numerator": null,
+          "denominator": "160",
+          "definition": "cvr (conversions * 100 / clicks)",
+          "factor": 100,
+          "formula": "conversions * 100 / clicks",
+          "unit": "%",
+          "source": "artificial_fixture",
+          "confidence": "unavailable",
+          "reason": "missing conversions"
+        },
+        "roas": {
+          "value": null,
+          "numerator": null,
+          "denominator": "56",
+          "definition": "roas (conversion_value * 1 / spend)",
+          "factor": 1,
+          "formula": "conversion_value * 1 / spend",
+          "unit": "x",
+          "source": "artificial_fixture",
+          "confidence": "unavailable",
+          "reason": "missing conversion_value"
+        },
+        "mer": {
+          "value": null,
+          "numerator": null,
+          "denominator": null,
+          "definition": "mer (revenue * 1 / marketing_spend)",
+          "factor": 1,
+          "formula": "revenue * 1 / marketing_spend",
+          "unit": "x",
+          "source": "artificial_fixture",
+          "confidence": "unavailable",
+          "reason": "missing revenue, marketing_spend"
+        },
+        "cac": {
+          "value": null,
+          "numerator": null,
+          "denominator": null,
+          "definition": "cac (acquisition_spend * 1 / new_customers)",
+          "factor": 1,
+          "formula": "acquisition_spend * 1 / new_customers",
+          "unit": "EUR",
+          "source": "artificial_fixture",
+          "confidence": "unavailable",
+          "reason": "missing acquisition_spend, new_customers"
+        },
+        "ltv_cac": {
+          "value": null,
+          "numerator": null,
+          "denominator": null,
+          "definition": "ltv cac (lifetime_value_total * 1 / acquisition_spend)",
+          "factor": 1,
+          "formula": "lifetime_value_total * 1 / acquisition_spend",
+          "unit": "x",
+          "source": "artificial_fixture",
+          "confidence": "unavailable",
+          "reason": "missing lifetime_value_total, acquisition_spend"
+        },
+        "frequency": {
+          "value": null,
+          "numerator": "6000",
+          "denominator": null,
+          "definition": "frequency (impressions * 1 / reach)",
+          "factor": 1,
+          "formula": "impressions * 1 / reach",
+          "unit": "x",
+          "source": "artificial_fixture",
+          "confidence": "unavailable",
+          "reason": "missing reach"
+        },
+        "cost_lpv": {
+          "value": null,
+          "numerator": "56",
+          "denominator": null,
+          "definition": "cost lpv (spend * 1 / landing_page_views)",
+          "factor": 1,
+          "formula": "spend * 1 / landing_page_views",
+          "unit": "EUR",
+          "source": "artificial_fixture",
+          "confidence": "unavailable",
+          "reason": "missing landing_page_views"
+        },
+        "cost_engaged_session": {
+          "value": null,
+          "numerator": "56",
+          "denominator": null,
+          "definition": "cost engaged session (spend * 1 / engaged_sessions)",
+          "factor": 1,
+          "formula": "spend * 1 / engaged_sessions",
+          "unit": "EUR",
+          "source": "artificial_fixture",
+          "confidence": "unavailable",
+          "reason": "missing engaged_sessions"
+        },
+        "video_completion_rate": {
+          "value": null,
+          "numerator": null,
+          "denominator": null,
+          "definition": "video completion rate (video_completions * 100 / video_starts)",
+          "factor": 100,
+          "formula": "video_completions * 100 / video_starts",
+          "unit": "%",
+          "source": "artificial_fixture",
+          "confidence": "unavailable",
+          "reason": "missing video_completions, video_starts"
+        },
+        "click_to_view": {
+          "value": null,
+          "numerator": null,
+          "denominator": null,
+          "definition": "click to view (landing_page_views * 100 / link_clicks)",
+          "factor": 100,
+          "formula": "landing_page_views * 100 / link_clicks",
+          "unit": "%",
+          "source": "artificial_fixture",
+          "confidence": "unavailable",
+          "reason": "missing landing_page_views, link_clicks"
+        },
+        "lead_to_qualified": {
+          "value": null,
+          "numerator": null,
+          "denominator": null,
+          "definition": "lead to qualified (qualified_leads * 100 / leads)",
+          "factor": 100,
+          "formula": "qualified_leads * 100 / leads",
+          "unit": "%",
+          "source": "artificial_fixture",
+          "confidence": "unavailable",
+          "reason": "missing qualified_leads, leads"
+        },
+        "session_to_lead": {
+          "value": null,
+          "numerator": null,
+          "denominator": "110",
+          "definition": "session to lead (leads * 100 / sessions)",
+          "factor": 100,
+          "formula": "leads * 100 / sessions",
+          "unit": "%",
+          "source": "artificial_fixture",
+          "confidence": "unavailable",
+          "reason": "missing leads"
+        },
+        "session_to_purchase": {
+          "value": null,
+          "numerator": null,
+          "denominator": "110",
+          "definition": "session to purchase (purchases * 100 / sessions)",
+          "factor": 100,
+          "formula": "purchases * 100 / sessions",
+          "unit": "%",
+          "source": "artificial_fixture",
+          "confidence": "unavailable",
+          "reason": "missing purchases"
+        },
+        "budget_utilization": {
+          "value": null,
+          "numerator": "56",
+          "denominator": null,
+          "definition": "budget utilization (spend * 100 / budget)",
+          "factor": 100,
+          "formula": "spend * 100 / budget",
+          "unit": "%",
+          "source": "artificial_fixture",
+          "confidence": "unavailable",
+          "reason": "missing budget"
+        },
+        "budget_pacing": {
+          "value": null,
+          "numerator": "56",
+          "denominator": null,
+          "definition": "budget pacing (spend * 100 / expected_spend)",
+          "factor": 100,
+          "formula": "spend * 100 / expected_spend",
+          "unit": "%",
+          "source": "artificial_fixture",
+          "confidence": "unavailable",
+          "reason": "missing expected_spend"
+        },
+        "contribution_margin": {
+          "value": null,
+          "numerator": null,
+          "denominator": null,
+          "definition": "contribution margin (pre_ad_margin * 100 / revenue)",
+          "factor": 100,
+          "formula": "pre_ad_margin * 100 / revenue",
+          "unit": "%",
+          "source": "artificial_fixture",
+          "confidence": "unavailable",
+          "reason": "missing pre_ad_margin, revenue"
+        },
+        "break_even_roas": {
+          "value": null,
+          "numerator": null,
+          "denominator": null,
+          "definition": "break even roas (revenue * 1 / pre_ad_margin)",
+          "factor": 1,
+          "formula": "revenue * 1 / pre_ad_margin",
+          "unit": "x",
+          "source": "artificial_fixture",
+          "confidence": "unavailable",
+          "reason": "missing revenue, pre_ad_margin"
+        },
+        "break_even_cpa": {
+          "value": null,
+          "numerator": null,
+          "denominator": null,
+          "definition": "break even cpa (pre_ad_margin * 1 / purchases)",
+          "factor": 1,
+          "formula": "pre_ad_margin * 1 / purchases",
+          "unit": "EUR",
+          "source": "artificial_fixture",
+          "confidence": "unavailable",
+          "reason": "missing pre_ad_margin, purchases"
+        },
+        "revenue_per_click": {
+          "value": null,
+          "numerator": null,
+          "denominator": "160",
+          "definition": "revenue per click (revenue * 1 / clicks)",
+          "factor": 1,
+          "formula": "revenue * 1 / clicks",
+          "unit": "EUR",
+          "source": "artificial_fixture",
+          "confidence": "unavailable",
+          "reason": "missing revenue"
+        }
+      },
+      "findings": [
+        {
+          "severity": "HIGH",
+          "code": "TRACKING_GAP",
+          "evidence": {
+            "event_verified": false,
+            "event_name": "page_view",
+            "conversion_definition": "registration",
+            "conversions": null,
+            "spend": "56"
+          },
+          "possible": "missing extract or event",
+          "verify": "send one confirmed test event, check receipt once",
+          "action": "retrieve attributed count before spending"
+        },
+        {
+          "severity": "INFORMATIONAL",
+          "code": "CLICK_SESSION_GAP",
+          "evidence": {
+            "clicks": "160",
+            "sessions": "110"
+          },
+          "possible": "different populations, consent or latency",
+          "verify": "reconcile attribution scope",
+          "action": "retain separate totals"
+        }
+      ],
+      "anomalies": {
+        "status": "insufficient_complete_history",
+        "alerts": []
+      },
+      "decision": {
+        "decision": "FIX_TRACKING",
+        "objective": "registration",
+        "confidence": "limited",
+        "evidence": {
+          "spend": "56",
+          "currency": "EUR",
+          "event_name": "page_view",
+          "event_verified": false,
+          "conversions": null,
+          "conversion_value": null,
+          "period": [
+            "2026-10-31",
+            "2026-10-31"
+          ],
+          "cpa": null,
+          "roas": null,
+          "min_conversions": "8",
+          "target_cpa": "12",
+          "target_roas": null
+        },
+        "data_quality": [
+          "TRACKING_GAP",
+          "CLICK_SESSION_GAP"
+        ],
+        "financial_implications": {
+          "observed_spend": "56",
+          "max_extra_proposed": "0",
+          "authorized_extra": 0
+        },
+        "recommended_action": "Verifica l’evento e recupera il conteggio attribuito.",
+        "alternative": "Mantieni la spesa e raccogli altre prove.",
+        "budget_boundary": "0",
+        "currency": "EUR",
+        "stop_conditions": [
+          "tracking_failure",
+          "cap_reached",
+          "scope_changed"
+        ],
+        "review_date": "2026-11-19",
+        "required_approval": "human_budget_owner",
+        "assumptions": [
+          "attribution_is_not_lift",
+          "policy_from_user",
+          "no_execution"
+        ],
+        "missing": [
+          "conversions"
+        ]
+      },
+      "benchmark": {
+        "status": "insufficient benchmark evidence",
+        "reference": null,
+        "excluded": []
+      },
+      "freshness": [
+        "CURRENT"
+      ],
+      "collections": [
+        "2026-11-12T08:00:00+00:00"
+      ]
+    },
+    {
+      "totals": {
+        "account_id": "acct0",
+        "campaign_id": "S03",
+        "campaign_name": "Vela",
+        "source_platform": "chatgpt",
+        "industry": "training",
+        "objective": "registration",
+        "conversion_definition": "registration",
+        "event_name": "registration",
+        "attribution_model": "last_click",
+        "attribution_window": "7d_click",
+        "timezone": "Europe/Rome",
+        "currency": "EUR",
+        "data_source": "artificial_fixture",
+        "provenance": "synthetic",
+        "country": "it",
+        "funnel_stage": "lower",
+        "conversion_origin": "platform",
+        "reporting_status": "final",
+        "event_verified": true,
+        "spend": "70",
+        "impressions": "6000",
+        "clicks": "160",
+        "sessions": "110",
+        "conversions": "0",
+        "crm_conversions": "13",
+        "conversion_value": "0",
+        "tenant_id": "demo",
+        "revenue": null,
+        "n_rows": 1,
+        "period": [
+          "2026-10-31",
+          "2026-10-31"
+        ],
+        "observed_days": 1
+      },
+      "kpis": {
+        "cpm": {
+          "value": "11.66666666666666666666666667",
+          "numerator": "70",
+          "denominator": "6000",
+          "definition": "cpm (spend * 1000 / impressions)",
+          "factor": 1000,
+          "formula": "spend * 1000 / impressions",
+          "unit": "EUR",
+          "source": "artificial_fixture",
+          "confidence": "observed",
+          "reason": null
+        },
+        "cpc": {
+          "value": "0.4375",
+          "numerator": "70",
+          "denominator": "160",
+          "definition": "cpc (spend * 1 / clicks)",
+          "factor": 1,
+          "formula": "spend * 1 / clicks",
+          "unit": "EUR",
+          "source": "artificial_fixture",
+          "confidence": "observed",
+          "reason": null
+        },
+        "ctr": {
+          "value": "2.666666666666666666666666667",
+          "numerator": "160",
+          "denominator": "6000",
+          "definition": "ctr (clicks * 100 / impressions)",
+          "factor": 100,
+          "formula": "clicks * 100 / impressions",
+          "unit": "%",
+          "source": "artificial_fixture",
+          "confidence": "observed",
+          "reason": null
+        },
+        "link_ctr": {
+          "value": null,
+          "numerator": null,
+          "denominator": "6000",
+          "definition": "link ctr (link_clicks * 100 / impressions)",
+          "factor": 100,
+          "formula": "link_clicks * 100 / impressions",
+          "unit": "%",
+          "source": "artificial_fixture",
+          "confidence": "unavailable",
+          "reason": "missing link_clicks"
+        },
+        "cpa": {
+          "value": null,
+          "numerator": "70",
+          "denominator": "0",
+          "definition": "cpa (spend * 1 / conversions)",
+          "factor": 1,
+          "formula": "spend * 1 / conversions",
+          "unit": "EUR",
+          "source": "artificial_fixture",
+          "confidence": "unavailable",
+          "reason": "nonpositive denominator"
+        },
+        "cpl": {
+          "value": null,
+          "numerator": "70",
+          "denominator": null,
+          "definition": "cpl (spend * 1 / leads)",
+          "factor": 1,
+          "formula": "spend * 1 / leads",
+          "unit": "EUR",
+          "source": "artificial_fixture",
+          "confidence": "unavailable",
+          "reason": "missing leads"
+        },
+        "cost_qualified_lead": {
+          "value": null,
+          "numerator": "70",
+          "denominator": null,
+          "definition": "cost qualified lead (spend * 1 / qualified_leads)",
+          "factor": 1,
+          "formula": "spend * 1 / qualified_leads",
+          "unit": "EUR",
+          "source": "artificial_fixture",
+          "confidence": "unavailable",
+          "reason": "missing qualified_leads"
+        },
+        "cost_registration": {
+          "value": null,
+          "numerator": "70",
+          "denominator": null,
+          "definition": "cost registration (spend * 1 / registrations)",
+          "factor": 1,
+          "formula": "spend * 1 / registrations",
+          "unit": "EUR",
+          "source": "artificial_fixture",
+          "confidence": "unavailable",
+          "reason": "missing registrations"
+        },
+        "cvr": {
+          "value": "0",
+          "numerator": "0",
+          "denominator": "160",
+          "definition": "cvr (conversions * 100 / clicks)",
+          "factor": 100,
+          "formula": "conversions * 100 / clicks",
+          "unit": "%",
+          "source": "artificial_fixture",
+          "confidence": "observed",
+          "reason": null
+        },
+        "roas": {
+          "value": "0",
+          "numerator": "0",
+          "denominator": "70",
+          "definition": "roas (conversion_value * 1 / spend)",
+          "factor": 1,
+          "formula": "conversion_value * 1 / spend",
+          "unit": "x",
+          "source": "artificial_fixture",
+          "confidence": "observed",
+          "reason": null
+        },
+        "mer": {
+          "value": null,
+          "numerator": null,
+          "denominator": null,
+          "definition": "mer (revenue * 1 / marketing_spend)",
+          "factor": 1,
+          "formula": "revenue * 1 / marketing_spend",
+          "unit": "x",
+          "source": "artificial_fixture",
+          "confidence": "unavailable",
+          "reason": "missing revenue, marketing_spend"
+        },
+        "cac": {
+          "value": null,
+          "numerator": null,
+          "denominator": null,
+          "definition": "cac (acquisition_spend * 1 / new_customers)",
+          "factor": 1,
+          "formula": "acquisition_spend * 1 / new_customers",
+          "unit": "EUR",
+          "source": "artificial_fixture",
+          "confidence": "unavailable",
+          "reason": "missing acquisition_spend, new_customers"
+        },
+        "ltv_cac": {
+          "value": null,
+          "numerator": null,
+          "denominator": null,
+          "definition": "ltv cac (lifetime_value_total * 1 / acquisition_spend)",
+          "factor": 1,
+          "formula": "lifetime_value_total * 1 / acquisition_spend",
+          "unit": "x",
+          "source": "artificial_fixture",
+          "confidence": "unavailable",
+          "reason": "missing lifetime_value_total, acquisition_spend"
+        },
+        "frequency": {
+          "value": null,
+          "numerator": "6000",
+          "denominator": null,
+          "definition": "frequency (impressions * 1 / reach)",
+          "factor": 1,
+          "formula": "impressions * 1 / reach",
+          "unit": "x",
+          "source": "artificial_fixture",
+          "confidence": "unavailable",
+          "reason": "missing reach"
+        },
+        "cost_lpv": {
+          "value": null,
+          "numerator": "70",
+          "denominator": null,
+          "definition": "cost lpv (spend * 1 / landing_page_views)",
+          "factor": 1,
+          "formula": "spend * 1 / landing_page_views",
+          "unit": "EUR",
+          "source": "artificial_fixture",
+          "confidence": "unavailable",
+          "reason": "missing landing_page_views"
+        },
+        "cost_engaged_session": {
+          "value": null,
+          "numerator": "70",
+          "denominator": null,
+          "definition": "cost engaged session (spend * 1 / engaged_sessions)",
+          "factor": 1,
+          "formula": "spend * 1 / engaged_sessions",
+          "unit": "EUR",
+          "source": "artificial_fixture",
+          "confidence": "unavailable",
+          "reason": "missing engaged_sessions"
+        },
+        "video_completion_rate": {
+          "value": null,
+          "numerator": null,
+          "denominator": null,
+          "definition": "video completion rate (video_completions * 100 / video_starts)",
+          "factor": 100,
+          "formula": "video_completions * 100 / video_starts",
+          "unit": "%",
+          "source": "artificial_fixture",
+          "confidence": "unavailable",
+          "reason": "missing video_completions, video_starts"
+        },
+        "click_to_view": {
+          "value": null,
+          "numerator": null,
+          "denominator": null,
+          "definition": "click to view (landing_page_views * 100 / link_clicks)",
+          "factor": 100,
+          "formula": "landing_page_views * 100 / link_clicks",
+          "unit": "%",
+          "source": "artificial_fixture",
+          "confidence": "unavailable",
+          "reason": "missing landing_page_views, link_clicks"
+        },
+        "lead_to_qualified": {
+          "value": null,
+          "numerator": null,
+          "denominator": null,
+          "definition": "lead to qualified (qualified_leads * 100 / leads)",
+          "factor": 100,
+          "formula": "qualified_leads * 100 / leads",
+          "unit": "%",
+          "source": "artificial_fixture",
+          "confidence": "unavailable",
+          "reason": "missing qualified_leads, leads"
+        },
+        "session_to_lead": {
+          "value": null,
+          "numerator": null,
+          "denominator": "110",
+          "definition": "session to lead (leads * 100 / sessions)",
+          "factor": 100,
+          "formula": "leads * 100 / sessions",
+          "unit": "%",
+          "source": "artificial_fixture",
+          "confidence": "unavailable",
+          "reason": "missing leads"
+        },
+        "session_to_purchase": {
+          "value": null,
+          "numerator": null,
+          "denominator": "110",
+          "definition": "session to purchase (purchases * 100 / sessions)",
+          "factor": 100,
+          "formula": "purchases * 100 / sessions",
+          "unit": "%",
+          "source": "artificial_fixture",
+          "confidence": "unavailable",
+          "reason": "missing purchases"
+        },
+        "budget_utilization": {
+          "value": null,
+          "numerator": "70",
+          "denominator": null,
+          "definition": "budget utilization (spend * 100 / budget)",
+          "factor": 100,
+          "formula": "spend * 100 / budget",
+          "unit": "%",
+          "source": "artificial_fixture",
+          "confidence": "unavailable",
+          "reason": "missing budget"
+        },
+        "budget_pacing": {
+          "value": null,
+          "numerator": "70",
+          "denominator": null,
+          "definition": "budget pacing (spend * 100 / expected_spend)",
+          "factor": 100,
+          "formula": "spend * 100 / expected_spend",
+          "unit": "%",
+          "source": "artificial_fixture",
+          "confidence": "unavailable",
+          "reason": "missing expected_spend"
+        },
+        "contribution_margin": {
+          "value": null,
+          "numerator": null,
+          "denominator": null,
+          "definition": "contribution margin (pre_ad_margin * 100 / revenue)",
+          "factor": 100,
+          "formula": "pre_ad_margin * 100 / revenue",
+          "unit": "%",
+          "source": "artificial_fixture",
+          "confidence": "unavailable",
+          "reason": "missing pre_ad_margin, revenue"
+        },
+        "break_even_roas": {
+          "value": null,
+          "numerator": null,
+          "denominator": null,
+          "definition": "break even roas (revenue * 1 / pre_ad_margin)",
+          "factor": 1,
+          "formula": "revenue * 1 / pre_ad_margin",
+          "unit": "x",
+          "source": "artificial_fixture",
+          "confidence": "unavailable",
+          "reason": "missing revenue, pre_ad_margin"
+        },
+        "break_even_cpa": {
+          "value": null,
+          "numerator": null,
+          "denominator": null,
+          "definition": "break even cpa (pre_ad_margin * 1 / purchases)",
+          "factor": 1,
+          "formula": "pre_ad_margin * 1 / purchases",
+          "unit": "EUR",
+          "source": "artificial_fixture",
+          "confidence": "unavailable",
+          "reason": "missing pre_ad_margin, purchases"
+        },
+        "revenue_per_click": {
+          "value": null,
+          "numerator": null,
+          "denominator": "160",
+          "definition": "revenue per click (revenue * 1 / clicks)",
+          "factor": 1,
+          "formula": "revenue * 1 / clicks",
+          "unit": "EUR",
+          "source": "artificial_fixture",
+          "confidence": "unavailable",
+          "reason": "missing revenue"
+        }
+      },
+      "findings": [
+        {
+          "severity": "INFORMATIONAL",
+          "code": "CLICK_SESSION_GAP",
+          "evidence": {
+            "clicks": "160",
+            "sessions": "110"
+          },
+          "possible": "different populations, consent or latency",
+          "verify": "reconcile attribution scope",
+          "action": "retain separate totals"
+        },
+        {
+          "severity": "INFORMATIONAL",
+          "code": "CRM_GAP",
+          "evidence": {
+            "crm_conversions": "13",
+            "conversions": "0"
+          },
+          "possible": "different populations, consent or latency",
+          "verify": "reconcile attribution scope",
+          "action": "retain separate totals"
+        }
+      ],
+      "anomalies": {
+        "status": "insufficient_complete_history",
+        "alerts": []
+      },
+      "decision": {
+        "decision": "HOLD",
+        "objective": "registration",
+        "confidence": "rule_based",
+        "evidence": {
+          "spend": "70",
+          "currency": "EUR",
+          "event_name": "registration",
+          "event_verified": true,
+          "conversions": "0",
+          "conversion_value": "0",
+          "period": [
+            "2026-10-31",
+            "2026-10-31"
+          ],
+          "cpa": null,
+          "roas": "0",
+          "min_conversions": "8",
+          "target_cpa": "12",
+          "target_roas": null
+        },
+        "data_quality": [
+          "CLICK_SESSION_GAP",
+          "CRM_GAP"
+        ],
+        "financial_implications": {
+          "observed_spend": "70",
+          "max_extra_proposed": "0",
+          "authorized_extra": 0
+        },
+        "recommended_action": "Rinvia l’aumento e verifica il percorso di conversione.",
+        "alternative": "Mantieni la spesa e raccogli altre prove.",
+        "budget_boundary": "0",
+        "currency": "EUR",
+        "stop_conditions": [
+          "tracking_failure",
+          "cap_reached",
+          "scope_changed"
+        ],
+        "review_date": "2026-11-19",
+        "required_approval": "human_budget_owner",
+        "assumptions": [
+          "attribution_is_not_lift",
+          "policy_from_user",
+          "no_execution"
+        ],
+        "missing": []
+      },
+      "benchmark": {
+        "status": "insufficient benchmark evidence",
+        "reference": null,
+        "excluded": []
+      },
+      "freshness": [
+        "CURRENT"
+      ],
+      "collections": [
+        "2026-11-12T08:00:00+00:00"
+      ]
+    }
+  ],
+  "as_of": "2026-11-12",
+  "language": "it",
+  "profile": "executive",
+  "tenant_id": "demo",
+  "comparisons": [
+    {
+      "reference_index": 0,
+      "index": 1,
+      "comparable": false,
+      "mismatches": [
+        "event_name",
+        "event_verification"
+      ]
+    },
+    {
+      "reference_index": 0,
+      "index": 2,
+      "comparable": true,
+      "delta": {
+        "cpm": "4.66666666666666666666666667",
+        "cpc": "0.1750",
+        "ctr": "0.000000000000000000000000000",
+        "link_ctr": null,
+        "cpa": null,
+        "cpl": null,
+        "cost_qualified_lead": null,
+        "cost_registration": null,
+        "cvr": "-6.25",
+        "roas": "-9.047619047619047619047619048",
+        "mer": null,
+        "cac": null,
+        "ltv_cac": null,
+        "frequency": null,
+        "cost_lpv": null,
+        "cost_engaged_session": null,
+        "video_completion_rate": null,
+        "click_to_view": null,
+        "lead_to_qualified": null,
+        "session_to_lead": null,
+        "session_to_purchase": null,
+        "budget_utilization": null,
+        "budget_pacing": null,
+        "contribution_margin": null,
+        "break_even_roas": null,
+        "break_even_cpa": null,
+        "revenue_per_click": null
+      },
+      "marginal_cpa": null,
+      "marginal_roas": null,
+      "basis": "descriptive difference, no causal estimate"
+    }
+  ]
+}

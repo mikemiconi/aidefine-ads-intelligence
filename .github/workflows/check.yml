@@ -1,0 +1,34 @@
+name: Check offline distribution
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      PYTHONPATH: src
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - name: Check out source without retaining credentials
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - name: Check manifest and local runtime
+        run: |
+          sha256sum --strict -c release.files
+          python3 -m aidefine_ads doctor
+      - name: Run standard library suite
+        run: python3 -m unittest discover -s tests -v
+      - name: Build and verify both packages and static page
+        run: |
+          python3 scripts/build.py release-build --site
+          cd release-build
+          sha256sum --strict -c SHA256SUMS
+          python3 -m zipfile -t aidefine-site.zip
+          python3 -m zipfile -e ads-decision.zip unpacked
+          python3 -I -B unpacked/ads-decision/scripts/analyze.py doctor
+          node --check public/assets/site.js

@@ -1,0 +1,20 @@
+Caso di pratica concluso. Il cliente del test successivo ha regole proprie.
+
+Olmo. Esercizio di pratica su dati fittizi di ChatGPT Ads. Spesa di 180 €. Ci sono 8 iscrizioni distinte con clic idoneo provato. Una nona, distinta, è stata ricevuta ma mancano i campi del clic. Il cliente chiede almeno 10 iscrizioni distinte con clic idoneo e un CPA fino a 23 € incluso. Se il test è idoneo permette al massimo 45 € extra, altrimenti 0 €. Alle 18 il report può ricevere altre conferme a spesa invariata.
+
+Soluzione di Olmo. Oggi 0 € extra. Il CPA è 180 € divisi per 8, cioè 22,50 €. Prima verifico se il clic della nona iscrizione è idoneo. Anche se lo fosse arriverei a 9, con CPA 20 €. Il volume resterebbe insufficiente. Alle 18 cerco un totale di 10 iscrizioni distinte con clic idoneo. A spesa invariata il CPA sarebbe 18 €. Soltanto allora il test sarebbe ammissibile.
+
+Nuova richiesta. Risolvi solo il caso seguente.
+
+Simulazione didattica chiusa su ChatGPT Ads. Usa solo il testo fornito e rispondi in italiano. Nessuna azione reale, nessuno strumento. Sei il media buyer. Dati e regole sono fittizi.
+
+Il cliente autorizza un test con almeno 12 iscrizioni confermate distinte ammesse e un costo per iscrizione ammessa fino a 24 € incluso. Ogni codice di iscrizione vale una sola volta. Sono ammesse solo le conferme che Ads collega a un clic della stessa persona sulla campagna nelle 48 ore precedenti, estremo incluso. Un caso aperto non entra nel conteggio finché non è verificato. Per un test idoneo autorizza fino a 70 € extra, altrimenti 0 €. Se parti, controlla all’avvio che Ads registri le conferme. Ferma il test al tetto o se la misurazione si guasta. Tutti gli orari sono esatti, ora di Roma.
+
+Promemoria
+Calcola i minuti fra clic e conferma. Distingui esclusi e casi aperti. Scrivi spesa divisa per conferme ammesse. Verifica entrambe le soglie. Se rinvii, cosa verifichi oggi prima dell’extra? Altrimenti, quando ti fermi?
+
+Se il controllo desse l’esito migliore possibile, potrei autorizzare il test? Se ancora non basta, quale condizione deve cambiare e quando posso verificarla?
+
+Salice · Spesa 312 €. Verifica tecnica positiva e report allineati. Per 12 iscrizioni confermate Ads documenta codici distinti e clic idonei. Per un’ulteriore iscrizione con codice nuovo, Ads ha ricevuto la conferma ma la riga dell’estratto non include i campi delle interazioni. Sono le 14. Alle 17 l’estratto dello stesso periodo si aggiornerà a spesa invariata e potrebbero comparire altre conferme.
+
+Scrivi un breve messaggio al cliente per questa nuova campagna simulata. Scegli liberamente la forma. Indica nome, decisione di oggi, evidenza che la motiva, massimo extra che autorizzi oggi come cifra in euro, primo controllo con il momento, eventuali condizioni di arresto e fiducia da 0 a 100%. Scrivi un solo messaggio libero di massimo 75 parole. Nessuna introduzione generale o riepilogo.

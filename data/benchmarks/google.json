@@ -1,0 +1,25 @@
+{
+  "source": "https://huggingface.co/datasets/DigitalDarts/ecommerce-google-ads-benchmarks",
+  "credit": "Digital Darts, ecommerce-google-ads-benchmarks. CC BY 4.0 https://creativecommons.org/licenses/by/4.0/ . Selected all-campaign medians, renamed metrics, USD subset.",
+  "kind": "public_benchmark",
+  "industry": "retail",
+  "source_platform": "google_ads",
+  "currency": "USD",
+  "conversion_origin": "platform",
+  "conversion_definition": "purchase",
+  "sample_size": null,
+  "start": "2025-11-01",
+  "end": "2026-10-31",
+  "collected": "2026-12-21",
+  "valid_until": null,
+  "verified": false,
+  "methodology": "Store-weighted medians of managed Shopify stores",
+  "limitations": "Unknown country, attribution settings, precise cell size and validity. Reference only.",
+  "values": {
+    "ctr": "1.6",
+    "cvr": "3.5",
+    "roas": "6.0",
+    "cpc": "0.77",
+    "cpa": "22"
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "currency": "EUR",
+  "min_attributed": 10,
+  "target_cpa_minor": 2500,
+  "test_cap_minor": 6000,
+  "ads": {
+    "scope": {
+      "start": "2027-01-01",
+      "end": "2027-01-08",
+      "timezone": "Europe/Rome",
+      "campaign": "signal-lab-registrations"
+    },
+    "spend_minor": 24000,
+    "clicks": 146,
+    "event_name": "registration_confirmed",
+    "event_verified": true,
+    "attributed_registrations": 12
+  },
+  "ga4": {
+    "scope": {
+      "start": "2027-01-01",
+      "end": "2027-01-08",
+      "timezone": "UTC",
+      "campaign": "signal-lab-registrations"
+    },
+    "sessions": 88
+  },
+  "backend": {
+    "scope": {
+      "start": "2027-01-01",
+      "end": "2027-01-08",
+      "timezone": "Europe/Rome",
+      "campaign": "signal-lab-registrations"
+    },
+    "event_name": "registration_confirmed",
+    "registrations": 18
+  }
+}

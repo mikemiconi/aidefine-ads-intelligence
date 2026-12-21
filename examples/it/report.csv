@@ -1,0 +1,52 @@
+﻿Campagna,Provenienza,Sezione,Contenuto
+ChatGPT Ads · Atlante · S01,synthetic,Spesa,"42,00 EUR"
+ChatGPT Ads · Atlante · S01,synthetic,Eventi,10
+ChatGPT Ads · Atlante · S01,synthetic,CPA,"4,20 EUR"
+ChatGPT Ads · Atlante · S01,synthetic,ROAS,"9,05"
+ChatGPT Ads · Atlante · S01,synthetic,Decision,BOUNDED_TEST
+ChatGPT Ads · Atlante · S01,synthetic,Sintesi,Proponi un test con tetto di spesa da approvare.
+ChatGPT Ads · Atlante · S01,synthetic,Obiettivo,Iscrizione · Attribuzione della piattaforma
+ChatGPT Ads · Atlante · S01,synthetic,Copertura dei dati,2026-10-31 – 2026-10-31 · Europe/Rome · 1 giorno · 0 duplicati esclusi
+ChatGPT Ads · Atlante · S01,synthetic,Indicatori,"CTR 2,67%   /   CPC 0,26 EUR   /   CPM 7,00 EUR   /   CVR 6,25%   /   Obiettivo CPA 12,00 EUR   /   Eventi min. 8"
+ChatGPT Ads · Atlante · S01,synthetic,Risultati principali,Clic e sessioni differiscono · CRM e piattaforma contano esiti diversi
+ChatGPT Ads · Atlante · S01,synthetic,Anomalie,Storico giornaliero consolidato insufficiente.
+ChatGPT Ads · Atlante · S01,synthetic,Confronto di riferimento,Dati insufficienti per un confronto affidabile.
+ChatGPT Ads · Atlante · S01,synthetic,Impatto economico,"Tetto extra proposto 20,00 EUR · Autorizzato 0"
+ChatGPT Ads · Atlante · S01,synthetic,Raccomandazioni,Fermati al limite o se la misurazione si interrompe. Serve approvazione.
+ChatGPT Ads · Atlante · S01,synthetic,Azioni in ordine di priorità,1 Conferma perimetro e soglie.  2 Chiedi il via libera al responsabile. Riesame entro il 2026-11-19
+ChatGPT Ads · Atlante · S01,synthetic,Ipotesi e limiti,L’attribuzione non dimostra causalità. Nessuna modifica automatica.
+ChatGPT Ads · Atlante · S01,synthetic,Fonti,Esercizio AiDefine · Dati sintetici · Estrazione recente
+ChatGPT Ads · Salice · S02,synthetic,Spesa,"56,00 EUR"
+ChatGPT Ads · Salice · S02,synthetic,Eventi,n.d.
+ChatGPT Ads · Salice · S02,synthetic,CPA,n.d.
+ChatGPT Ads · Salice · S02,synthetic,ROAS,n.d.
+ChatGPT Ads · Salice · S02,synthetic,Decision,FIX_TRACKING
+ChatGPT Ads · Salice · S02,synthetic,Sintesi,Verifica l’evento e recupera il conteggio attribuito.
+ChatGPT Ads · Salice · S02,synthetic,Obiettivo,Iscrizione · Attribuzione della piattaforma
+ChatGPT Ads · Salice · S02,synthetic,Copertura dei dati,2026-10-31 – 2026-10-31 · Europe/Rome · 1 giorno · 0 duplicati esclusi
+ChatGPT Ads · Salice · S02,synthetic,Indicatori,"CTR 2,67%   /   CPC 0,35 EUR   /   CPM 9,33 EUR   /   CVR n.d.   /   Obiettivo CPA 12,00 EUR   /   Eventi min. 8"
+ChatGPT Ads · Salice · S02,synthetic,Risultati principali,"Conteggio assente. Non si può dedurre uno zero. · Evento indicato page_view · Evento o attribuzione da verificare · Clic e sessioni differiscono · Confronto escluso · nome evento, verifica dell’evento"
+ChatGPT Ads · Salice · S02,synthetic,Anomalie,Storico giornaliero consolidato insufficiente.
+ChatGPT Ads · Salice · S02,synthetic,Confronto di riferimento,Dati insufficienti per un confronto affidabile.
+ChatGPT Ads · Salice · S02,synthetic,Impatto economico,"Tetto extra proposto 0,00 EUR · Autorizzato 0"
+ChatGPT Ads · Salice · S02,synthetic,Raccomandazioni,Segui un evento confermato dal modulo al report.
+ChatGPT Ads · Salice · S02,synthetic,Azioni in ordine di priorità,1 Verifica che un evento di prova arrivi una volta sola.  2 Chiedi il via libera al responsabile. Riesame entro il 2026-11-19
+ChatGPT Ads · Salice · S02,synthetic,Ipotesi e limiti,L’attribuzione non dimostra causalità. Nessuna modifica automatica. Mancano conversioni
+ChatGPT Ads · Salice · S02,synthetic,Fonti,Esercizio AiDefine · Dati sintetici · Estrazione recente
+ChatGPT Ads · Vela · S03,synthetic,Spesa,"70,00 EUR"
+ChatGPT Ads · Vela · S03,synthetic,Eventi,0
+ChatGPT Ads · Vela · S03,synthetic,CPA,n.d.
+ChatGPT Ads · Vela · S03,synthetic,ROAS,"0,00"
+ChatGPT Ads · Vela · S03,synthetic,Decision,HOLD
+ChatGPT Ads · Vela · S03,synthetic,Sintesi,Rinvia l’aumento e verifica il percorso di conversione.
+ChatGPT Ads · Vela · S03,synthetic,Obiettivo,Iscrizione · Attribuzione della piattaforma
+ChatGPT Ads · Vela · S03,synthetic,Copertura dei dati,2026-10-31 – 2026-10-31 · Europe/Rome · 1 giorno · 0 duplicati esclusi
+ChatGPT Ads · Vela · S03,synthetic,Indicatori,"CTR 2,67%   /   CPC 0,44 EUR   /   CPM 11,67 EUR   /   CVR 0,00%   /   Obiettivo CPA 12,00 EUR   /   Eventi min. 8"
+ChatGPT Ads · Vela · S03,synthetic,Risultati principali,"Zero eventi attribuiti. CPA non calcolabile. · Clic e sessioni differiscono · CRM e piattaforma contano esiti diversi · Variazione CPA n.d. · Δ CTR 0,00 pp"
+ChatGPT Ads · Vela · S03,synthetic,Anomalie,Storico giornaliero consolidato insufficiente.
+ChatGPT Ads · Vela · S03,synthetic,Confronto di riferimento,Dati insufficienti per un confronto affidabile.
+ChatGPT Ads · Vela · S03,synthetic,Impatto economico,"Tetto extra proposto 0,00 EUR · Autorizzato 0"
+ChatGPT Ads · Vela · S03,synthetic,Raccomandazioni,Verifica ogni passaggio prima di impegnare altra spesa.
+ChatGPT Ads · Vela · S03,synthetic,Azioni in ordine di priorità,1 Conferma perimetro e soglie.  2 Chiedi il via libera al responsabile. Riesame entro il 2026-11-19
+ChatGPT Ads · Vela · S03,synthetic,Ipotesi e limiti,L’attribuzione non dimostra causalità. Nessuna modifica automatica.
+ChatGPT Ads · Vela · S03,synthetic,Fonti,Esercizio AiDefine · Dati sintetici · Estrazione recente

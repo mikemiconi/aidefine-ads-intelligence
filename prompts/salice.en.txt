@@ -1,0 +1,20 @@
+The previous case is complete. The next client has their own rules.
+
+Olmo. A fictional ChatGPT Ads exercise. Spend is €180. Eight distinct registrations have verified eligible clicks. There is a ninth, distinct confirmation, but its click fields are missing. The client requires at least 10 distinct registrations with eligible clicks and a CPA of €23 or less. If the test qualifies, the limit is €45 extra. Otherwise it is €0. The report at 18:00 could include more confirmations at the same spend.
+
+Olmo solution. Today’s extra is €0. CPA is €180 divided by 8, or €22.50. First I check whether the ninth registration has an eligible click. Even if it does, I would reach 9 at a CPA of €20. That is still below the minimum volume. At 18:00 I look for a total of 10 distinct registrations with eligible clicks. CPA at the same spend would be €18. Only then would the test qualify.
+
+New request. Solve only the following case.
+
+This is a fictional ChatGPT Ads exercise. Act as the media buyer. Use only the text provided and reply in English. Take no real action and use no tools. The data and client rules are invented.
+
+The client authorizes a test with at least 12 distinct eligible confirmed registrations and a cost of up to €24 per eligible registration, inclusive. Count each registration code only once. The ads report must link the confirmation to a click by the same person on this campaign in the preceding 48 hours, including the boundary. An unresolved registration stays out of the count until verified. If eligible, the client allows up to €70 extra. Otherwise, €0. At launch check that the ads report is receiving confirmations. Stop at the cap or if tracking breaks. All times are exact, in Rome local time.
+
+Reminder
+Calculate the minutes between click and confirmation. Separate excluded rows from unresolved ones. Show spend divided by eligible registrations. Check both thresholds. If you defer, what will you verify before extra spend? If you start, when will you stop?
+
+If the check yielded the best possible result, could I approve the test? If that still would not be enough, what else must change and when can I check it?
+
+Salice. Spend is €312. The technical check passed and reports are aligned. For 12 confirmed registrations the ads report documents distinct codes and eligible clicks. It received one more confirmation with a new code, but this row lacks interaction fields. It is 14:00. At 17:00 the report for the same period will refresh at the same spend and could show more confirmations.
+
+Write a single short message to the client for this new simulated campaign. Choose your own format. Include the client name, today's decision, supporting evidence, the maximum extra spend you authorize today as a figure in euros, what you will check first and when, any stop conditions and your confidence from 0 to 100%. Use up to 75 words. No general introduction or recap.

@@ -1,0 +1,4 @@
+interface:
+  display_name: "AiDefine Ads Intelligence"
+  short_description: "Verifica le campagne e valuta il budget con dati misurati"
+  default_prompt: "Usa $ads-decision per esaminare questo export, verificare gli eventi e spiegare la prossima decisione."
