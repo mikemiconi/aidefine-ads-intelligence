@@ -5,6 +5,7 @@ from datetime import date, timedelta
 from .analytics import compare, groups, kpis, period_pair, totals
 from .benchmarks import match
 from .decisions import Policy, audit, decide
+from .export_measurement import measurement_for
 from .governance import Context, now
 from .insights import alerts, creative, forecast, scenarios
 from .normalization import convert_currency, fresh, normalize
@@ -195,6 +196,7 @@ def analyze(records, cfg, validation_only=False):
                 {r["collection_timestamp"] for r in batch if r.get("collection_timestamp")}
             ),
         )
+        item.update(measurement_for(batch, t, cfg, policy, decision, as_of, lang))
         if ctx.mode == "PREPARE":
             item["proposal"] = ctx.prepare(decision)
         if h is not None:

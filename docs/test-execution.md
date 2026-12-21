@@ -1,3 +1,7 @@
+# AiDefine Ads Intelligence · v0.2.0
+
+See the [current test report](../TEST_REPORT.md), [results for 16 cases](validation-matrix.md) and [migration guide](migration-v0.2.0.md). The following record describes the earlier release only.
+
 # Test execution · 21 December 2026
 
 ## Release candidate 0.1.1-rc.2

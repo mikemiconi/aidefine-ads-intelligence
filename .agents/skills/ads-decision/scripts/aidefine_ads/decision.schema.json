@@ -1,0 +1,387 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "AiDefine measurement v2",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "2.0"
+    },
+    "profile": {
+      "enum": [
+        "STRICT",
+        "BALANCED",
+        "PLATFORM_ONLY"
+      ]
+    },
+    "as_of": {
+      "type": "string"
+    },
+    "decision": {
+      "type": "string"
+    },
+    "reason": {
+      "type": "string"
+    },
+    "platform_cpa": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^(0|[1-9][0-9]*)\\.[0-9]{2}$"
+        },
+        "metric_name": {
+          "const": "platform_cpa"
+        },
+        "status": {
+          "enum": [
+            "AVAILABLE",
+            "MISSING_CONVERSIONS",
+            "ZERO_CONVERSIONS",
+            "MISSING_SPEND",
+            "INVALID_INPUT",
+            "INCOMPATIBLE_SCOPE"
+          ]
+        },
+        "currency": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[A-Z]{3}$"
+        },
+        "source": {
+          "const": "ads"
+        },
+        "spend": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^(0|[1-9][0-9]*)\\.[0-9]{2}$"
+        },
+        "attributed_conversions": {
+          "type": [
+            "integer",
+            "string",
+            "null"
+          ]
+        },
+        "event_name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "expected_event": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "event_verified": {
+          "type": "boolean"
+        },
+        "measurement_quality": {
+          "enum": [
+            "VERIFIED",
+            "UNKNOWN",
+            "PROVISIONAL",
+            "UNRELIABLE"
+          ]
+        },
+        "reporting_period": {
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "attribution_model": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "attribution_window": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "timezone": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "warnings": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "value",
+        "metric_name",
+        "status",
+        "currency",
+        "source",
+        "spend",
+        "attributed_conversions",
+        "event_name",
+        "expected_event",
+        "event_verified",
+        "measurement_quality",
+        "reporting_period",
+        "attribution_model",
+        "attribution_window",
+        "timezone",
+        "warnings"
+      ]
+    },
+    "cross_source_validation": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "enum": [
+            "PASS",
+            "FAIL",
+            "WARNING",
+            "INSUFFICIENT_DATA",
+            "NOT_APPLICABLE"
+          ]
+        },
+        "reason_codes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "affected_sources": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "checks": {
+          "type": "array",
+          "minItems": 16,
+          "items": {
+            "type": "object",
+            "properties": {
+              "check_id": {
+                "type": "string"
+              },
+              "status": {
+                "enum": [
+                  "PASS",
+                  "FAIL",
+                  "WARNING",
+                  "INSUFFICIENT_DATA",
+                  "NOT_APPLICABLE"
+                ]
+              },
+              "severity": {
+                "type": "string"
+              },
+              "observed_values": {},
+              "affected_sources": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "reason_code": {
+                "type": "string"
+              },
+              "explanation": {
+                "type": "string"
+              },
+              "recommended_action": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "blocking_for_budget": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "check_id",
+              "status",
+              "severity",
+              "observed_values",
+              "affected_sources",
+              "reason_code",
+              "explanation",
+              "recommended_action",
+              "blocking_for_budget"
+            ]
+          }
+        },
+        "impact": {
+          "enum": [
+            "UNKNOWN",
+            "NOT_APPLICABLE"
+          ]
+        },
+        "requires_reconciliation": {
+          "type": "boolean"
+        },
+        "external_coverage": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "status",
+        "reason_codes",
+        "affected_sources",
+        "checks",
+        "impact",
+        "requires_reconciliation",
+        "external_coverage"
+      ]
+    },
+    "budget_eligibility": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "enum": [
+            "BLOCKED",
+            "ELIGIBLE_FOR_PROPOSAL",
+            "REVIEW_REQUIRED",
+            "INSUFFICIENT_DATA"
+          ]
+        },
+        "eligibility_status": {
+          "enum": [
+            "BLOCKED",
+            "ELIGIBLE_FOR_PROPOSAL",
+            "REVIEW_REQUIRED",
+            "INSUFFICIENT_DATA"
+          ]
+        },
+        "performance_gate": {
+          "enum": [
+            "PASS",
+            "FAIL",
+            "WARNING",
+            "INSUFFICIENT_DATA",
+            "NOT_APPLICABLE"
+          ]
+        },
+        "measurement_gate": {
+          "enum": [
+            "PASS",
+            "FAIL",
+            "WARNING",
+            "INSUFFICIENT_DATA",
+            "NOT_APPLICABLE"
+          ]
+        },
+        "reconciliation_gate": {
+          "enum": [
+            "PASS",
+            "FAIL",
+            "WARNING",
+            "INSUFFICIENT_DATA",
+            "NOT_APPLICABLE"
+          ]
+        },
+        "policy_gate": {
+          "enum": [
+            "PASS",
+            "FAIL",
+            "WARNING",
+            "INSUFFICIENT_DATA",
+            "NOT_APPLICABLE"
+          ]
+        },
+        "approval_required": {
+          "const": true
+        },
+        "blocking_reasons": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "non_blocking_warnings": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "proposed_extra_budget": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)\\.[0-9]{2}$"
+        },
+        "authorized_extra_budget": {
+          "const": "0.00"
+        },
+        "budget_cap": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^(0|[1-9][0-9]*)\\.[0-9]{2}$"
+        },
+        "max_loss": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^(0|[1-9][0-9]*)\\.[0-9]{2}$"
+        },
+        "stop_conditions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "review_date": {
+          "type": "string"
+        },
+        "next_action": {
+          "type": "string"
+        },
+        "responsible_role": {
+          "const": "human_budget_owner"
+        }
+      },
+      "required": [
+        "status",
+        "eligibility_status",
+        "performance_gate",
+        "measurement_gate",
+        "reconciliation_gate",
+        "policy_gate",
+        "approval_required",
+        "blocking_reasons",
+        "non_blocking_warnings",
+        "proposed_extra_budget",
+        "authorized_extra_budget",
+        "budget_cap",
+        "max_loss",
+        "stop_conditions",
+        "review_date",
+        "next_action",
+        "responsible_role"
+      ]
+    }
+  },
+  "required": [
+    "schema_version",
+    "profile",
+    "as_of",
+    "decision",
+    "reason",
+    "platform_cpa",
+    "cross_source_validation",
+    "budget_eligibility"
+  ]
+}

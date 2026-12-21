@@ -15,11 +15,12 @@ def main(argv=None):
     p.add_argument(
         "--version", action="version", version="AiDefine Ads Intelligence " + __version__
     )
-    p.add_argument("command", choices=["validate", "analyze", "manifest", "doctor"])
+    p.add_argument("command", choices=["validate", "analyze", "manifest", "doctor", "case"])
     p.add_argument("files", nargs="*")
     p.add_argument("--config", type=Path)
     p.add_argument("--tenant")
-    p.add_argument("--language", choices=["it", "en"])
+    p.add_argument("--language", "--lang", choices=["it", "en"])
+    p.add_argument("--policy-profile", choices=["STRICT", "BALANCED", "PLATFORM_ONLY"])
     p.add_argument("--out", type=Path)
     p.add_argument("--formats", default="md,json,html,csv")
     args = p.parse_args(argv)
@@ -48,6 +49,25 @@ def main(argv=None):
             cfg["tenant_id"] = args.tenant
         if args.language:
             cfg["language"] = args.language
+        if args.policy_profile:
+            if (
+                "measurement_profile" in cfg
+                and cfg["measurement_profile"] != args.policy_profile
+            ):
+                raise ValueError("Profile conflicts with trusted config")
+            cfg["measurement_profile"] = args.policy_profile
+        if args.command == "case":
+            from .lab import analyze_case
+
+            if len(args.files) != 1 or set(cfg) - {"measurement_profile", "language"}:
+                raise ValueError(
+                    "Supply one synthetic ID and only language or measurement_profile"
+                )
+            result = analyze_case(
+                args.files[0], cfg.get("language", "it"), cfg.get("measurement_profile")
+            )
+            print(encode(result, indent=2))
+            return 0
         if not cfg.get("tenant_id"):
             raise ValueError("Supply --tenant or a scoped config")
         if not 1 <= len(args.files) <= 24:

@@ -1,5 +1,12 @@
 # Change log
 
+## 0.2.0 · Measurement and safety in ChatGPT Ads
+
+- 16 cases in two languages, Classic and Advanced, plus separate critical-error feedback.
+- Native Ads CPA, cross-source observations, profile gates and a zero-authorization boundary.
+- Group C in Classic now covers Ads CPA even during external discrepancies. Previous case 02 scores use a different key. [Migration](docs/migration-v0.2.0.md).
+- Verified UTC interval comparisons, two DST transitions, attribution, missing inputs and incremental limits. [Test report](TEST_REPORT.md).
+
 ## 0.1.1-rc.2 · ChatGPT Ads practice
 
 - Present neutral cases with all options before scoring. The question command runs without importing the evaluator.

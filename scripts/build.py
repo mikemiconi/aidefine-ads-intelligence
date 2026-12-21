@@ -9,7 +9,7 @@ from pathlib import Path, PurePosixPath
 
 ROOT = Path(__file__).resolve().parents[1]
 LIST = "release.files"
-VERSION = "0.1.1-rc.2"
+VERSION = "0.2.0"
 FORBIDDEN = {
     ".git",
     ".env",
@@ -99,7 +99,7 @@ def skill_tree(items):
     for name, body in items.items():
         if name.startswith("skill/"):
             dest = name[6:]
-        elif name.startswith("src/aidefine_ads/") and name.endswith(".py"):
+        elif name.startswith("src/aidefine_ads/") and name.endswith((".py", ".json")):
             dest = "scripts/" + name[4:]
         elif name.startswith("fixtures/"):
             dest = name
@@ -175,6 +175,10 @@ def build(out, only=False, site=False):
         page = render(items, outputs, VERSION)
         outputs["aidefine-site.zip"] = archive("", page)
         outputs.update({"public/" + name: body for name, body in page.items()})
+    if not only:
+        outputs[f"aidefine-ads-intelligence-v{VERSION}.zip"] = outputs[
+            "aidefine-ads-intelligence.zip"
+        ]
     outputs["SHA256SUMS"] = sums(
         {n: b for n, b in outputs.items() if n.endswith(".zip") and "/" not in n}
     )

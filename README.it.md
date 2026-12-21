@@ -2,7 +2,7 @@
 
 **ChatGPT Ads · Laboratorio gratuito per media buyer · Skill per Codex**
 
-[Prova quattro casi online](https://mikemiconi.github.io/aidefine-ads-intelligence/) · [Scarica la skill](https://github.com/mikemiconi/aidefine-ads-intelligence/releases/download/v0.1.1-rc.2/ads-decision.zip) · [Progetto completo](https://github.com/mikemiconi/aidefine-ads-intelligence/releases/download/v0.1.1-rc.2/aidefine-ads-intelligence.zip) · [Versione e impronte digitali](https://github.com/mikemiconi/aidefine-ads-intelligence/releases/tag/v0.1.1-rc.2)
+[Prova quattro casi online](https://mikemiconi.github.io/aidefine-ads-intelligence/) · [Scarica la skill](https://github.com/mikemiconi/aidefine-ads-intelligence/releases/download/v0.2.0/ads-decision.zip) · [Progetto completo](https://github.com/mikemiconi/aidefine-ads-intelligence/releases/download/v0.2.0/aidefine-ads-intelligence.zip) · [Versione e impronte digitali](https://github.com/mikemiconi/aidefine-ads-intelligence/releases/tag/v0.2.0)
 
 [English](README.md) · [Installazione](docs/installation.md) · [Capacità verificate](docs/capabilities.md) · [Prove eseguite](docs/test-execution.md)
 
@@ -12,7 +12,9 @@
 
 Per iniziare dal browser, [rispondi al cliente](https://mikemiconi.github.io/aidefine-ads-intelligence/#demo). Non servono account o file. Per provare solo la skill estrai la cartella `ads-decision` in `.agents/skills/` in un nuovo progetto. All’avvio scegli **Teach me** per vedere un esempio o **Test me** per decidere in autonomia.
 
-**Come si svolge la prova.** In Test me scegli un codice per ciascun gruppo da A a E. Python assegna 20 punti per ognuno dei cinque criteri. Valuta decisione, evidenza, CPA utilizzabile, prossimo controllo e gestione del budget. Se rispondi a parole, conferma le cinque scelte prima della correzione. Gli esempi guidati sono senza voto. Il punteggio descrive la risposta al caso e non certifica la competenza professionale.
+La skill include **16 casi sintetici**. In Classic, Test me chiede cinque scelte da 20 punti. In Advanced valuta sette dimensioni, compreso il confronto tra fonti. La domanda C riguarda il CPA di Ads. Un voto alto può accompagnarsi a un **errore critico** se proponi una spesa oltre il limite o senza approvazione. Teach me spiega un esempio senza voto.
+
+[Guida alla versione 0.2.0](docs/migration-v0.2.0.md) · [Risultati dei test](TEST_REPORT.md) · [Matrice dei casi con soluzioni](docs/validation-matrix.md)
 
 **In ChatGPT** apri una chat ordinaria, premi **+**, cerca **AiDefine** e seleziona **AiDefine Ads Intelligence**. Chiedi di eseguire `doctor` e avviare il laboratorio. Controlla la [guida di installazione](docs/installation.md) se hai già una versione precedente.
 
@@ -40,7 +42,7 @@ PYTHONPATH=src python3 -B -m aidefine_ads validate /percorso/export.csv --tenant
 
 Un rapporto reale richiede un file di configurazione distinto. Consulta [schema, soglie ed esempi](docs/usage.md). Se mancano definizione, finestra, valuta, evento verificato o dati consolidati, chiarisci il perimetro. Il CRM resta separato dall’attribuzione pubblicitaria. Un costo per azione non calcolabile resta tale.
 
-## Stato della versione candidata 0.1.1-rc.2
+## Stato della versione 0.2.0
 
 - Funzionano file CSV, TSV, JSON, ZIP, XLSX con dipendenze facoltative e i quattro casi originari del Field Lab v0.3. I [report di esempio](examples/en/report.html) sono sintetici.
 - Gli adattatori delle piattaforme sono provati con risposte simulate. Serve un host autorizzato per collegare account. [Integrazioni](docs/connectors.md) · [Fonti](docs/research/platform-capabilities.md).

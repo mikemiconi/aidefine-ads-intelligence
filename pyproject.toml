@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "aidefine-ads-intelligence"
-version = "0.1.1rc2"
+version = "0.2.0"
 description = "Local reporting and decision support for aggregate advertising exports"
 requires-python = ">=3.11"
 dependencies = []
@@ -19,6 +19,9 @@ qa = ["coverage>=7,<8", "ruff>=0.13,<1", "mypy>=1.15,<3", "PyYAML>=6,<7"]
 
 [project.scripts]
 aidefine-ads = "aidefine_ads.cli:main"
+
+[tool.setuptools.package-data]
+aidefine_ads = ["cases/*.json","decision.schema.json"]
 
 [tool.setuptools.packages.find]
 where = ["src"]

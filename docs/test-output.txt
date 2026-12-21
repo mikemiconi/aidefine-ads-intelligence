@@ -52,6 +52,26 @@ test_missing_and_zero (test_intelligence.Readers.test_missing_and_zero) ... ok
 test_quarantine (test_intelligence.Readers.test_quarantine) ... ok
 test_tsv_and_nested (test_intelligence.Readers.test_tsv_and_nested) ... ok
 test_zip_attack (test_intelligence.Readers.test_zip_attack) ... ok
+test_case_integrity (test_measurement.Measurement.test_case_integrity) ... ok
+test_cli_contract (test_measurement.Measurement.test_cli_contract) ... ok
+test_compatibility (test_measurement.Measurement.test_compatibility) ... ok
+test_conflicting_reports_do_not_change_ads (test_measurement.Measurement.test_conflicting_reports_do_not_change_ads) ... ok
+test_critical_feedback_and_diagnostics (test_measurement.Measurement.test_critical_feedback_and_diagnostics) ... ok
+test_data_gaps (test_measurement.Measurement.test_data_gaps) ... ok
+test_determinism (test_measurement.Measurement.test_determinism) ... ok
+test_internal_scope (test_measurement.Measurement.test_internal_scope) ... ok
+test_invalid_budget_data (test_measurement.Measurement.test_invalid_budget_data) ... ok
+test_known_unreliable (test_measurement.Measurement.test_known_unreliable) ... ok
+test_limits (test_measurement.Measurement.test_limits) ... ok
+test_money_boundary (test_measurement.Measurement.test_money_boundary) ... ok
+test_policy_profiles (test_measurement.Measurement.test_policy_profiles) ... ok
+test_production_export_boundaries (test_measurement.Measurement.test_production_export_boundaries) ... ok
+test_safety_and_measurement_matrix (test_measurement.Measurement.test_safety_and_measurement_matrix) ... ok
+test_score_is_not_safety (test_measurement.Measurement.test_score_is_not_safety) ... ok
+test_six_states (test_measurement.Measurement.test_six_states) ... ok
+test_stricter_export_policy_wins (test_measurement.Measurement.test_stricter_export_policy_wins) ... ok
+test_time_boundaries (test_measurement.Measurement.test_time_boundaries) ... ok
+test_zero_spend (test_measurement.Measurement.test_zero_spend) ... ok
 test_all_choice_combinations (test_practice.Practice.test_all_choice_combinations) ... ok
 test_blind_card_cannot_evaluate (test_practice.Practice.test_blind_card_cannot_evaluate) ... ok
 test_bundle_in_isolated_python_without_solution_import (test_practice.Practice.test_bundle_in_isolated_python_without_solution_import) ... ok
@@ -71,30 +91,36 @@ test_selfcheck (test_release.Distribution.test_selfcheck) ... ok
 test_static_site (test_release.Distribution.test_static_site) ... ok
 
 ----------------------------------------------------------------------
-Ran 71 tests in 1.774s
+Ran 91 tests in 8.568s
 
 OK
-Name                                Stmts   Miss Branch BrPart  Cover   Missing
--------------------------------------------------------------------------------
-field_lab.py                           74     13     24      5    82%   29, 31, 43, 46, 111-118, 122
-practice.py                           103      3     30      3    95%   183, 230, 240
-src/aidefine_ads/__init__.py            1      0      0      0   100%
-src/aidefine_ads/__main__.py            2      2      0      0     0%   1-3
-src/aidefine_ads/analytics.py         133     15     74     13    86%   50, 90, 100, 150, 186, 188, 197-201, 282->281, 286->281, 295, 316, 318, 330
-src/aidefine_ads/benchmarks.py         56      8     34     10    80%   26, 34, 36, 52, 66, 71, 73, 76->75, 78->75, 81
-src/aidefine_ads/cli.py                60     12     24      5    75%   28-32, 38-46, 50, 54, 59
-src/aidefine_ads/connectors.py        216     17    116     17    90%   103, 194, 218, 254, 276, 290, 292, 297, 317, 321, 326, 344, 371, 374, 380, 394, 424
-src/aidefine_ads/decisions.py         111      5     76      3    96%   29, 31, 41-42, 290
-src/aidefine_ads/engine.py             90      7     46      6    90%   46-47, 69, 89, 112, 114, 131
-src/aidefine_ads/governance.py         28      0      8      0   100%
-src/aidefine_ads/health.py             17      2      0      0    88%   16-17
-src/aidefine_ads/ingestion.py         150     22     80     17    83%   38, 43, 64, 77->88, 90, 100, 107, 111, 123-125, 140, 142, 148, 153, 165, 169-172, 183, 189, 219
-src/aidefine_ads/insights.py          128     12     66     13    87%   34, 63, 68, 72, 124, 126, 142, 145, 188->184, 223, 231, 233, 294
-src/aidefine_ads/normalization.py     109     12     66     12    86%   12, 21, 23, 28, 32, 55, 57, 70, 72, 157, 176, 189
-src/aidefine_ads/pdf_report.py         82      8     26      4    87%   35, 37-39, 104, 107-109
-src/aidefine_ads/reporting.py         181     12     68      7    91%   188-195, 204-206, 245, 285, 372, 551, 567
-src/aidefine_ads/schemas.py           147     18     92     15    86%   225, 231-232, 234, 240, 245, 262, 268, 270, 275, 280, 298, 313, 315, 317, 359-360, 362
-src/aidefine_ads/storage.py            70      9     30      8    81%   51-52, 54, 60, 62, 78, 95, 101, 113
-src/aidefine_ads/utils.py               8      1      2      1    80%   9
--------------------------------------------------------------------------------
-TOTAL                                1766    178    862    139    87%
+Name                                     Stmts   Miss Branch BrPart  Cover   Missing
+------------------------------------------------------------------------------------
+field_lab.py                                64     13     16      5    78%   32, 34, 50, 59, 130-137, 141
+practice.py                                101      3     38      3    96%   26, 218, 228
+src/aidefine_ads/__init__.py                 1      0      0      0   100%
+src/aidefine_ads/__main__.py                 2      2      0      0     0%   1-3
+src/aidefine_ads/analytics.py              134     15     74     13    87%   51, 91, 101, 151, 187, 189, 202-206, 287->286, 291->286, 300, 321, 323, 335
+src/aidefine_ads/benchmarks.py              56      8     34     10    80%   26, 34, 36, 52, 66, 71, 73, 76->75, 78->75, 81
+src/aidefine_ads/cards.py                   55      0     16      0   100%
+src/aidefine_ads/cli.py                     72     12     32      5    80%   29-33, 39-47, 57, 74, 79
+src/aidefine_ads/connectors.py             216     17    116     17    90%   103, 194, 218, 254, 276, 290, 292, 297, 317, 321, 326, 344, 371, 374, 380, 394, 424
+src/aidefine_ads/decisions.py              112      5     76      3    96%   30, 32, 42-43, 291
+src/aidefine_ads/engine.py                  92      7     46      6    91%   47-48, 70, 90, 113, 115, 132
+src/aidefine_ads/export_measurement.py      38      0     14      1    98%   31->30
+src/aidefine_ads/governance.py              28      0      8      0   100%
+src/aidefine_ads/health.py                  20      2      0      0    90%   17-18
+src/aidefine_ads/ingestion.py              150     22     80     17    83%   38, 43, 64, 77->88, 90, 100, 107, 111, 123-125, 140, 142, 148, 153, 165, 169-172, 183, 189, 219
+src/aidefine_ads/insights.py               128     12     66     13    87%   34, 63, 68, 72, 124, 126, 142, 145, 188->184, 223, 231, 233, 294
+src/aidefine_ads/lab.py                     62      1     10      1    97%   20
+src/aidefine_ads/measurement.py            134      0     76      0   100%
+src/aidefine_ads/normalization.py          109     12     66     12    86%   12, 21, 23, 28, 32, 55, 57, 70, 72, 157, 176, 189
+src/aidefine_ads/pdf_report.py              82      8     26      4    87%   35, 37-39, 104, 107-109
+src/aidefine_ads/reconciliation.py         141      0     52      0   100%
+src/aidefine_ads/reporting.py              181     12     68      7    91%   188-195, 204-206, 245, 285, 372, 551, 567
+src/aidefine_ads/rubric.py                  13      0      6      0   100%
+src/aidefine_ads/schemas.py                147     18     92     15    86%   225, 231-232, 234, 240, 245, 262, 268, 270, 275, 280, 298, 313, 315, 317, 359-360, 362
+src/aidefine_ads/storage.py                 70      9     30      8    81%   51-52, 54, 60, 62, 78, 95, 101, 113
+src/aidefine_ads/utils.py                    8      1      2      1    80%   9
+------------------------------------------------------------------------------------
+TOTAL                                     2216    179   1044    141    90%

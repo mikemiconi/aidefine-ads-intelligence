@@ -21,7 +21,7 @@ import practice
 
 KEYS = {
     "01": ("MEASURE FIRST", "A2 B5 C1 D3 E1"),
-    "02": ("INVESTIGATE", "A4 B3 C1 D2 E1"),
+    "02": ("INVESTIGATE", "A4 B3 C3 D2 E1"),
     "03": ("HOLD", "A1 B2 C1 D1 E1"),
     "04": ("BOUNDED TEST", "A3 B4 C3 D4 E2"),
 }
@@ -38,8 +38,8 @@ class Practice(unittest.TestCase):
         for cid in KEYS:
             with (
                 patch.object(practice, "feedback", side_effect=AssertionError),
-                patch.object(field_lab, "evaluate", side_effect=AssertionError),
-                patch.object(practice, "load_case", wraps=practice.load_case) as reader,
+                patch.object(practice, "analyze_case", side_effect=AssertionError),
+                patch.object(practice, "read_case", wraps=practice.read_case) as reader,
             ):
                 out = self.invoke("show", cid)
                 reader.assert_called_once_with(cid)
@@ -77,7 +77,7 @@ class Practice(unittest.TestCase):
             out = self.invoke("grade", cid, *KEYS[other][1].split())
             self.assertIn(KEYS[cid][0], out)
             self.assertIn("40/100", out)
-            self.assertIn("CPA non disponibile", out)
+            self.assertIn("CPA Ads non disponibile", out)
             self.assertIn("proposta massima €0.00", out)
 
     def test_twin_fact_and_budget_difference(self):
@@ -90,15 +90,15 @@ class Practice(unittest.TestCase):
         )
         ans = "A3 B3 C3 D4 E2".split()
         bad = self.invoke("grade", "02", *ans)
-        self.assertIn("20/100", bad)
+        self.assertIn("40/100", bad)
         self.assertIn("Solo GA4 usa UTC. Ads e CRM usano Europe/Rome.", bad)
-        self.assertIn("CPA non disponibile", bad)
-        self.assertNotIn("CPA €20", bad)
+        self.assertIn("CPA Ads €20.00", bad)
+        self.assertIn("BLOCKED", bad)
         self.assertIn("proposta massima €0.00", bad)
         self.assertNotIn("BOUNDED TEST", bad)
         aligned = self.invoke("grade", "04", *ans)
         self.assertIn("80/100", aligned)
-        self.assertIn("CPA €20.00", aligned)
+        self.assertIn("CPA Ads €20.00", aligned)
         self.assertIn("proposta massima €60.00", aligned)
         self.assertIn("autorizzati €0", aligned)
         self.assertIn("approvazione", aligned)
@@ -110,16 +110,16 @@ class Practice(unittest.TestCase):
             "",
             "A4 B3 C1 D2",
             "A4 A3 C1 D2 E1",
-            "A4 B3 C1 D2 E1 E2",
+            "A4 B3 C3 D2 E1 E2",
             "A0 B3 C1 D2 E1",
-            "A4 B3 C1 D2 E1;exit",
+            "A4 B3 C3 D2 E1;exit",
             "A4 B3 C1 D2 E4",
             "I think the CPA is 20",
         ):
             err = io.StringIO()
             with (
                 patch.object(practice, "feedback", side_effect=AssertionError),
-                patch.object(practice, "load_case", side_effect=AssertionError),
+                patch.object(practice, "analyze_case", side_effect=AssertionError),
                 redirect_stderr(err),
                 self.assertRaises(SystemExit) as exc,
             ):
@@ -142,7 +142,7 @@ class Practice(unittest.TestCase):
 
     def test_guided_has_no_grade_or_second_case(self):
         for cid, (verdict, _) in KEYS.items():
-            with patch.object(field_lab, "evaluate", wraps=field_lab.evaluate) as ev:
+            with patch.object(practice, "analyze_case", wraps=practice.analyze_case) as ev:
                 out = self.invoke("teach", cid)
                 ev.assert_called_once()
                 self.assertIn(verdict, out)
@@ -181,7 +181,7 @@ class Practice(unittest.TestCase):
                 self.assertEqual(
                     invoke("grade", cid, *key.split()), self.invoke("grade", cid, *key.split())
                 )
-            script.with_name("field_lab.py").write_text(
+            (script.parent / "aidefine_ads" / "measurement.py").write_text(
                 "raise RuntimeError('No early evaluation')\n"
             )
             for cid in KEYS:

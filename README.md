@@ -2,7 +2,7 @@
 
 **ChatGPT Ads · Free practice for media buyers · Codex skill**
 
-[Try four decisions](https://mikemiconi.github.io/aidefine-ads-intelligence/en.html) · [Download ads-decision.zip](https://github.com/mikemiconi/aidefine-ads-intelligence/releases/download/v0.1.1-rc.2/ads-decision.zip) · [Full project](https://github.com/mikemiconi/aidefine-ads-intelligence/releases/download/v0.1.1-rc.2/aidefine-ads-intelligence.zip) · [Release and checksums](https://github.com/mikemiconi/aidefine-ads-intelligence/releases/tag/v0.1.1-rc.2)
+[Try four decisions](https://mikemiconi.github.io/aidefine-ads-intelligence/en.html) · [Download ads-decision.zip](https://github.com/mikemiconi/aidefine-ads-intelligence/releases/download/v0.2.0/ads-decision.zip) · [Full project](https://github.com/mikemiconi/aidefine-ads-intelligence/releases/download/v0.2.0/aidefine-ads-intelligence.zip) · [Release and checksums](https://github.com/mikemiconi/aidefine-ads-intelligence/releases/tag/v0.2.0)
 
 A client spent €240 and sees 18 registrations tagged in the CRM. Ads reports page views only. Would you authorize another €60? Try the case before opening the solution.
 
@@ -20,10 +20,12 @@ Practice with the free [Ads Field Lab](docs/lab/README.md) and [workbook](workbo
 ## Three ways to start
 
 1. **Browser.** The [interactive lesson](https://mikemiconi.github.io/aidefine-ads-intelligence/en.html) uses the four original Python verdicts. No ad account, uploads or sign-up.
-2. **Codex.** Download [the skill ZIP](https://github.com/mikemiconi/aidefine-ads-intelligence/releases/download/v0.1.1-rc.2/ads-decision.zip), extract the folder into `.agents/skills/` in a new project and open that project root. Type `$ads-decision start`. Choose **Teach me** or **Test me**.
+2. **Codex.** Download [the skill ZIP](https://github.com/mikemiconi/aidefine-ads-intelligence/releases/download/v0.2.0/ads-decision.zip), extract the folder into `.agents/skills/` in a new project and open that project root. Type `$ads-decision start`. Choose **Teach me** or **Test me**.
 3. **Python.** Use the steps below for the same deterministic rules. For ChatGPT, see the [workspace requirements](docs/installation.md). In a regular ChatGPT conversation choose **+ → AiDefine Ads Intelligence** by searching for AiDefine. Ask to start the lab. Confirm the installed version with `doctor`.
 
-**How scoring works.** In Test me, read the card and choose one code for each group A–E. Python awards 20 points each for the decision, evidence, usable CPA, next check and budget safeguards. Only a complete submission opens feedback. A written explanation alone receives no score. Teach me examples are ungraded. The score describes one response, with no inference about professional competence.
+The installed skill includes **16 synthetic cases**. Classic grades five choices worth 20 points each. Advanced grades seven dimensions. C asks for native Ads CPA. A critical budget error remains visible even with a high numeric score. Free text alone receives no grade. Teach me provides an ungraded demonstration.
+
+[Migration guide](docs/migration-v0.2.0.md) · [Test report](TEST_REPORT.md) · [Matrix with solutions](docs/validation-matrix.md)
 
 ## Run locally
 
@@ -42,7 +44,7 @@ Open `reports/first-run/report.html`. See the [synthetic example](examples/en/re
 
 ## Release boundary
 
-Release candidate 0.1.1-rc.2 of Intelligence preserves Field Lab v0.3. File analysis and reports work locally. Provider request adapters have mock evidence only. No account is connected. READ is the default. PREPARE creates local proposals. WRITE, scheduled jobs and delivery are disabled. Attribution is not a measure of incremental impact. No evidence of human learning or profitability is claimed.
+Release 0.2.0 of Intelligence preserves Field Lab v0.3. File analysis and reports work locally. Provider request adapters have mock evidence only. No account is connected. READ is the default. PREPARE creates local proposals. WRITE, scheduled jobs and delivery are disabled. Attribution is not a measure of incremental impact. No evidence of human learning or profitability is claimed.
 
 [Architecture](docs/architecture.md) · [Migration](docs/migration.md) · [Connectors](docs/connectors.md) · [Research](docs/research/research-log.md) · [Data](docs/datasets.md) · [Licenses](docs/licences.md) · [Roadmap](docs/roadmap.md) · [Changes](CHANGELOG.md). Independent AiDefine project. No endorsement by OpenAI or other platforms.
 

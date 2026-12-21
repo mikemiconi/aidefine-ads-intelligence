@@ -1,0 +1,58 @@
+{
+  "id": "13",
+  "as_of": "2027-01-12",
+  "ads": {
+    "campaign_id": "signal-lab-registrations",
+    "period": [
+      "2027-01-01",
+      "2027-01-08"
+    ],
+    "timezone": "Europe/Rome",
+    "bounds": "inclusive",
+    "complete": true,
+    "collection_date": "2027-01-11",
+    "provenance": "synthetic",
+    "utm_campaign": "signal-lab",
+    "source_platform": "chatgpt",
+    "account_id": "lab",
+    "currency": "EUR",
+    "spend": 240,
+    "clicks": 146,
+    "event_name": "registration_confirmed",
+    "event_verified": true,
+    "conversions": 12,
+    "conversion_origin": "platform",
+    "conversion_definition": "registration_confirmed",
+    "attribution_window": "7d_click",
+    "attribution_model": "last_click",
+    "duplicates": false,
+    "mature": true
+  },
+  "sources": {
+    "CRM": {
+      "campaign_id": "signal-lab-registrations",
+      "period": [
+        "2027-01-01",
+        "2027-01-08"
+      ],
+      "timezone": "Europe/Rome",
+      "bounds": "inclusive",
+      "complete": true,
+      "collection_date": "2027-01-11",
+      "provenance": "synthetic",
+      "utm_campaign": "signal-lab",
+      "tagged": true,
+      "event_name": "registration_confirmed",
+      "registrations": 18,
+      "same_population": false
+    }
+  },
+  "policy": {
+    "profile": "STRICT",
+    "expected_event": "registration_confirmed",
+    "target_cpa": 25,
+    "min_conversions": 10,
+    "test_cap": 60,
+    "review_days": 7
+  }
+}

@@ -7,6 +7,7 @@ from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 from . import __version__
 from .engine import analyze
 from .governance import Context, manifest
+from .lab import diagnostics
 
 
 def check():
@@ -34,7 +35,11 @@ def check():
         and group["kpis"]["cpa"]["value"] is None,
         "read_only": Context("selfcheck").mode == "READ" and manifest()["mutations"] is False,
     }
+    extras, total = diagnostics()
+    checks.update(extras)
     return {
+        "case_count": total,
+        "schema_version": "2.0",
         "ok": all(checks.values()),
         "version": __version__,
         "checks": checks,

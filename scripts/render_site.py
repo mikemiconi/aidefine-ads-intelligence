@@ -85,13 +85,13 @@ def exercise(items, lang):
             {
                 "measure_first": "Il gestionale conta le iscrizioni con il tag. Ads misura solo le visualizzazioni. Il trattino indica un dato assente. Verifica che un’iscrizione confermata arrivi una volta sola e recupera il conteggio attribuito prima di aumentare la spesa.",
                 "hold": "Qui lo zero è misurato. Il costo per iscrizione attribuita non è calcolabile. Mantieni il budget e verifica dove si interrompe il percorso fra clic e conferma.",
-                "investigate": "GA4 usa UTC, mentre gli altri report usano l’ora di Roma. Riesporta lo stesso intervallo con un unico fuso e verifica di nuovo il conteggio. Il laboratorio sospende la decisione finché i periodi differiscono.",
+                "investigate": "Il CPA di Ads è 20 € (240 € / 12). GA4 usa UTC, mentre gli altri report usano l’ora di Roma. Riesporta lo stesso intervallo con un unico fuso e verifica di nuovo il conteggio. Il laboratorio sospende la decisione finché i periodi differiscono.",
                 "bounded_test": "Il costo per iscrizione attribuita è {} e il volume supera la soglia richiesta. Proponi un test fino a {}, con approvazione umana. Fermati al limite o se si interrompe la misurazione.",
             },
             {
                 "measure_first": "Tagged registrations in the CRM are not attributed results. Ads only measures page views. The dash is a missing count. Verify one confirmed registration arrives exactly once and retrieve the attributed count before increasing spend.",
                 "hold": "This is a measured zero. Cost per attributed registration is undefined. Hold the budget and check where visitors drop out between click and confirmation.",
-                "investigate": "GA4 uses UTC while the other reports use Rome time. Export one common interval and check the attributed count again. The lab defers the decision while scopes differ.",
+                "investigate": "Ads CPA is €20 (€240 / 12). GA4 uses UTC while the other reports use Rome time. Export one common interval and check the attributed count again. The lab defers the decision while scopes differ.",
                 "bounded_test": "Cost per attributed registration is {} and volume exceeds the required threshold. Propose a test up to {} with human approval. Stop at the cap or if tracking breaks.",
             },
         )[outcome]

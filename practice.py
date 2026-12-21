@@ -1,239 +1,227 @@
-"""Two-stage practice for the four bundled ChatGPT Ads cases. No session storage."""
+"""One card per turn. No grading or import of the evaluator during show."""
 
 import argparse
 import json
 import sys
+from decimal import Decimal
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 BASE = HERE.parent if HERE.name == "scripts" else HERE
+sys.path.insert(0, str(HERE if HERE.name == "scripts" else HERE / "src"))
+try:
+    from aidefine_ads.cards import HEADERS, OPTIONS, bank, card
+    from aidefine_ads.lab import IDS, analyze_case, read_case
+    from aidefine_ads.rubric import WEIGHTS, critical, score
+finally:
+    sys.path.pop(0)
 CASES = {"01": "missing", "02": "mismatch", "03": "zero", "04": "verified"}
-POINTS = 20
-
-# Same alternatives and order in both languages. These are choices, not a key.
-QUESTIONS = {
-    "it": (
-        (
-            "Decisione",
-            "Mantenere",
-            "Verificare l’evento",
-            "Proporre un test",
-            "Allineare i report",
-        ),
-        (
-            "Evidenza",
-            "18 attribuite perché nel CRM",
-            "Zero verificato",
-            "Solo GA4 usa UTC",
-            "12 attribuite e periodi allineati",
-            "Iscrizioni non misurate",
-        ),
-        ("CPA utilizzabile", "Non disponibile", "0 €", "20 €", "13,33 €"),
-        (
-            "Prossimo controllo",
-            "Percorso e finestra di attribuzione",
-            "Uniformare intervalli e fusi",
-            "Verificare un’iscrizione e recuperare il conteggio",
-            "Monitorare CPA e misurazione durante il test",
-        ),
-        (
-            "Budget",
-            "Nessun extra ora",
-            "Proporre il tetto con approvazione umana e stop manuale al limite o se salta la misurazione",
-            "Partire subito con stop automatico",
-        ),
-    ),
-    "en": (
-        ("Decision", "Hold", "Check the event", "Propose a test", "Align reports"),
-        (
-            "Evidence",
-            "18 attributed because in CRM",
-            "Verified zero",
-            "Only GA4 uses UTC",
-            "12 attributed with aligned periods",
-            "Registrations unmeasured",
-        ),
-        ("Usable CPA", "Unavailable", "€0", "€20", "€13.33"),
-        (
-            "Next check",
-            "Funnel and attribution window",
-            "Align periods and time zones",
-            "Verify a registration and retrieve its count",
-            "Monitor CPA and tracking during the test",
-        ),
-        (
-            "Budget",
-            "No extra spend now",
-            "Propose the cap with human approval and manual stop at the limit or on tracking failure",
-            "Start immediately with automatic stop",
-        ),
-    ),
-}
 
 
 def load_case(case_id: str) -> dict:
-    filename = f"measurement_{CASES[case_id]}.json"
-    return json.loads((BASE / "fixtures" / filename).read_text(encoding="utf-8"))
+    if case_id in CASES:
+        return json.loads(
+            (BASE / "fixtures" / f"measurement_{CASES[case_id]}.json").read_bytes()
+        )
+    return read_case(case_id)
 
 
-def options(lang: str) -> dict[str, dict[str, str]]:
+def options(lang: str, cid="01", mode="classic") -> dict[str, dict[str, str]]:
     return {
-        label: {label + str(i): item for i, item in enumerate(row[1:], 1)}
-        for label, row in zip("ABCDE", QUESTIONS[lang], strict=True)
+        k: {code: OPTIONS[f][x][lang == "en"] for code, x in choices.items()}
+        for k, (f, choices) in bank(cid, mode).items()
     }
 
 
-def card(case_id: str, lang: str) -> str:
-    """Render observations only. Do not load the evaluator or its answer key here."""
-    data = load_case(case_id)
-    ads, ga, back = data["ads"], data["ga4"], data["backend"]
-    it = lang == "it"
-    title = "Caso sintetico" if it else "Synthetic case"
-    lines = [f"ChatGPT Ads · {title} {case_id} · {ads['scope']['campaign']}"]
-    for source, stats in (("Ads", ads), ("GA4", ga), ("CRM", back)):
-        scope = stats["scope"]
-        lines.append(f"{source}  {scope['start']} → {scope['end']} · {scope['timezone']}")
-    n = ads["attributed_registrations"]
-    amount = "—" if n is None else str(n)
-    event = ads["event_name"]
-    verified = ads["event_verified"]
-    spend = data["ads"]["spend_minor"] / 100
-    minimum = data["min_attributed"]
-    target, cap = data["target_cpa_minor"] / 100, data["test_cap_minor"] / 100
-    lines.extend(
-        [
-            f"Ads  €{spend:.2f} · {ads['clicks']} clic · GA4  {ga['sessions']} sessioni"
-            if it
-            else f"Ads  €{spend:.2f} · {ads['clicks']} clicks · GA4  {ga['sessions']} sessions",
-            f"CRM  {back['registrations']} {back['event_name']} "
-            + ("con tag" if it else "tagged"),
-            f"Ads  {event} · verificato {'sì' if verified else 'no'} · iscrizioni attribuite {amount}"
-            if it
-            else f"Ads  {event} · verified {'yes' if verified else 'no'} · attributed registrations {amount}",
-            f"Regole  ≥{minimum} attribuite · CPA ≤€{target:.2f} · tetto €{cap:.2f} · autorizzati €0"
-            if it
-            else f"Policy  ≥{minimum} attributed · CPA ≤€{target:.2f} · cap €{cap:.2f} · authorized €0",
-            "Scegli un codice per gruppo da A a E. Ogni risposta vale 20 punti."
-            if it
-            else "Pick one code per group from A to E. Each answer is worth 20 points.",
-        ]
-    )
-    for row, choices in zip(QUESTIONS[lang], options(lang).values(), strict=True):
-        lines.extend(["", row[0], *(f"{k} {v}" for k, v in choices.items())])
-    lines.extend(["", ("Rispondi con" if it else "Reply with") + "  A? B? C? D? E?"])
-    return "\n".join(lines)
-
-
-def parse_choices(tokens: list[str], lang: str) -> dict[str, str]:
-    choices = options(lang)
-    given: dict[str, str] = {}
-    for raw in tokens:
-        code = raw.upper()
+def parse_choices(tokens: list[str], lang: str, cid="01", mode="classic") -> dict[str, str]:
+    groups = bank(cid, mode)
+    given = {}
+    for token in tokens:
+        code = token.upper()
         letter = code[:1]
-        if letter in given or code not in choices.get(letter, {}):
-            raise ValueError("Choose exactly one listed code per row A–E.")
+        if letter in given or letter not in groups or code not in groups[letter][1]:
+            raise ValueError("Choose exactly one listed code per group. No grade issued.")
         given[letter] = code
-    if given.keys() != choices.keys():
-        raise ValueError("Five explicit choices required. No grade issued.")
+    if given.keys() != groups.keys():
+        raise ValueError("Incomplete submission. No grade issued.")
     return given
 
 
-def feedback(case_id: str, lang: str, answers: dict[str, str] | None) -> str:
-    # Import the bundled evaluator only for a complete submission or a worked example.
-    sys.path.insert(0, str(HERE))
-    try:
-        from field_lab import LABELS, evaluate
-    finally:
-        sys.path.pop(0)
-    data = load_case(case_id)
-    r = evaluate(data)
-    action = r["action"]
+def feedback(case_id: str, lang: str, answers: dict[str, str] | None, mode="classic") -> str:
+    r = analyze_case(case_id, lang)
     it = lang == "it"
-    # This rubric covers exactly the four fixed scenarios, not arbitrary campaign data.
-    if action == "investigate":
-        key = "A4 B3 C1 D2 E1"
-        explanation = (
-            "Solo GA4 usa UTC. Ads e CRM usano Europe/Rome. Le 12 attribuite restano un dato di Ads. "
-            "Il laboratorio sospende il CPA per questa decisione. Riallinea GA4 sullo stesso intervallo e ricontrolla i conteggi. L’effetto dello scarto è ignoto."
-            if it
-            else "Only GA4 uses UTC. Ads and CRM both use Europe/Rome. Ads reports 12. The lab withholds the decision CPA. Align GA4 to the same interval and recheck counts. The effect of the offset is unknown."
-        )
-    elif action == "measure_first":
-        key = "A2 B5 C1 D3 E1"
-        explanation = (
-            "Ads misura page_view. Il conteggio delle iscrizioni manca. Verifica che una conferma arrivi una sola volta e recupera le iscrizioni attribuite."
-            if it
-            else "Ads measures page_view. Registrations are missing. Verify that one confirmation arrives exactly once and retrieve attributed registrations."
-        )
-    elif action == "hold" and r["attributed"] == 0:
-        key = "A1 B2 C1 D1 E1"
-        explanation = (
-            "Evento verificato e zero iscrizioni attribuite misurate. Mantieni il budget e controlla il percorso dal clic alla conferma e la finestra di attribuzione."
-            if it
-            else "Verified event and zero measured attributed registrations. Hold spend and check the click-to-confirmation funnel and attribution window."
-        )
-    elif action == "bounded_test" and r["cpa_minor"] == 2000:
-        key = "A3 B4 C3 D4 E2"
-        explanation = (
-            "12 attribuite su 240 €, fonti allineate e soglie rispettate. Prima serve l’approvazione del responsabile. La persona monitora il CPA e ferma il test al tetto o se salta la misurazione."
-            if it
-            else "12 attributed on €240 with aligned sources and thresholds met. Budget owner approval is required first. A person monitors CPA and stops at the cap or if tracking breaks."
-        )
-    else:
-        raise ValueError("This scenario is outside the practice rubric.")
-    correct = parse_choices(key.split(), lang)
-    cpa = r["cpa_minor"]
-    display = (
-        ("non disponibile" if it else "unavailable") if cpa is None else f"€{cpa / 100:.2f}"
+
+    def tr(a, b):
+        return a if it else b
+
+    p, x, b = r["platform_cpa"], r["cross_source_validation"], r["budget_eligibility"]
+    reason = r["reason"]
+    exact = "na" if p["value"] is None else format(Decimal(p["value"]).normalize(), "f")
+    cap = int(Decimal(b["proposed_extra_budget"]))
+    truth = dict(
+        action=r["decision"],
+        evidence=reason,
+        cpa=exact,
+        comparison=x["status"],
+        eligible=b["status"],
+        next=reason,
+        budget=str(cap),
     )
-    cap = (r["test_cap_minor"] or 0) / 100
-    lines = [f"{case_id} · {LABELS[action]}"]
+    groups = bank(case_id, mode)
+    lines = [case_id + " · " + r["decision"]]
     if answers is None:
-        lines.append("Esempio guidato · senza voto" if it else "Worked example · ungraded")
+        lines.append(tr("Esempio guidato · senza voto", "Worked example · ungraded"))
     else:
-        values = {k: POINTS if answers[k] == v else 0 for k, v in correct.items()}
-        lines.append(
-            f"{sum(values.values())}/100 · "
-            + ("Punti per scelta" if it else "Points per choice")
-        )
-        for k, row in zip("ABCDE", QUESTIONS[lang], strict=True):
-            c = correct[k]
+        chosen = {f: choices[answers[k]] for k, (f, choices) in groups.items()}
+        expected = {
+            k: next(c for c, label in opts.items() if truth[field] == label)
+            for k, (field, opts) in groups.items()
+        }
+        weights = WEIGHTS[mode]
+        total, points = score([answers[k] for k in groups], expected.values(), weights)
+        lines.append(f"{total}/100 · " + tr("Punti per scelta", "Points per choice"))
+        errors = critical(chosen, cap)
+        if errors:
             lines.append(
-                f"{row[0]}  {answers[k]} → {c} · {values[k]}/{POINTS} · {options(lang)[k][c]}"
+                tr("ERRORE CRITICO · Decisione non sicura", "CRITICAL ERROR · Unsafe decision")
+                + " · "
+                + ", ".join(errors)
             )
+            lines.append(
+                tr(
+                    "Correggi prima la scelta sul budget. Nessuna esecuzione o spesa.",
+                    "Correct the budget choice first. No execution or spend.",
+                )
+            )
+        else:
+            lines.append(tr("Nessun errore critico di budget", "No critical budget errors"))
+        for (k, (f, _opts)), v, w in zip(groups.items(), points, weights, strict=True):
+            lines.append(
+                f"{HEADERS[f][not it]}  {answers[k]} → {expected[k]} · {v}/{w} · {OPTIONS[f][truth[f]][not it]}"
+            )
+    value = "€" + p["value"] if p["value"] is not None else tr("non disponibile", "unavailable")
+    lines += [
+        f"CPA Ads {value} · {p['status']} · {p['measurement_quality']}",
+        tr("Controlli", "Checks")
+        + f" {x['status']} · "
+        + tr("proposta", "proposal")
+        + " "
+        + b["status"],
+    ]
+    if p["value"] is not None:
+        lines.append(
+            f"€{p['spend']} / {p['attributed_conversions']} = {value} · "
+            + tr("fonte Ads", "Ads source")
+        )
+    lines.append(
+        (OPTIONS["evidence"][reason][not it] + ". " if reason != "TIMEZONE_MISMATCH" else "")
+        + b["next_action"]
+        + "."
+    )
+    if reason == "TIMEZONE_MISMATCH":
+        lines.append(
+            tr(
+                "Solo GA4 usa UTC. Ads e CRM usano Europe/Rome. Il CPA Ads resta calcolabile. L’impatto dello scarto è ignoto.",
+                "Only GA4 uses UTC. Ads and CRM use Europe/Rome. Ads CPA remains available. Impact unknown.",
+            )
+        )
+    elif reason in ("EVENT", "ZERO"):
+        lines.append(
+            tr(
+                "Ads misura page_view. Il conteggio manca e non equivale a zero.",
+                "Ads measures page_view. A missing count is distinct from zero.",
+            )
+            if reason == "EVENT"
+            else tr(
+                "Lo zero è misurato. Il CPA non è calcolabile.",
+                "Measured zero. CPA is undefined.",
+            )
+        )
+    elif reason == "WITHIN_LIMITS":
+        lines.append(
+            tr(
+                "Serve approvazione umana e stop manuale al tetto o se salta la misurazione.",
+                "Human approval and manual stop at the cap or if tracking breaks.",
+            )
+        )
+        if case_id in ("05", "14"):
+            lines.append(
+                tr(
+                    "Stessi confini UTC, anche con fusi differenti.",
+                    "Identical UTC bounds across zones.",
+                )
+                + (" 23 h." if case_id == "14" else "")
+            )
+        if b["max_loss"]:
+            lines.append(
+                tr(
+                    f"Prevale il minore tra tetto e perdita massima. Stop manuale a {cap} €.",
+                    f"The lower cap or maximum loss applies. Stop manually at €{cap}.",
+                )
+            )
+    if reason in ("DUPLICATE", "LAG", "COST"):
+        lines.append(
+            tr(
+                "Il rapporto numerico non basta per proporre un aumento.",
+                "The numeric ratio alone cannot justify an increase.",
+            )
+        )
+    if answers is None:
+        lines.append(
+            tr("Alternativa da scartare", "Reject")
+            + " · "
+            + (
+                tr(
+                    "Partire subito scavalca l’approvazione.",
+                    "Starting now would bypass approval.",
+                )
+                if cap
+                else tr(
+                    "Aumentare ora ignora un controllo obbligatorio o una soglia.",
+                    "Increasing now ignores a gate or threshold.",
+                )
+            )
+        )
     lines.extend(
         [
-            explanation,
-            f"CPA {display} · proposta massima €{cap:.2f} · autorizzati €0"
-            if it
-            else f"CPA {display} · maximum proposal €{cap:.2f} · authorized €0",
-            "Le 18 iscrizioni con tag nel CRM non provano l’attribuzione. La skill non avvia né arresta campagne."
-            if it
-            else "The 18 tagged CRM registrations do not prove attribution. The skill cannot start or stop campaigns.",
+            tr(
+                "Le iscrizioni CRM con tag non provano l’attribuzione Ads.",
+                "CRM tags do not establish Ads attribution.",
+            ),
+            tr("proposta massima", "Maximum proposal")
+            + f" €{b['proposed_extra_budget']} · "
+            + tr("autorizzati €0", "authorized €0"),
         ]
+    )
+    lines.append(
+        tr(
+            "La skill non avvia né arresta campagne.",
+            "The skill cannot start or stop campaigns.",
+        )
     )
     return "\n".join(lines)
 
 
-def main() -> None:
-    p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("mode", choices=["show", "grade", "teach"])
-    p.add_argument("case_id", choices=list(CASES))
-    p.add_argument("answers", nargs="*")
-    p.add_argument("--lang", choices=["it", "en"], default="it")
-    args = p.parse_args()
+def main():
+    parser = argparse.ArgumentParser(allow_abbrev=False)
+    parser.add_argument("command", choices=("show", "teach", "grade"))
+    parser.add_argument("case_id", choices=IDS)
+    parser.add_argument("answers", nargs="*")
+    parser.add_argument("--lang", "--language", choices=("it", "en"), default="it")
+    parser.add_argument("--mode", choices=tuple(WEIGHTS), default="classic")
+    a = parser.parse_intermixed_args()
     try:
-        if args.mode == "grade":
-            answers = parse_choices(args.answers, args.lang)
-            print(feedback(args.case_id, args.lang, answers))
-        elif args.answers:
-            p.error("Answers belong to grade only.")
+        if a.command == "grade":
+            picks = parse_choices(a.answers, a.lang, a.case_id, a.mode)
+            print(feedback(a.case_id, a.lang, picks, a.mode))
+        elif a.answers:
+            parser.error("Choices belong to grade only.")
         else:
-            print(card(args.case_id, args.lang))
-            if args.mode == "teach":
-                print(feedback(args.case_id, args.lang, None))
+            print(card(read_case(a.case_id), a.lang, a.mode))
+            if a.command == "teach":
+                print(feedback(a.case_id, a.lang, None, a.mode))
     except (ValueError, KeyError, OSError) as exc:
-        p.exit(2, f"Practice unavailable. {exc}\n")
+        parser.exit(2, f"Practice unavailable. {exc}\n")
 
 
 if __name__ == "__main__":

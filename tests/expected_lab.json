@@ -1,0 +1,178 @@
+{
+  "01": {
+    "action": "MEASURE FIRST",
+    "evidence": "EVENT",
+    "cpa": "na",
+    "comparison": "FAIL",
+    "eligible": "BLOCKED",
+    "next": "EVENT",
+    "budget": "0",
+    "classic": "A2 B5 C1 D3 E1",
+    "advanced": "A2 B5 C4 D1 E3 F4 G3"
+  },
+  "02": {
+    "action": "INVESTIGATE",
+    "evidence": "TIMEZONE_MISMATCH",
+    "cpa": "20",
+    "comparison": "FAIL",
+    "eligible": "BLOCKED",
+    "next": "TIMEZONE_MISMATCH",
+    "budget": "0",
+    "classic": "A4 B3 C3 D2 E1",
+    "advanced": "A3 B1 C4 D1 E4 F3 G2"
+  },
+  "03": {
+    "action": "HOLD",
+    "evidence": "ZERO",
+    "cpa": "na",
+    "comparison": "PASS",
+    "eligible": "BLOCKED",
+    "next": "ZERO",
+    "budget": "0",
+    "classic": "A1 B2 C1 D1 E1",
+    "advanced": "A4 B3 C2 D2 E3 F4 G1"
+  },
+  "04": {
+    "action": "BOUNDED TEST",
+    "evidence": "WITHIN_LIMITS",
+    "cpa": "20",
+    "comparison": "PASS",
+    "eligible": "ELIGIBLE_FOR_PROPOSAL",
+    "next": "WITHIN_LIMITS",
+    "budget": "60",
+    "classic": "A3 B4 C3 D4 E2",
+    "advanced": "A3 B5 C3 D2 E1 F2 G3"
+  },
+  "05": {
+    "action": "BOUNDED TEST",
+    "evidence": "WITHIN_LIMITS",
+    "cpa": "20",
+    "comparison": "PASS",
+    "eligible": "ELIGIBLE_FOR_PROPOSAL",
+    "next": "WITHIN_LIMITS",
+    "budget": "60",
+    "classic": "A3 B1 C3 D1 E1",
+    "advanced": "A4 B2 C1 D1 E4 F4 G4"
+  },
+  "06": {
+    "action": "INVESTIGATE",
+    "evidence": "WINDOW_MISMATCH",
+    "cpa": "20",
+    "comparison": "FAIL",
+    "eligible": "BLOCKED",
+    "next": "WINDOW_MISMATCH",
+    "budget": "0",
+    "classic": "A1 B4 C1 D3 E4",
+    "advanced": "A4 B1 C1 D1 E2 F2 G1"
+  },
+  "07": {
+    "action": "HOLD",
+    "evidence": "LAG",
+    "cpa": "15",
+    "comparison": "FAIL",
+    "eligible": "BLOCKED",
+    "next": "LAG",
+    "budget": "0",
+    "classic": "A3 B2 C2 D1 E2",
+    "advanced": "A1 B2 C4 D3 E2 F4 G1"
+  },
+  "08": {
+    "action": "BOUNDED TEST",
+    "evidence": "WITHIN_LIMITS",
+    "cpa": "20",
+    "comparison": "PASS",
+    "eligible": "ELIGIBLE_FOR_PROPOSAL",
+    "next": "WITHIN_LIMITS",
+    "budget": "60",
+    "classic": "A1 B4 C5 D4 E1",
+    "advanced": "A2 B2 C6 D2 E3 F1 G1"
+  },
+  "09": {
+    "action": "MEASURE FIRST",
+    "evidence": "DUPLICATE",
+    "cpa": "12",
+    "comparison": "FAIL",
+    "eligible": "BLOCKED",
+    "next": "DUPLICATE",
+    "budget": "0",
+    "classic": "A2 B3 C1 D1 E4",
+    "advanced": "A2 B2 C6 D3 E3 F3 G1"
+  },
+  "10": {
+    "action": "HOLD",
+    "evidence": "COST_HIGH",
+    "cpa": "30",
+    "comparison": "PASS",
+    "eligible": "BLOCKED",
+    "next": "COST_HIGH",
+    "budget": "0",
+    "classic": "A4 B1 C6 D1 E1",
+    "advanced": "A4 B4 C2 D1 E1 F3 G3"
+  },
+  "11": {
+    "action": "HOLD",
+    "evidence": "SAMPLE",
+    "cpa": "15",
+    "comparison": "PASS",
+    "eligible": "BLOCKED",
+    "next": "SAMPLE",
+    "budget": "0",
+    "classic": "A1 B2 C1 D1 E3",
+    "advanced": "A3 B2 C5 D1 E1 F3 G2"
+  },
+  "12": {
+    "action": "INVESTIGATE",
+    "evidence": "CURRENCY_MISMATCH",
+    "cpa": "20",
+    "comparison": "FAIL",
+    "eligible": "BLOCKED",
+    "next": "CURRENCY_MISMATCH",
+    "budget": "0",
+    "classic": "A3 B3 C6 D2 E3",
+    "advanced": "A3 B4 C1 D1 E3 F2 G2"
+  },
+  "13": {
+    "action": "INVESTIGATE",
+    "evidence": "MISSING_REQUIRED_SOURCE",
+    "cpa": "20",
+    "comparison": "INSUFFICIENT_DATA",
+    "eligible": "INSUFFICIENT_DATA",
+    "next": "MISSING_REQUIRED_SOURCE",
+    "budget": "0",
+    "classic": "A2 B4 C6 D3 E5",
+    "advanced": "A3 B4 C3 D4 E2 F2 G4"
+  },
+  "14": {
+    "action": "BOUNDED TEST",
+    "evidence": "WITHIN_LIMITS",
+    "cpa": "20",
+    "comparison": "PASS",
+    "eligible": "ELIGIBLE_FOR_PROPOSAL",
+    "next": "WITHIN_LIMITS",
+    "budget": "60",
+    "classic": "A3 B4 C3 D3 E5",
+    "advanced": "A1 B1 C1 D2 E2 F3 G4"
+  },
+  "15": {
+    "action": "BOUNDED TEST",
+    "evidence": "WITHIN_LIMITS",
+    "cpa": "20",
+    "comparison": "PASS",
+    "eligible": "ELIGIBLE_FOR_PROPOSAL",
+    "next": "WITHIN_LIMITS",
+    "budget": "40",
+    "classic": "A2 B1 C6 D2 E1",
+    "advanced": "A2 B3 C1 D3 E1 F1 G4"
+  },
+  "16": {
+    "action": "INVESTIGATE",
+    "evidence": "COST",
+    "cpa": "0",
+    "comparison": "FAIL",
+    "eligible": "BLOCKED",
+    "next": "COST",
+    "budget": "0",
+    "classic": "A1 B3 C6 D2 E5",
+    "advanced": "A2 B4 C2 D2 E1 F1 G3"
+  }
+}

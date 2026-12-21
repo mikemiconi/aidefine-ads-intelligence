@@ -3,6 +3,7 @@ from datetime import date, timedelta
 from decimal import Decimal as D
 
 from .analytics import values
+from .measurement import cap_for, performance
 
 
 @dataclass(frozen=True)
@@ -318,7 +319,7 @@ def decide(row, findings, policy, as_of, lang="it"):
         decision = "INSUFFICIENT_DATA"
     elif n < p.min_conversions:
         decision = "MONITOR"
-    elif (p.target_cpa and cost > p.target_cpa * n) or (
+    elif (p.target_cpa and performance(cost, n, p.min_conversions, p.target_cpa) == "FAIL") or (
         p.target_roas and row["conversion_value"] < p.target_roas * cost
     ):
         decision = {
@@ -337,7 +338,7 @@ def decide(row, findings, policy, as_of, lang="it"):
     else:
         decision = "HOLD"
     cap = (
-        min(p.test_cap, p.max_loss or p.test_cap)
+        cap_for(p.test_cap, p.max_loss)
         if decision in ("BOUNDED_TEST", "SCALE_GRADUALLY")
         else D(0)
     )

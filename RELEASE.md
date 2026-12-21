@@ -1,15 +1,13 @@
-# AiDefine Ads Intelligence · v0.1.1-rc.2
+# AiDefine Ads Intelligence · v0.2.0
 
-**ChatGPT Ads practice for media buyers.** [Try the four cases online](https://mikemiconi.github.io/aidefine-ads-intelligence/en.html) · [Prova in italiano](https://mikemiconi.github.io/aidefine-ads-intelligence/)
+**ChatGPT Ads · 16 synthetic cases for media buyers** · [Try four cases online](https://mikemiconi.github.io/aidefine-ads-intelligence/en.html) · [Prova in italiano](https://mikemiconi.github.io/aidefine-ads-intelligence/)
 
-Download **ads-decision.zip** for the standalone skill or **aidefine-ads-intelligence.zip** for the full project. Use **aidefine-site.zip** only to inspect the static distribution. SHA256SUMS covers these three archives. GitHub's automatic source archives are separate.
+The lab separates Ads CPA, source checks and budget eligibility. Classic uses five choices. Advanced uses seven. A high score can still carry a critical budget error. The lab records zero authorized spend. All exercises use synthetic observations.
 
-Open the extracted project root in Codex and enter `$ads-decision start`. Choose Teach me or Test me. Both routes use synthetic data. The local Python toolkit also accepts authorized aggregate exports. Read the [setup guide](https://github.com/mikemiconi/aidefine-ads-intelligence/blob/v0.1.1-rc.2/docs/installation.md).
+Download **ads-decision.zip** for the standalone skill or **aidefine-ads-intelligence-v0.2.0.zip** for the complete project, tests and reports. The unversioned project ZIP contains the same files for existing download links. **aidefine-site.zip** contains the bilingual website. Verify the assets with SHA256SUMS. GitHub’s generated source archives are separate.
 
-Test me now separates the question from the answer. Submit five codes to receive a fixed Python score and a breakdown. Teach me demonstrations stay ungraded. Feedback names the affected source, withholds the decision CPA for mismatched reporting periods and keeps approval and stopping with the budget owner.
+Open the extracted project root in Codex and enter `$ads-decision start`. In a regular ChatGPT conversation choose **+ → AiDefine Ads Intelligence** after uploading the skill if your workspace supports it. Choose Teach me or Test me. For the extended exercise ask for Test me Advanced. [Setup](https://github.com/mikemiconi/aidefine-ads-intelligence/blob/v0.2.0/docs/installation.md) · [Test report](https://github.com/mikemiconi/aidefine-ads-intelligence/blob/v0.2.0/TEST_REPORT.md)
 
-71 local tests passed with optional libraries. Exercises were checked in Codex and in a regular ChatGPT conversation using the installed skill. In ChatGPT, use **+**, search **AiDefine**, then select **AiDefine Ads Intelligence**. A typed command in temporary chat did not establish access to the installed package in this test. Availability varies by workspace. This is a prerelease. Provider integrations have mock coverage only. No account or spending changes are possible.
+**Italiano** · Il laboratorio gratuito accompagna il manuale *ChatGPT Ads — Dalle conversazioni ai clienti*. La domanda C riguarda il CPA nativo Ads. I voti della versione precedente non sono direttamente confrontabili. Prima di proporre un aumento controlla anche le fonti, la qualità della misurazione e i limiti. L’approvazione spetta al responsabile del budget. Nessuna modifica alle campagne.
 
-**Italiano.** Scarica **ads-decision.zip** per la sola skill oppure **aidefine-ads-intelligence.zip** per il progetto completo. Il laboratorio gratuito accompagna il manuale *ChatGPT Ads — Dalle conversazioni ai clienti*. In Test me scegli cinque codici per ricevere una correzione in Python. Gli esempi guidati sono senza voto. In una chat ordinaria ChatGPT seleziona la skill dal pulsante **+**. La demo non richiede un account pubblicitario. L’analisi locale mantiene separate le conversioni mancanti e gli zeri verificati.
-
-[MIT for software](https://github.com/mikemiconi/aidefine-ads-intelligence/blob/v0.1.1-rc.2/LICENSE) · [Other rights](https://github.com/mikemiconi/aidefine-ads-intelligence/blob/v0.1.1-rc.2/NOTICE.md) · [Segnala un caso inventato](https://github.com/mikemiconi/aidefine-ads-intelligence/blob/v0.1.1-rc.2/CONTRIBUTING.md)
+[Migration](https://github.com/mikemiconi/aidefine-ads-intelligence/blob/v0.2.0/docs/migration-v0.2.0.md) · [MIT for software](https://github.com/mikemiconi/aidefine-ads-intelligence/blob/v0.2.0/LICENSE) · [Other rights](https://github.com/mikemiconi/aidefine-ads-intelligence/blob/v0.2.0/NOTICE.md)

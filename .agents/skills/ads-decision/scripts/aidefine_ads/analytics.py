@@ -3,6 +3,7 @@ from collections import defaultdict
 from datetime import date, timedelta
 from decimal import Decimal as D
 
+from .measurement import native_ratio
 from .schemas import DIMS, MEASURES, MONEY, SCOPE
 
 # A ratio is rebuilt from sufficient statistics, never from row-level percentages.
@@ -186,7 +187,11 @@ def kpis(r):
             why = "no new customers"
         elif name.startswith("break_even") and t["pre_ad_margin"] <= 0:
             why = "no positive pre-ad margin"
-        value = n * m / d if why is None and n is not None and d is not None else None
+        value = (
+            (native_ratio(n, d) if name == "cpa" else n * m / d)
+            if why is None and n is not None and d is not None
+            else None
+        )
         formula = f"{a} * {m} / {b}"
         if (
             name in ("frequency", "video_completion_rate")
