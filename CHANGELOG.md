@@ -1,5 +1,12 @@
 # Change log
 
+## 0.1.1-rc.2 · ChatGPT Ads practice
+
+- Present neutral cases with all options before scoring. The question command runs without importing the evaluator.
+- Award a reproducible 20 points per correct choice in five areas. Require the complete set of codes and keep guided examples ungraded.
+- Match feedback to the source, comparable CPA, proposed ceiling and human stop conditions. Preserve the original four CLI decisions.
+- Add the tested ChatGPT installation path and clarify temporary chat limitations.
+
 ## 0.1.1-rc.1 · Public evaluation release
 
 - Added an English and Italian browser exercise generated from the four existing Python fixtures. Downloads work under a subpath and locally.

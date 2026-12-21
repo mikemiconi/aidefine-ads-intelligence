@@ -1,4 +1,4 @@
-# Release evidence · 0.1.1-rc.1
+# Release evidence · 0.1.1-rc.2
 
 Evidence dated 2026-12-21. These labels describe this software. [Official platform capabilities](research/platform-capabilities.md) and [test evidence](test-execution.md) are separate.
 
@@ -6,8 +6,9 @@ Evidence dated 2026-12-21. These labels describe this software. [Official platfo
 |---|---|---|
 | Static website and package inventory | IMPLEMENTED AND VERIFIED | Bilingual exercise generated from original rules. Downloads, links and runtime checked locally. |
 | Field Lab v0.3 | IMPLEMENTED AND VERIFIED | Four original outcomes, original tests, prompts and workbook preserved |
-| Standalone skill and Codex root discovery | IMPLEMENTED AND VERIFIED | Schema validation, package execution with no source path, isolated discovery and two real Codex CLI sessions on synthetic data |
-| ChatGPT upload and execution | REQUIRES AUTHENTICATION | Eligible workspace, skill permission, upload scan and Python availability. Not tried |
+| Standalone skill and Codex root discovery | IMPLEMENTED AND VERIFIED | Schema validation, package execution with no source path, isolated discovery, repeated synthetic exercises and a read-only demo in Codex |
+| ChatGPT native skill | VERIFIED IN ONE ACCOUNT | Personal replacement, installed files, doctor version, four decisions, a guided example and the three-campaign demo in a regular chat with the skill selected from +. Temporary chat without an attachment did not load it. Remote process logs were unavailable. |
+| Practice score | IMPLEMENTED AND VERIFIED | Five explicit choices, 20 points each, four fixtures. Guided examples stay ungraded. The open-source CLI does not enforce exam security. |
 | CSV, TSV, JSON, ZIP, manual entries | IMPLEMENTED AND VERIFIED | Bounded local readers, column mapping, validation, incompatible scope handling and safety checks |
 | Excel and PDF | IMPLEMENTED AND VERIFIED | Tested in the optional environment, dependencies required |
 | Metrics, tracking, decisions | IMPLEMENTED AND VERIFIED | Deterministic calculations, all twelve outcomes reachable, aggregate QA flags only |

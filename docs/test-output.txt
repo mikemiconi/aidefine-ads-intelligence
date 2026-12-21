@@ -52,6 +52,15 @@ test_missing_and_zero (test_intelligence.Readers.test_missing_and_zero) ... ok
 test_quarantine (test_intelligence.Readers.test_quarantine) ... ok
 test_tsv_and_nested (test_intelligence.Readers.test_tsv_and_nested) ... ok
 test_zip_attack (test_intelligence.Readers.test_zip_attack) ... ok
+test_all_choice_combinations (test_practice.Practice.test_all_choice_combinations) ... ok
+test_blind_card_cannot_evaluate (test_practice.Practice.test_blind_card_cannot_evaluate) ... ok
+test_bundle_in_isolated_python_without_solution_import (test_practice.Practice.test_bundle_in_isolated_python_without_solution_import) ... ok
+test_fixed_rubric_is_tied_to_reviewed_data (test_practice.Practice.test_fixed_rubric_is_tied_to_reviewed_data) ... ok
+test_guided_has_no_grade_or_second_case (test_practice.Practice.test_guided_has_no_grade_or_second_case) ... ok
+test_incomplete_or_untrusted_input_stops_before_solving (test_practice.Practice.test_incomplete_or_untrusted_input_stops_before_solving) ... ok
+test_same_score_in_both_languages_and_any_order (test_practice.Practice.test_same_score_in_both_languages_and_any_order) ... ok
+test_twin_fact_and_budget_difference (test_practice.Practice.test_twin_fact_and_budget_difference) ... ok
+test_unknown_and_zero_are_distinct (test_practice.Practice.test_unknown_and_zero_are_distinct) ... ok
 test_demo_cannot_set_client_thresholds (test_release.Distribution.test_demo_cannot_set_client_thresholds) ... ok
 test_distribution_identity (test_release.Distribution.test_distribution_identity) ... ok
 test_inventory_excludes_unreviewed_content (test_release.Distribution.test_inventory_excludes_unreviewed_content) ... ok
@@ -62,12 +71,13 @@ test_selfcheck (test_release.Distribution.test_selfcheck) ... ok
 test_static_site (test_release.Distribution.test_static_site) ... ok
 
 ----------------------------------------------------------------------
-Ran 62 tests in 1.065s
+Ran 71 tests in 1.774s
 
 OK
 Name                                Stmts   Miss Branch BrPart  Cover   Missing
 -------------------------------------------------------------------------------
 field_lab.py                           74     13     24      5    82%   29, 31, 43, 46, 111-118, 122
+practice.py                           103      3     30      3    95%   183, 230, 240
 src/aidefine_ads/__init__.py            1      0      0      0   100%
 src/aidefine_ads/__main__.py            2      2      0      0     0%   1-3
 src/aidefine_ads/analytics.py         133     15     74     13    86%   50, 90, 100, 150, 186, 188, 197-201, 282->281, 286->281, 295, 316, 318, 330
@@ -87,4 +97,4 @@ src/aidefine_ads/schemas.py           147     18     92     15    86%   225, 231
 src/aidefine_ads/storage.py            70      9     30      8    81%   51-52, 54, 60, 62, 78, 95, 101, 113
 src/aidefine_ads/utils.py               8      1      2      1    80%   9
 -------------------------------------------------------------------------------
-TOTAL                                1663    175    832    136    87%
+TOTAL                                1766    178    862    139    87%

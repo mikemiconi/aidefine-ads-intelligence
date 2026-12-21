@@ -36,7 +36,7 @@
   "check": "How do I verify the installation?",
   "verify": "Run the following command from the folder containing SKILL.md. An «ok» value of true confirms local engine readiness. Check skill discovery in Codex separately.",
   "chat": "Can I use it in ChatGPT?",
-  "chatsteps": "If available in your workspace, open Plugins → Skills → Add → Upload from your computer. Select ads-decision.zip. After scanning, try the example and confirm Python execution.",
+  "chatsteps": "If available, open Plugins → Skills → Add → Upload from your computer and choose ads-decision.zip. In a regular chat select +, search for AiDefine and select AiDefine Ads Intelligence. Ask for the doctor check and start the lab. In Test me choose one code per group from A to E.",
   "guide": "Open the official OpenAI guide",
   "privacy": "What happens to my data?",
   "privacytext": "This page uses fictional examples. Your answers stay on the page and reset when you reload. The skill can read authorized aggregate exports and cannot modify campaigns. Remove personal data and review any hosted service’s terms before using it.",

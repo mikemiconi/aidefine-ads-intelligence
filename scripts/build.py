@@ -9,7 +9,7 @@ from pathlib import Path, PurePosixPath
 
 ROOT = Path(__file__).resolve().parents[1]
 LIST = "release.files"
-VERSION = "0.1.1-rc.1"
+VERSION = "0.1.1-rc.2"
 FORBIDDEN = {
     ".git",
     ".env",
@@ -78,6 +78,7 @@ def verified(root=ROOT, refresh=False):
         "skill/SKILL.md",
         "skill/scripts/analyze.py",
         "field_lab.py",
+        "practice.py",
         "src/aidefine_ads/cli.py",
         "src/aidefine_ads/__init__.py",
         "LICENSE",
@@ -102,8 +103,8 @@ def skill_tree(items):
             dest = "scripts/" + name[4:]
         elif name.startswith("fixtures/"):
             dest = name
-        elif name == "field_lab.py":
-            dest = "scripts/field_lab.py"
+        elif name in ("field_lab.py", "practice.py"):
+            dest = "scripts/" + name
         elif name in ("docs/licences.md", "docs/bitstream-vera-license.txt"):
             dest = "references/" + name[5:]
         elif name in (

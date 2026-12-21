@@ -1,20 +1,36 @@
 # Test execution · 21 December 2026
 
-## Release candidate 0.1.1-rc.1
+## Release candidate 0.1.1-rc.2
 
-Two separate temporary read-only Codex CLI 0.147.0 sessions used a clean installation of the standalone package. The first-install request ran doctor, validation and analysis. The engine found a capped proposal of €20 for Atlante, a tracking check for Salice and a hold for Vela. Authorized extra spend was €0 throughout. A second session using just `$ads-decision start` read the project's SKILL.md and its lab instructions, ran doctor and offered both lesson modes. No real ad account was involved.
+The lab runs on four fixed synthetic cases. The original CLI still computes the decision. Practice separates showing a card from grading five choices. Each correct group earns 20 points. A perfect score means agreement with those five answers on that case. No cutoff or human proficiency claim is implied.
 
-The static preview was checked in Chromium at 320, 375, 390, 430, 768, 920, 1100, 1360 and 1440 pixels in each language. Checks included keyboard answers, incorrect feedback, restarting, local-only asset requests and both ZIP downloads. The downloaded files matched their build counterparts byte for byte. A fresh local Python installation using the optional packages produced all six formats. No claim is made for native Safari or an upload in ChatGPT.
-
-## Results
+### Automated checks
 
 | Check | Observed outcome |
 |---|---|
-| Original and prepared Field Lab before changes | 10/10 passed in each. Four CLI outcomes per tree. All 23 prepared-file digests matched |
-| New complete suite, Python 3.12.16 | 62 passed, 0 failed, 0 skipped. Includes 10 unchanged legacy tests |
-| Standard-library environment, Python 3.15.2 | 60 passed, 0 failed, 2 optional tests skipped out of 62 |
-| Branch-aware Coverage.py 7.18.0 | 1,488 of 1,663 executable statements and 684 of 832 branches. Combined 87.05%. Includes field_lab.py and src/aidefine_ads, excludes build tools and tests |
-| Static validation | Ruff format and check on 27 new files. Mypy on 23 source and utility files with untyped function bodies checked |
+| Baseline | 62 existing tests passed before the changes |
+| Complete suite, Python 3.12.16 | 71 passed with optional libraries, including 10 unchanged legacy tests |
+| Standard library, Python 3.15.2 | 69 passed and 2 optional tests skipped out of 71 |
+| Branch-aware Coverage.py | 1,588 of 1,766 statements and 711 of 862 branches. Combined 87.48%. Includes practice.py, field_lab.py and src/aidefine_ads |
+| Static validation | Ruff format and check on 29 files. Mypy on 25 files |
+| Rubric | All 3,840 possible complete submissions across four cases. Each response checked against an independent answer key. Duplicate, incomplete, unlisted and malformed input rejected before grading |
+| Question phase | Isolated ZIP with the evaluator replaced by an import error still rendered all four cards. A mock also verifies that the question phase neither grades nor evaluates. The assisted example returns no score |
+| Export | The three-campaign and 63-row synthetic demos ran in the optional environment. All six report formats generated. Reopened Excel sheets had no formulas. PDF reports had three pages and one page respectively |
+
+### Interactive verification
+
+The installed package was exercised with synthetic responses in read-only Codex sessions and a regular ChatGPT chat on one account. The installed skill was selected explicitly through **+** in ChatGPT. A temporary chat without a file did not have native access. Running the program from an attachment is a separate workflow. Host-specific optional libraries may differ. The chat UI exposes messages rather than a complete process log. Only the local script and observed Codex command traces establish when evaluation ran.
+
+The intentionally wrong submission on the time-zone case earned 20/100. Only the source observation was correct. The lab kept the decision CPA unavailable and approved zero extra spend. The other cases distinguished an absent count, a measured zero and a proposal capped at €60 with human approval and manual stop conditions. Three synthetic analysis campaigns produced one proposal up to €20, a tracking check and a hold. The exercise ceiling and analysis ceiling belong to different policies.
+
+For a reproducible check, start a clean session and ask for Test me 02. Verify that only the card is returned, with all five groups and a blank reply format. An ambiguous sentence should not be graded. Compare the subsequent five-choice submission with the CLI from the same package. Mark assisted examples and repeats separately. The source and solution CLI remain open for inspection, so this is a practice tool rather than a secure exam.
+
+### Prior release checks retained for context
+
+The original site, workbooks, legacy CLI and connector evidence below were checked for rc.1. They do not establish additional account access for rc.2.
+
+| Check | Observed outcome |
+|---|---|
 | Scenario corpus | 36 synthetic campaigns over six channels and six sectors. Separate 63-day series. All 12 decision codes exercised |
 | Public-data checks | 139 benchmark rows verified, five medians curated. 500 UCI post summaries verified, first five used. First frequency 5091 / 2752. All five are ineligible for a budget decision |
 | Skill | Frontmatter validator passed. Extracted in a clean directory, no PYTHONPATH. Legacy CLI and all six new report formats executed. Codex app-server skills/list found one enabled ads-decision at the temporary project root and none in an empty control |
@@ -40,10 +56,10 @@ Use [optional setup](installation.md) for all formats, then run in that environm
 ```sh
 export PYTHONPATH=src PYTHONDONTWRITEBYTECODE=1
 python -m unittest discover -s tests -v
-ruff format --check src scripts skill/scripts tests/test_intelligence.py tests/test_connectors.py tests/test_release.py
-ruff check src scripts skill/scripts tests/test_intelligence.py tests/test_connectors.py tests/test_release.py
-mypy src scripts
-python -m coverage run --branch --source=src/aidefine_ads,field_lab -m unittest discover -s tests -v
+ruff format --check practice.py tests/test_practice.py src scripts skill/scripts tests/test_intelligence.py tests/test_connectors.py tests/test_release.py
+ruff check practice.py tests/test_practice.py src scripts skill/scripts tests/test_intelligence.py tests/test_connectors.py tests/test_release.py
+mypy src scripts practice.py skill/scripts/analyze.py
+python -m coverage run --branch --source=src/aidefine_ads,field_lab,practice -m unittest discover -s tests -v
 python -m coverage report -m
 for fixture in fixtures/*.json; do python -B field_lab.py "$fixture" | head -n 1; done
 ```
