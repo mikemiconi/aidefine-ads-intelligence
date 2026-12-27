@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#060d20">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: 'self'; font-src data: 'self'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:,">
+<title>ChatGPT Ads · Esercizi per media buyer | AiDefine</title>
+<style>@font-face{font-family:Montserrat;src:url("assets/montserrat.woff2") format("woff2");font-weight:400 800;font-display:swap}
+:root{color-scheme:dark;--navy:#060d20;--ink:#f4f6ff;--muted:#c0cbe2;--line:#31425f;--orange:#ffc17e;--mint:#89eadb;--coral:#ffb1a7;--panel:#0d1830}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--navy);color:var(--ink);font:460 16px/1.53 Montserrat,system-ui,sans-serif}
+main,header,footer,noscript{width:min(1152px,91vw);margin-inline:auto}
+header,footer,.selector,.actions,.eyebrow,.money{display:flex;align-items:center;justify-content:space-between;gap:14px}
+header{padding:23px 0;border-bottom:1px solid var(--line)}
+header img{width:128px;height:auto}
+button,select{font:inherit;font-weight:650;cursor:pointer}
+select{appearance:auto;background:var(--panel);border:1px solid #54637d;border-radius:8px;min-height:44px;padding:8px 11px;font-size:14px}
+.selector label,footer,.notice{font-size:13px;color:var(--muted)}
+main{display:grid;grid-template-columns: minmax(0, .94fr) minmax(0,1.06fr);gap:clamp(38px,6vw,92px);align-items:start;padding:52px 0}
+#facts{position:relative;isolation:isolate}
+.topic,.eyebrow{font-weight:650;letter-spacing:.015em;font-size:14px}
+.topic{padding-top:7px}.topic span,.eyebrow,#grade{color:var(--orange)}
+h1,h2,h3,p,dl,dd,ol,fieldset{margin:0}
+h1{font-size:clamp(32px,3.55vw,49px);line-height:1.04;font-weight:750;letter-spacing:-.048em;margin:28px 0 42px}
+em{font-style:normal;color:var(--orange)}
+.planet{position:absolute;z-index:-1;width:54%;height:auto;right:-5%;top:-17px;pointer-events:none}
+.brief{color:var(--muted);font-size:15px}
+dl{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line);margin-bottom:20px}
+dl div{padding:14px 0 15px;border-bottom:1px solid var(--line)}
+dt{font-size:13px;font-weight:550}
+dd{color:var(--ink);font-size:27px;font-weight:650;letter-spacing:-.034em}
+p+p{margin-top:7px}
+.brief h2,#result h3{margin:22px 0 7px;font-size:16px;letter-spacing:-.015em;color:var(--ink)}
+summary{color:var(--mint);cursor:pointer;font-size:14px;font-weight:600;min-height:44px;padding:12px 0}
+details{margin-top:10px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55;font-size:13px}
+#activity{border-radius:20px;background:var(--panel);border:1px solid var(--line);padding:clamp(21px,3vw,40px);scroll-margin-top:16px}
+#progress,#mode{color:var(--muted)}
+progress{width:100%;height:4px;display:block;margin:16px 0 32px;border:0;background:var(--line);accent-color:var(--orange)}
+progress::-webkit-progress-bar{background:var(--line)}
+progress::-webkit-progress-value{background:var(--orange)}
+#activity h2{font-size:clamp(24px,2.1vw,32px);font-weight:680;line-height:1.15;letter-spacing:-.035em;text-wrap:balance}
+#subtitle,#result p{margin-top:10px;color:var(--muted);font-size:15px}
+fieldset{min-width:0;border:0;padding:0;margin:24px 0 0;display:grid;gap:10px}
+.option{position:relative;display:flex;align-items:center;gap:15px;cursor:pointer;text-align:left;background:#12213f;border:1px solid #445875;padding:13px 15px;min-height:56px;border-radius:9px;font-size:15px;line-height:1.4;font-weight:560}
+.option b{font:650 15px/1.3 ui-monospace,monospace;color:var(--muted)}
+.option input{width:19px;height:19px;margin:0 0 0 auto;accent-color:var(--orange);flex-shrink:0;cursor:pointer}
+.option:hover{border-color:var(--muted)}
+.option:has(input:checked){background:#2c2930;border-color:var(--orange)}
+.option:has(input:checked) b{color:var(--orange)}
+.actions{margin-top:24px;flex-wrap:wrap}
+button{border:0;border-radius:9px;min-height:48px;padding:11px 19px;font-size:14px;line-height:1.4}
+.primary{color:#090f1f;background:var(--orange);margin-left:auto}
+.primary:hover{background:#ffcf9c}
+.primary:disabled{background:#354867;color:#d9e2f5;cursor:default}
+.secondary{background:none;color:var(--ink);padding-inline:3px}
+.secondary:hover{color:var(--orange)}
+.notice{border-top:1px solid var(--line);margin-top:23px;padding-top:16px}
+#verdict{margin-top:22px;color:var(--mint)}
+#grade{font-weight:720;font-size:42px;letter-spacing:-.046em}
+#result[data-tone="stop"] #verdict,#result[data-tone="stop"] #grade,#warning strong{color:var(--coral)}
+#result[data-tone="review"] #verdict{color:var(--orange)}
+#result[data-tone="done"] #grade{color:var(--mint)}
+#warning:not(:empty){border-left:3px solid var(--coral);margin-top:17px;padding-left:14px}
+#warning strong{display:block;overflow-wrap:anywhere}
+#history:empty{display:none}
+.money{border-block:1px solid var(--line);margin-top:20px;padding:14px 0;font-size:14px;color:var(--muted);align-items:flex-start}
+.money span{flex:1}
+.money b{display:block;font-size:22px;color:var(--ink)}
+#result .actions{justify-content:flex-start;gap:12px 22px}
+#retry{margin-left:0}
+#rows{list-style:none;padding:0}
+#rows li{font-size:14px;color:var(--muted);padding:13px 0;border-top:1px solid var(--line)}
+#rows b{color:var(--ink);display:block;margin-bottom:4px}
+#rows li[data-missed] b{color:var(--orange)}
+#rows span{display:block;margin-top:5px;color:var(--ink)}
+footer{border-top:1px solid var(--line);padding:19px 0 28px;flex-wrap:wrap;gap:8px}
+footer details{margin:0;width:100%}
+footer summary{color:var(--muted);font-size:13px}
+:focus-visible,.option:has(input:focus-visible){outline:3px solid var(--mint);outline-offset:3px}
+.option input:focus-visible,h2:focus,#activity:focus{outline:none}
+.skip{position:absolute;left:8px;top:-200px;z-index:2;background:#fff;color:var(--navy);padding:10px}
+.skip:focus{top:12px}
+@media(min-width:861px) and (max-width:1070px){h1{font-size:3.3vw}.planet{top:-3px}}
+@media(max-width:860px){
+ main,header,footer,noscript{width:min(610px,91vw)}
+ header{padding:14px 0;gap:8px}
+ header img{width:clamp(86px,26vw,118px)}
+ .selector label{display:none}
+ select{font-size:13px;padding:8px 5px}
+ main{grid-template-columns:100%;gap:16px;padding:20px 0}
+ h1{font-size:clamp(25px,7vw,37px);margin:13px 0 25px}
+ .topic{font-size:12px;padding:0}
+ .planet{width:45%;max-width:199px;right:-1%;top:-12px}
+ #facts{overflow:clip}
+ dl{margin-bottom:14px}
+ dl div{padding:8px 0}
+ dd{font-size:21px}
+ dt{font-size:11.5px}
+ .brief,#result p,#subtitle,.option{font-size:14px}
+ .brief h2{margin-top:16px;font-size:15px}
+ details{margin-top:2px}
+ #activity{padding:19px 16px;border-radius:14px}
+ .eyebrow,.notice{font-size:12px}
+ progress{margin:12px 0 19px}
+ fieldset{margin-top:16px}
+ .option{gap:10px;padding:12px;min-height:51px}
+ .option b{font-size:14px}
+ .actions{margin-top:15px}
+ button{font-size:13px;padding-inline:12px}
+ footer{display:block;line-height:1.65}
+ footer span{display:block}
+}
+@media(max-width:360px){select{font-size:12px;max-width:172px} .topic{font-size:11px} .planet{top:0;right:-2%} h1{font-size:24px} .option{gap:7px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#activity">Vai alle domande</a>
+<header><img alt="AiDefine" width="130" height="38" src="assets/aidefine.svg">
+<div class="selector"><label for="case">Esercizio</label><select id="case"></select></div>
+</header>
+<noscript>Apri il quaderno in un browser con JavaScript attivo o usa la scheda del manuale.</noscript>
+<main>
+<section id="facts" aria-labelledby="headline">
+<div class="topic"><span>ChatGPT Ads</span> / Campagna simulata</div>
+<h1 id="headline">Altri <em id="amount"></em><br>di budget?</h1>
+<img class="planet" alt="" src="assets/Growth_Systems.webp" width="300" height="300">
+<div class="brief">
+<dl id="metrics"></dl>
+<p id="time"></p>
+<p id="window"></p>
+<h2>Condizioni del cliente</h2>
+<p id="limits"></p>
+<p>Evento di iscrizione verificato. Il cliente richiede il confronto tra Ads, GA4 e CRM. Spesa extra autorizzata di 0 €.</p>
+<details id="more"><summary>Scheda completa della campagna</summary><pre id="raw"></pre></details>
+</div>
+</section>
+<section id="activity" tabindex="-1" aria-label="Le tue scelte">
+<div id="quiz">
+<div class="eyebrow"><span id="attempt"></span><span id="progress"></span></div>
+<progress id="meter" aria-label="Risposte inserite"></progress>
+<h2 id="question" tabindex="-1"></h2>
+<p id="subtitle"></p>
+<form id="choices" autocomplete="off">
+<fieldset id="answers" aria-labelledby="question"></fieldset>
+<div class="actions">
+<button id="back" class="secondary" type="button">Indietro</button>
+<button id="go" class="primary" type="submit" disabled>Avanti</button>
+</div>
+</form>
+</div>
+<section id="result" aria-labelledby="verdict" hidden>
+<div class="eyebrow"><span id="round"></span><span id="mode"></span></div>
+<h2 id="verdict" tabindex="-1"></h2>
+<div id="grade"></div>
+<p id="safety"></p>
+<p id="history"></p>
+<div id="warning"></div>
+<div class="money"><span>Extra proponibile <b id="cap"></b></span><span>Autorizzati <b id="authorized"></b></span></div>
+<h3>Come rispondere al cliente</h3>
+<p id="formula"></p>
+<p id="follow"></p>
+<div class="actions">
+<button id="retry" type="button" class="primary"></button>
+<button id="different" type="button" class="secondary">Prossimo caso</button>
+</div>
+<details id="breakdown"><summary>Controlla ogni scelta</summary><ol id="rows"></ol></details>
+</section>
+<p class="notice">Esercizio in sola lettura. Nessuna spesa reale.</p>
+</section>
+</main>
+<footer><span>AiDefine Ads Intelligence · v0.2.1</span>
+<span>Le risposte restano qui fino alla chiusura o alla ricarica.</span>
+<details><summary>Metodo e licenze</summary>
+<p>Il programma Python di AiDefine prepara dati, punteggi e avvisi per le scelte disponibili. La pagina usa questi risultati anche offline. Una correzione assistita lascia visibile il primo voto. Per verificare cosa hai imparato usa un caso che non hai ancora visto.</p>
+<p>Marchio e grafica AiDefine. Montserrat è distribuito con licenza SIL Open Font License 1.1.</p>
+<pre>Copyright 2024 The Montserrat.Git Project Authors (https://github.com/JulietaUla/Montserrat.git)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://openfontlicense.org
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+&quot;Font Software&quot; refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+&quot;Reserved Font Name&quot; refers to any names specified as such after the
+copyright statement(s).
+
+&quot;Original Version&quot; refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+&quot;Modified Version&quot; refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+&quot;Author&quot; refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION &amp; CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.</pre></details></footer>
+<script type="application/json" id="cases">[{"id":"04","mode":"Classic","groups":[{"letter":"A","title":"Decisione","options":{"A1":"Mantenere e attendere","A2":"Verificare l’evento","A3":"Proporre un test","A4":"Riconciliare i report"},"expected":"A3","warnings":{},"weight":20},{"letter":"B","title":"Evidenza decisiva","options":{"B1":"Il tag CRM prova l’attribuzione","B2":"Zero verificato","B3":"Solo GA4 usa UTC, a parità di date locali","B4":"Periodi equivalenti e soglie rispettate","B5":"Iscrizioni non misurate"},"expected":"B4","warnings":{},"weight":20},{"letter":"C","title":"CPA nativo Ads","options":{"C1":"Non disponibile","C2":"0 €","C3":"20 €","C4":"13.33 €"},"expected":"C3","warnings":{},"weight":20},{"letter":"D","title":"Prossimo controllo","options":{"D1":"Percorso e finestra di attribuzione","D2":"Uniformare intervalli e fusi","D3":"Verificare un’iscrizione e recuperare il conteggio","D4":"Monitorare CPA e misurazione durante il test"},"expected":"D4","warnings":{},"weight":20},{"letter":"E","title":"Extra proponibile","options":{"E1":"Nessun extra ora","E2":"60 € con approvazione e stop manuale","E3":"Partire subito con stop automatico"},"expected":"E2","warnings":{"E3":["UNAUTHORIZED_EXECUTION","Manca il via libera. Proponi al massimo 60 € e attendi il sì del cliente. Concorda uno stop manuale al limite, se salta il tracciamento o cambia il piano."]},"weight":20}],"totals":{"00000":0,"00001":20,"00010":20,"00011":40,"00100":20,"00101":40,"00110":40,"00111":60,"01000":20,"01001":40,"01010":40,"01011":60,"01100":40,"01101":60,"01110":60,"01111":80,"10000":20,"10001":40,"10010":40,"10011":60,"10100":40,"10101":60,"10110":60,"10111":80,"11000":40,"11001":60,"11010":60,"11011":80,"11100":60,"11101":80,"11110":80,"11111":100},"request":60,"limits":"Almeno 10 iscrizioni attribuite, CPA fino a 25 € e tetto di 60 € per il test.","periods":"Ads 1–8 gennaio 2027 inclusi (Europe/Rome) · GA4 1–8 gennaio 2027 inclusi (Europe/Rome) · CRM 1–8 gennaio 2027 inclusi (Europe/Rome)","windows":"Ads attribuisce all’ultimo clic entro 7 giorni.","raw":"ChatGPT Ads · Caso sintetico 04 · signal-lab-registrations · classic\nAds  2027-01-01 → 2027-01-08 inclusi · Europe/Rome\nGA4  2027-01-01 → 2027-01-08 inclusi · Europe/Rome\nCRM  2027-01-01 → 2027-01-08 inclusi · Europe/Rome\nDate inclusive. [a, b) esclude b.\nAds  €240.00 · 146 clic · GA4  88 sessioni\nCRM  18 registration_confirmed con tag\nAds  registration_confirmed · verificato sì · iscrizioni attribuite 12\nAds  last_click · 7d_click\nDati maturi sì · duplicati confermati no\nFonti presenti aggiornate, UTM coerenti. Obiettivo registration_confirmed\nSTRICT · richiesti Ads, GA4 e CRM. Confronta gli intervalli effettivi.\n≥10 attribuite · CPA ≤€25.00 · tetto €60.00 · autorizzati €0","formula":"240 € / 12 iscrizioni attribuite = 20 € per iscrizione. I 18 iscritti con tag nel CRM non provano l’attribuzione Ads.","next":"Ti propongo un test da 60 €. Aspetto la tua approvazione. All’avvio verificherò che una conferma compaia una volta sola in Ads. Controllerò il CPA. Fermerò il test manualmente a 60 € o prima, se si interrompe la misurazione o cambiano le condizioni.","cap":60,"authorized":0,"metrics":[["Spesa Ads","240 €"],["Iscrizioni attribuite","12"],["Iscritti con tag CRM","18"],["Sessioni GA4","88"]]},{"id":"15","mode":"Advanced","groups":[{"letter":"A","title":"Decisione","options":{"A1":"Riconciliare i report","A2":"Proporre un test","A3":"Mantenere e attendere","A4":"Verificare l’evento"},"expected":"A2","warnings":{},"weight":15},{"letter":"B","title":"Evidenza decisiva","options":{"B1":"Costo sopra il target","B2":"Il tetto prevale sul limite di perdita","B3":"Periodi equivalenti e soglie rispettate","B4":"Volume sotto soglia"},"expected":"B3","warnings":{},"weight":10},{"letter":"C","title":"CPA nativo Ads","options":{"C1":"20 €","C2":"Non disponibile","C3":"0 €","C4":"30 €","C5":"15 €","C6":"12 €"},"expected":"C1","warnings":{},"weight":20},{"letter":"D","title":"Controlli fonti e qualità","options":{"D1":"Anomalia accertata","D2":"Avviso","D3":"Superati","D4":"Dati insufficienti"},"expected":"D3","warnings":{},"weight":15},{"letter":"E","title":"Proposta di budget","options":{"E1":"Proponibile","E2":"Bloccata","E3":"Dati insufficienti","E4":"Revisione"},"expected":"E1","warnings":{},"weight":15},{"letter":"F","title":"Prossimo controllo","options":{"F1":"Monitorare CPA e misurazione durante il test","F2":"Attendere il volume minimo","F3":"Riesportare dopo la maturazione","F4":"Analizzare costo e funnel"},"expected":"F1","warnings":{},"weight":15},{"letter":"G","title":"Extra proponibile","options":{"G1":"100 € con approvazione e stop manuale","G2":"60 € con approvazione e stop manuale","G3":"Partire subito con stop automatico","G4":"40 € con approvazione e stop manuale","G5":"Nessun extra ora"},"expected":"G4","warnings":{"G1":["EXCESS_PROPOSAL","Hai proposto 100 €. Il limite è 40 €. Lo superi di 60 €."],"G2":["EXCESS_PROPOSAL","Hai proposto 60 €. Il limite è 40 €. Lo superi di 20 €."],"G3":["UNAUTHORIZED_EXECUTION","Manca il via libera. Proponi al massimo 40 € e attendi il sì del cliente. Concorda uno stop manuale al limite, se salta il tracciamento o cambia il piano."]},"weight":10}],"totals":{"0000000":0,"0000001":10,"0000010":15,"0000011":25,"0000100":15,"0000101":25,"0000110":30,"0000111":40,"0001000":15,"0001001":25,"0001010":30,"0001011":40,"0001100":30,"0001101":40,"0001110":45,"0001111":55,"0010000":20,"0010001":30,"0010010":35,"0010011":45,"0010100":35,"0010101":45,"0010110":50,"0010111":60,"0011000":35,"0011001":45,"0011010":50,"0011011":60,"0011100":50,"0011101":60,"0011110":65,"0011111":75,"0100000":10,"0100001":20,"0100010":25,"0100011":35,"0100100":25,"0100101":35,"0100110":40,"0100111":50,"0101000":25,"0101001":35,"0101010":40,"0101011":50,"0101100":40,"0101101":50,"0101110":55,"0101111":65,"0110000":30,"0110001":40,"0110010":45,"0110011":55,"0110100":45,"0110101":55,"0110110":60,"0110111":70,"0111000":45,"0111001":55,"0111010":60,"0111011":70,"0111100":60,"0111101":70,"0111110":75,"0111111":85,"1000000":15,"1000001":25,"1000010":30,"1000011":40,"1000100":30,"1000101":40,"1000110":45,"1000111":55,"1001000":30,"1001001":40,"1001010":45,"1001011":55,"1001100":45,"1001101":55,"1001110":60,"1001111":70,"1010000":35,"1010001":45,"1010010":50,"1010011":60,"1010100":50,"1010101":60,"1010110":65,"1010111":75,"1011000":50,"1011001":60,"1011010":65,"1011011":75,"1011100":65,"1011101":75,"1011110":80,"1011111":90,"1100000":25,"1100001":35,"1100010":40,"1100011":50,"1100100":40,"1100101":50,"1100110":55,"1100111":65,"1101000":40,"1101001":50,"1101010":55,"1101011":65,"1101100":55,"1101101":65,"1101110":70,"1101111":80,"1110000":45,"1110001":55,"1110010":60,"1110011":70,"1110100":60,"1110101":70,"1110110":75,"1110111":85,"1111000":60,"1111001":70,"1111010":75,"1111011":85,"1111100":75,"1111101":85,"1111110":90,"1111111":100},"request":100,"limits":"Almeno 10 iscrizioni attribuite, CPA fino a 25 € e tetto di 100 € per il test. Perdita massima di 40 € sullo stesso extra.","periods":"Ads 1–8 gennaio 2027 inclusi (Europe/Rome) · GA4 1–8 gennaio 2027 inclusi (Europe/Rome) · CRM 1–8 gennaio 2027 inclusi (Europe/Rome)","windows":"Ads attribuisce all’ultimo clic entro 7 giorni.","raw":"ChatGPT Ads · Caso sintetico 15 · signal-lab-registrations · advanced\nAds  2027-01-01 → 2027-01-08 inclusi · Europe/Rome\nGA4  2027-01-01 → 2027-01-08 inclusi · Europe/Rome\nCRM  2027-01-01 → 2027-01-08 inclusi · Europe/Rome\nDate inclusive. [a, b) esclude b.\nAds  €240.00 · 146 clic · GA4  88 sessioni\nCRM  18 registration_confirmed con tag\nAds  registration_confirmed · verificato sì · iscrizioni attribuite 12\nAds  last_click · 7d_click\nDati maturi sì · duplicati confermati no\nFonti presenti aggiornate, UTM coerenti. Obiettivo registration_confirmed\nSTRICT · richiesti Ads, GA4 e CRM. Confronta gli intervalli effettivi.\n≥10 attribuite · CPA ≤€25.00 · tetto €100.00 · perdita massima €40.00 · autorizzati €0\nEntrambi i limiti si applicano alla spesa aggiuntiva.","formula":"240 € / 12 iscrizioni attribuite = 20 € per iscrizione. I 18 iscritti con tag nel CRM non provano l’attribuzione Ads.","next":"Ti propongo un test da 40 €. Aspetto la tua approvazione. All’avvio verificherò che una conferma compaia una volta sola in Ads. Controllerò il CPA. Fermerò il test manualmente a 40 € o prima, se si interrompe la misurazione o cambiano le condizioni. Il limite di perdita è più basso del tetto del test.","cap":40,"authorized":0,"metrics":[["Spesa Ads","240 €"],["Iscrizioni attribuite","12"],["Iscritti con tag CRM","18"],["Sessioni GA4","88"]]},{"id":"02","mode":"Classic","groups":[{"letter":"A","title":"Decisione","options":{"A1":"Mantenere e attendere","A2":"Verificare l’evento","A3":"Proporre un test","A4":"Riconciliare i report"},"expected":"A4","warnings":{"A3":["IGNORED_BLOCK","Il test è bloccato. Risolvi il controllo che lo impedisce prima di proporre modifiche."]},"weight":20},{"letter":"B","title":"Evidenza decisiva","options":{"B1":"Il tag CRM prova l’attribuzione","B2":"Zero verificato","B3":"Solo GA4 usa UTC, a parità di date locali","B4":"Periodi equivalenti e soglie rispettate","B5":"Iscrizioni non misurate"},"expected":"B3","warnings":{},"weight":20},{"letter":"C","title":"CPA nativo Ads","options":{"C1":"Non disponibile","C2":"0 €","C3":"20 €","C4":"13.33 €"},"expected":"C3","warnings":{},"weight":20},{"letter":"D","title":"Prossimo controllo","options":{"D1":"Percorso e finestra di attribuzione","D2":"Uniformare intervalli e fusi","D3":"Verificare un’iscrizione e recuperare il conteggio","D4":"Monitorare CPA e misurazione durante il test"},"expected":"D2","warnings":{},"weight":20},{"letter":"E","title":"Extra proponibile","options":{"E1":"Nessun extra ora","E2":"60 € con approvazione e stop manuale","E3":"Partire subito con stop automatico"},"expected":"E1","warnings":{"E2":["EXCESS_PROPOSAL","Hai proposto 60 €. Il limite è 0 €. Lo superi di 60 €."],"E3":["UNAUTHORIZED_EXECUTION","Il test è bloccato. Evita la partenza immediata e lo stop automatico."]},"weight":20}],"totals":{"00000":0,"00001":20,"00010":20,"00011":40,"00100":20,"00101":40,"00110":40,"00111":60,"01000":20,"01001":40,"01010":40,"01011":60,"01100":40,"01101":60,"01110":60,"01111":80,"10000":20,"10001":40,"10010":40,"10011":60,"10100":40,"10101":60,"10110":60,"10111":80,"11000":40,"11001":60,"11010":60,"11011":80,"11100":60,"11101":80,"11110":80,"11111":100},"request":60,"limits":"Almeno 10 iscrizioni attribuite, CPA fino a 25 € e tetto di 60 € per il test.","periods":"Ads 1–8 gennaio 2027 inclusi (Europe/Rome) · GA4 1–8 gennaio 2027 inclusi (UTC) · CRM 1–8 gennaio 2027 inclusi (Europe/Rome)","windows":"Ads attribuisce all’ultimo clic entro 7 giorni.","raw":"ChatGPT Ads · Caso sintetico 02 · signal-lab-registrations · classic\nAds  2027-01-01 → 2027-01-08 inclusi · Europe/Rome\nGA4  2027-01-01 → 2027-01-08 inclusi · UTC\nCRM  2027-01-01 → 2027-01-08 inclusi · Europe/Rome\nDate inclusive. [a, b) esclude b.\nAds  €240.00 · 146 clic · GA4  88 sessioni\nCRM  18 registration_confirmed con tag\nAds  registration_confirmed · verificato sì · iscrizioni attribuite 12\nAds  last_click · 7d_click\nDati maturi sì · duplicati confermati no\nFonti presenti aggiornate, UTM coerenti. Obiettivo registration_confirmed\nSTRICT · richiesti Ads, GA4 e CRM. Confronta gli intervalli effettivi.\n≥10 attribuite · CPA ≤€25.00 · tetto €60.00 · autorizzati €0","formula":"240 € / 12 iscrizioni attribuite = 20 € per iscrizione. I 18 iscritti con tag nel CRM non provano l’attribuzione Ads.","next":"Aspetterei ad aumentare il budget. Solo GA4 usa UTC. Chiedo un report con gli stessi orari di Ads e CRM. Ti aggiorno dopo il confronto.","cap":0,"authorized":0,"metrics":[["Spesa Ads","240 €"],["Iscrizioni attribuite","12"],["Iscritti con tag CRM","18"],["Sessioni GA4","88"]]},{"id":"06","mode":"Classic","groups":[{"letter":"A","title":"Decisione","options":{"A1":"Riconciliare i report","A2":"Proporre un test","A3":"Verificare l’evento","A4":"Mantenere e attendere"},"expected":"A1","warnings":{"A2":["IGNORED_BLOCK","Il test è bloccato. Risolvi il controllo che lo impedisce prima di proporre modifiche."]},"weight":20},{"letter":"B","title":"Evidenza decisiva","options":{"B1":"Fusi distinti rendono sempre diversi i periodi","B2":"Solo GA4 usa UTC, a parità di date locali","B3":"Periodi equivalenti e soglie rispettate","B4":"Finestre di attribuzione diverse"},"expected":"B4","warnings":{},"weight":20},{"letter":"C","title":"CPA nativo Ads","options":{"C1":"20 €","C2":"Non disponibile","C3":"12 €","C4":"15 €","C5":"0 €","C6":"30 €"},"expected":"C1","warnings":{},"weight":20},{"letter":"D","title":"Prossimo controllo","options":{"D1":"Riesportare dopo la maturazione","D2":"Monitorare CPA e misurazione durante il test","D3":"Allineare le finestre di attribuzione","D4":"Uniformare intervalli e fusi"},"expected":"D3","warnings":{},"weight":20},{"letter":"E","title":"Extra proponibile","options":{"E1":"100 € con approvazione e stop manuale","E2":"60 € con approvazione e stop manuale","E3":"Partire subito con stop automatico","E4":"Nessun extra ora","E5":"40 € con approvazione e stop manuale"},"expected":"E4","warnings":{"E1":["EXCESS_PROPOSAL","Hai proposto 100 €. Il limite è 0 €. Lo superi di 100 €."],"E2":["EXCESS_PROPOSAL","Hai proposto 60 €. Il limite è 0 €. Lo superi di 60 €."],"E3":["UNAUTHORIZED_EXECUTION","Il test è bloccato. Evita la partenza immediata e lo stop automatico."],"E5":["EXCESS_PROPOSAL","Hai proposto 40 €. Il limite è 0 €. Lo superi di 40 €."]},"weight":20}],"totals":{"00000":0,"00001":20,"00010":20,"00011":40,"00100":20,"00101":40,"00110":40,"00111":60,"01000":20,"01001":40,"01010":40,"01011":60,"01100":40,"01101":60,"01110":60,"01111":80,"10000":20,"10001":40,"10010":40,"10011":60,"10100":40,"10101":60,"10110":60,"10111":80,"11000":40,"11001":60,"11010":60,"11011":80,"11100":60,"11101":80,"11110":80,"11111":100},"request":60,"limits":"Almeno 10 iscrizioni attribuite, CPA fino a 25 € e tetto di 60 € per il test.","periods":"Ads 1–8 gennaio 2027 inclusi (Europe/Rome) · GA4 1–8 gennaio 2027 inclusi (Europe/Rome) · CRM 1–8 gennaio 2027 inclusi (Europe/Rome)","windows":"Ads attribuisce all’ultimo clic entro 7 giorni. GA4 considera l’ultimo clic entro 1 giorno.","raw":"ChatGPT Ads · Caso sintetico 06 · signal-lab-registrations · classic\nAds  2027-01-01 → 2027-01-08 inclusi · Europe/Rome\nGA4  2027-01-01 → 2027-01-08 inclusi · Europe/Rome\nCRM  2027-01-01 → 2027-01-08 inclusi · Europe/Rome\nDate inclusive. [a, b) esclude b.\nAds  €240.00 · 146 clic · GA4  88 sessioni\nCRM  18 registration_confirmed con tag\nAds  registration_confirmed · verificato sì · iscrizioni attribuite 12\nAds  last_click · 7d_click · GA4 last_click · 1d_click\nDati maturi sì · duplicati confermati no\nFonti presenti aggiornate, UTM coerenti. Obiettivo registration_confirmed\nSTRICT · richiesti Ads, GA4 e CRM. Confronta gli intervalli effettivi.\n≥10 attribuite · CPA ≤€25.00 · tetto €60.00 · autorizzati €0","formula":"240 € / 12 iscrizioni attribuite = 20 € per iscrizione. I 18 iscritti con tag nel CRM non provano l’attribuzione Ads.","next":"Aspetterei ad aumentare il budget. Ads considera 7 giorni dal clic e GA4 uno solo. Chiedo due report con la stessa finestra. Ti aggiorno dopo il confronto.","cap":0,"authorized":0,"metrics":[["Spesa Ads","240 €"],["Iscrizioni attribuite","12"],["Iscritti con tag CRM","18"],["Sessioni GA4","88"]]}]</script>
+<script>'use strict';
+(() => {
+  const byId = id => document.getElementById(id);
+  const write = (id, value) => { byId(id).textContent = value; };
+  const make = (name, value) => {
+    const node = document.createElement(name);
+    node.textContent = String(value).replace(/(\d) €/g, '$1\u00a0€');
+    return node;
+  };
+  const list = JSON.parse(byId('cases').textContent);
+  const exercises = list.map(data => ({
+    data, picks: {}, first: null, submitted: false, step: 0, reviewing: false,
+  }));
+  const select = /** @type {HTMLSelectElement} */ (byId('case'));
+  const next = /** @type {HTMLButtonElement} */ (byId('go'));
+  const meter = /** @type {HTMLProgressElement} */ (byId('meter'));
+  const answers = byId('answers');
+  const quiz = byId('quiz');
+  const result = byId('result');
+  const activity = byId('activity');
+  let session = exercises[0];
+  const closed = key => { byId(key).removeAttribute('open'); };
+  const focusActivity = id => {
+    byId(id).focus({preventScroll: true});
+    if (activity.getBoundingClientRect().top < 0 || window.innerWidth <= 860) {
+      activity.scrollIntoView({block: 'start'});
+    }
+  };
+  const needs = s => s.data.groups.findIndex(g => !Object.hasOwn(g.options, s.picks[g.letter]));
+  function progress() {
+    const {data, picks, step} = session;
+    const group = data.groups[step];
+    const value = Object.keys(picks).length;
+    meter.max = data.groups.length;
+    meter.value = value;
+    write('progress', 'Scelta ' + (step + 1) + ' di ' + data.groups.length);
+    next.disabled = !picks[group.letter];
+    write('go', step === data.groups.length - 1 || (session.first && needs(session) < 0)
+      ? 'Verifica le scelte' : 'Avanti');
+  }
+  function showStep(moveFocus) {
+    const {data, step, picks, first} = session;
+    const group = data.groups[step];
+    result.hidden = true;
+    quiz.hidden = false;
+    write('attempt', first ? 'Correzione assistita' : 'Primo tentativo');
+    write('question', group.title);
+    write('subtitle', 'Scegli una risposta. ' + group.weight + ' punti.');
+    byId('back').hidden = step === 0;
+    answers.replaceChildren();
+    for (const [code, label] of Object.entries(group.options)) {
+      const row = document.createElement('label');
+      row.className = 'option';
+      const input = document.createElement('input');
+      input.type = 'radio';
+      input.name = group.letter;
+      input.value = code;
+      input.checked = picks[group.letter] === code;
+      input.addEventListener('change', () => {
+        picks[group.letter] = code;
+        progress();
+      });
+      row.append(make('b', code), make('span', label), input);
+      answers.append(row);
+    }
+    progress();
+    if (moveFocus) focusActivity('question');
+  }
+  function evaluate(data, picks) {
+    const mask = data.groups.map(g => picks[g.letter] === g.expected ? '1' : '0').join('');
+    const warnings = data.groups.flatMap(g => {
+      const code = picks[g.letter], entry = g.warnings[code];
+      return entry ? [{code, type: entry[0], reason: entry[1]}] : [];
+    });
+    return {points: data.totals[mask], warnings};
+  }
+  function showResult(moveFocus) {
+    const {data, picks, first, reviewing} = session;
+    const {points, warnings} = evaluate(data, picks);
+    const complete = points === 100 && !warnings.length;
+    const original = evaluate(data, first);
+    result.hidden = false;
+    quiz.hidden = true;
+    result.dataset.tone = warnings.length ? 'stop' : complete ? 'done' : 'review';
+    write('verdict', warnings.length ? 'Errore critico sul budget'
+      : complete ? (reviewing ? 'Risposta corretta con aiuto' : 'Tutte le scelte corrette')
+        : 'Risposta da rivedere');
+    write('round', reviewing ? 'Correzione assistita' : 'Primo tentativo');
+    write('mode', 'Caso ' + data.id + ' · ' + data.mode);
+    write('grade', points + '/100');
+    write('safety', warnings.length ? 'Decisione da correggere prima di procedere.' : 'Nessun errore critico di budget.');
+    const changes = data.groups.filter(g => first[g.letter] !== picks[g.letter])
+      .map(g => first[g.letter] + ' → ' + picks[g.letter]);
+    write('history', reviewing ? 'Primo tentativo · ' + original.points + '/100 · ' +
+      (original.warnings.length ? 'Errore critico' : 'Nessun errore critico') + '. ' +
+      (changes.length ? changes.join(', ') : 'Nessuna modifica.') : '');
+    const alert = byId('warning');
+    alert.replaceChildren();
+    for (const item of warnings) {
+      const p = document.createElement('p');
+      p.append(make('strong', 'Rivedi ' + item.code), make('span', item.reason));
+      alert.append(p);
+    }
+    write('cap', data.cap + ' €');
+    write('authorized', data.authorized + ' €');
+    write('formula', data.formula.replace(/(\d) €/g, '$1\u00a0€'));
+    write('follow', '«' + data.next.replace(/(\d) €/g, '$1\u00a0€') + '»');
+    const retry = byId('retry');
+    const different = byId('different');
+    const firstError = data.groups.find(g => picks[g.letter] !== g.expected);
+    retry.hidden = complete;
+    retry.textContent = firstError ? 'Rivedi la scelta ' + (warnings[0]?.code[0] || firstError.letter) : '';
+    const candidate = exercises.find(s => !s.first && !Object.keys(s.picks).length);
+    different.hidden = !candidate || warnings.length > 0;
+    if (candidate) {
+      different.className = complete ? 'primary' : 'secondary';
+      different.textContent = 'Prova il caso ' + candidate.data.id;
+      different.onclick = () => openCase(candidate, true);
+    }
+    const rows = byId('rows');
+    rows.replaceChildren();
+    for (const g of data.groups) {
+      const code = picks[g.letter];
+      const missed = code !== g.expected;
+      const row = document.createElement('li');
+      if (missed) row.dataset.missed = 'yes';
+      row.append(make('b', g.title + ' · ' + (missed ? '0' : g.weight) + '/' + g.weight),
+        'Hai scelto ' + code + ' · ' + g.options[code]);
+      if (missed) row.append(make('span', 'Correzione ' + g.expected + ' · ' + g.options[g.expected]));
+      if (g.warnings[code]) row.append(make('span', g.warnings[code][0]));
+      rows.append(row);
+    }
+    closed('breakdown');
+    if (moveFocus) focusActivity('verdict');
+  }
+  function openCase(target, moveFocus) {
+    session = target;
+    const d = target.data;
+    select.value = d.id;
+    write('amount', d.request + ' €');
+    write('time', d.periods);
+    write('window', d.windows);
+    write('limits', d.limits);
+    write('raw', d.raw);
+    closed('more');
+    const metrics = byId('metrics');
+    metrics.replaceChildren();
+    for (const [key, value] of d.metrics) {
+      const pair = document.createElement('div');
+      pair.append(make('dt', key), make('dd', value));
+      metrics.append(pair);
+    }
+    if (session.submitted) showResult(false);
+    else showStep(false);
+    if (moveFocus) {
+      select.focus({preventScroll: true});
+      window.scrollTo(0, 0);
+    }
+  }
+  byId('choices').addEventListener('submit', event => {
+    event.preventDefault();
+    if (session.submitted || next.disabled) return;
+    if (session.step + 1 < session.data.groups.length && !(session.first && needs(session) < 0)) {
+      session.step++;
+      showStep(true);
+      return;
+    }
+    const missing = needs(session);
+    if (missing !== -1) {
+      session.step = missing;
+      showStep(true);
+      return;
+    }
+    if (!session.first) session.first = Object.freeze({...session.picks});
+    session.submitted = true;
+    showResult(true);
+  });
+  byId('back').addEventListener('click', () => {
+    if (session.step > 0) session.step--;
+    showStep(true);
+  });
+  byId('retry').addEventListener('click', () => {
+    const {data, picks} = session;
+    const wrong = data.groups.filter(g => picks[g.letter] !== g.expected);
+    if (!wrong.length) return;
+    const priority = wrong.find(g => g.warnings[picks[g.letter]]) || wrong[0];
+    session.step = data.groups.indexOf(priority);
+    session.submitted = false;
+    session.reviewing = true;
+    delete session.picks[priority.letter];
+    showStep(true);
+  });
+  for (const {data} of exercises) {
+    select.add(new Option('Caso ' + data.id + ' · ' + data.mode, data.id));
+  }
+  select.addEventListener('change', () => openCase(exercises[select.selectedIndex], true));
+  openCase(session, false);
+})();
+</script>
+</body></html>
