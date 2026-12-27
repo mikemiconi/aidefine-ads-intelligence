@@ -1,4 +1,4 @@
-# AiDefine Ads Intelligence · v0.2.0
+# AiDefine Ads Intelligence · v0.2.1
 
 See the [current test report](../TEST_REPORT.md), [results for 16 cases](validation-matrix.md) and [migration guide](migration-v0.2.0.md). The following record describes the earlier release only.
 

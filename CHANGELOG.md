@@ -1,5 +1,13 @@
 # Change log
 
+## 0.2.1 · ChatGPT Ads training
+
+- Require a written operator handoff in guided training. Verify the proposed amount, signature, zero spend now, one registration at launch and both manual stop conditions.
+- Preserve independent first scores and show budget errors during assisted retries.
+- Label successful Porto rewrites as assisted and display the complete Python reference, including the single registration check in Ads.
+- Practice critical choices in the Italian interactive workbook and review the first attempt alongside a correction.
+- State GA4 dates, time zone and interval boundaries explicitly. Keep standalone exams free of training prompts.
+
 ## 0.2.0 · Measurement and safety in ChatGPT Ads
 
 - 16 cases in two languages, Classic and Advanced, plus separate critical-error feedback.

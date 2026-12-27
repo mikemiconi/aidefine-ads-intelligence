@@ -1,4 +1,4 @@
-# Risultati sui casi sintetici · 0.2.0
+# Risultati sui casi sintetici · 0.2.1
 
 Profilo STRICT. Gli importi sono in euro. Le decisioni attese sono fissate nel file di test esterno alla skill. Ogni riga verifica i dati economici e le risposte corrette in italiano e inglese.
 

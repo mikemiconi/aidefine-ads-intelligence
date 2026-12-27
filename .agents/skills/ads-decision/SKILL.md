@@ -13,9 +13,17 @@ For start, always end with the choice of Teach me or Test me, even if a diagnost
 
 ## Exercise routing
 
-For start, Teach me, Test me and submissions read [the lab](references/lab.md) first. **Copy the exact requested case number from the current user message.** A number next to Test me or Advanced is the case ID. Never default to 01 when a number is given. For example, “Test me 15 in modalità Advanced” means `python3 -B scripts/practice.py show 15 --mode advanced`. “Test me Advanced 14 in English” means `python3 -B scripts/practice.py show 14 --mode advanced --lang en`. These examples apply only to those exact requests. For an unspecified mode use Classic.
+Read [the lab](references/lab.md) before start, Teach me, Test me or a submission. Use two digits for case IDs, including 01. Use `python3 -B scripts/practice.py teach ID` for Teach me. It ends with a mandatory [start and stop exercise](references/handoff.md) called Porto. In the current conversation, choose exactly one route before opening any test.
+
+1. **Porto pending or RETRY** — keep the exercise open. Never open a test. Verify the complete operator message using [the Porto protocol](references/handoff.md). After a RETRY in this rehearsal, append `--assisted` to the rewrite check. On PASS, copy the entire Python output verbatim into one text block, including the assisted label when present. Wait for a separate test request.
+2. **First Test me after Porto PASS** — mandatory recheck. Copy the seven verified arguments from the successful handoff command in this conversation. Run that very command again with `--next ID --mode MODE` and the requested language. Never use `show` for this transition. Missing verified arguments, RETRY or a failed command keep the exercise open. Never infer a PASS.
+3. **Standalone Test me or subsequent new test** — use the lab's standalone command. A standalone test in a fresh conversation has no coaching or Porto requirement.
+
+**Use the case number requested in the current user message.** A number next to Test me or Advanced is the case ID. Never default to 01 when a number is given. “Test me 15 in modalità Advanced” requests ID 15, mode advanced. “Test me Advanced 14 in English” requests ID 14, mode advanced, language en. For an unspecified mode use classic.
 
 Match the returned ID and mode to the request before showing the complete card verbatim. Stop at the blank template. No sample codes, solutions or grading before every group has an explicit answer. Use the same ID and mode when grading. Report the exact score and independent critical error label together. Worked examples have no score.
+
+On an unsafe or incomplete decision follow step 4 of the lab protocol. Separate the submitted decision from the reference solution. A retry requires all codes and retains the original result with `grade --first`. Label retries as assisted. Never count them as a new independent first attempt.
 
 ## Other inputs
 

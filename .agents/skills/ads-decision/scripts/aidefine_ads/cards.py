@@ -174,10 +174,16 @@ def card(data, lang, mode):
     for k in ("Ads", "GA4", "CRM"):
         row = a if k == "Ads" else sources.get(k)
         if not row:
-            lines.append(k + "  —")
+            lines.append(
+                k + tr("  — periodo e fuso non forniti", "  — dates and time zone missing")
+            )
             continue
         lo, hi = row["period"]
-        time_range = f"[{lo}, {hi})" if row["bounds"] == "half_open" else f"{lo} → {hi}"
+        time_range = (
+            f"[{lo}, {hi}) " + tr("fine esclusa", "end excluded")
+            if row["bounds"] == "half_open"
+            else f"{lo} → {hi} " + tr("inclusi", "inclusive")
+        )
         lines.append(f"{k}  {time_range} · {row['timezone']}")
     n = a["conversions"]
     ga = sources.get("GA4", {})

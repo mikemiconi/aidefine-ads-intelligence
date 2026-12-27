@@ -8,6 +8,7 @@ from decimal import Decimal
 from pathlib import Path
 
 from build import sums
+from render_review import render as render_review
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -114,7 +115,8 @@ def exercise(items, lang):
                 else tr("Solo pagina vista", "Page view only"),
             ),
             (tr("Iscrizioni attribuite", "Attributed registrations"), "—" if n is None else n),
-            (tr("Periodo", "Period"), period),
+            (tr("Periodo Ads e CRM incluso", "Ads and CRM dates inclusive"), period),
+            (tr("Periodo GA4 incluso", "GA4 dates inclusive"), period),
             (
                 tr("Fusi orari", "Time zones"),
                 tr("Roma per tutti", "Rome for all")
@@ -134,11 +136,16 @@ def exercise(items, lang):
         )
         label = tr("Caso", "Case") + " " + str(i + 1) + " / 4"
         title = tr("Che cosa proponi al cliente?", "What would you recommend?")
+        workbook = (
+            '<p><a class="next" href="quaderno.html">Prova il caso 04 completo</a></p>'
+            if case == "verified" and lang == "it"
+            else ""
+        )
         out.append(f"""<article class="case" data-solution="{ACTIONS.index(outcome)}" aria-label="{label}" {"hidden" if i else ""}>
         <div><h3 tabindex="-1">{label}</h3><dl>{facts}</dl></div>
         <div class="decision"><h3>{title}</h3><div class="choices">{options}</div>
         <div class="feedback" aria-live="polite" aria-atomic="true"></div>
-        <template><div class="response"><strong></strong><p>{esc(answer)}</p><button class="next" type="button">{nextlabel} <span aria-hidden="true">→</span></button></div></template>
+        <template><div class="response"><strong></strong><p>{esc(answer)}</p>{workbook}<button class="next" type="button">{nextlabel} <span aria-hidden="true">→</span></button></div></template>
         </div></article>""")
     return "".join(out)
 
@@ -146,6 +153,7 @@ def exercise(items, lang):
 def render(items, outputs, version):
     files = {n[8:]: b for n, b in items.items() if n.startswith("website/assets/")}
     files[".nojekyll"] = b""
+    files["quaderno.html"] = render_review(items)
     files["LICENSE.txt"] = items["LICENSE"]
     files["NOTICE.txt"] = items["NOTICE.md"]
     for key in ("ads-decision.zip", "aidefine-ads-intelligence.zip"):

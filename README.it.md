@@ -1,8 +1,14 @@
 # AiDefine Ads Intelligence
 
+Con **Teach me**, dopo l’esempio scrivi la consegna obbligatoria di avvio e stop. Se manca un controllo, riscrivi la consegna per intero. Dopo la conferma chiedi **Test me** su un caso inedito. Per un esame diretto senza aiuti usa una nuova conversazione. [Guida e criteri](docs/lab/handoff.md).
+
 **ChatGPT Ads · Laboratorio gratuito per media buyer · Skill per Codex**
 
-[Prova quattro casi online](https://mikemiconi.github.io/aidefine-ads-intelligence/) · [Scarica la skill](https://github.com/mikemiconi/aidefine-ads-intelligence/releases/download/v0.2.0/ads-decision.zip) · [Progetto completo](https://github.com/mikemiconi/aidefine-ads-intelligence/releases/download/v0.2.0/aidefine-ads-intelligence.zip) · [Versione e impronte digitali](https://github.com/mikemiconi/aidefine-ads-intelligence/releases/tag/v0.2.0)
+**Versione 0.2.1 · Beta pubblica** · Apri il [quaderno interattivo](https://mikemiconi.github.io/aidefine-ads-intelligence/quaderno.html). Per creare una copia offline dalla cartella del progetto, esegui `python3 -B scripts/render_review.py Quaderno-interattivo.html`.
+
+Nel quaderno scegli una risposta per gruppo, poi verifica l’intera serie. Se compare un errore critico, il pulsante «Rivedi» riapre la scelta responsabile. La correzione assistita mantiene visibile il primo voto fino alla ricarica. I casi 04, 15, 02 e 06 usano le stesse regole Python della skill. La pagina non richiede un account.
+
+[Prova quattro casi online](https://mikemiconi.github.io/aidefine-ads-intelligence/) · [Scarica la skill](https://github.com/mikemiconi/aidefine-ads-intelligence/releases/download/v0.2.1/ads-decision.zip) · [Progetto completo](https://github.com/mikemiconi/aidefine-ads-intelligence/releases/download/v0.2.1/aidefine-ads-intelligence.zip) · [Versione e impronte digitali](https://github.com/mikemiconi/aidefine-ads-intelligence/releases/tag/v0.2.1)
 
 [English](README.md) · [Installazione](docs/installation.md) · [Capacità verificate](docs/capabilities.md) · [Prove eseguite](docs/test-execution.md)
 
@@ -42,14 +48,14 @@ PYTHONPATH=src python3 -B -m aidefine_ads validate /percorso/export.csv --tenant
 
 Un rapporto reale richiede un file di configurazione distinto. Consulta [schema, soglie ed esempi](docs/usage.md). Se mancano definizione, finestra, valuta, evento verificato o dati consolidati, chiarisci il perimetro. Il CRM resta separato dall’attribuzione pubblicitaria. Un costo per azione non calcolabile resta tale.
 
-## Stato della versione 0.2.0
+## Stato della versione 0.2.1
 
 - Funzionano file CSV, TSV, JSON, ZIP, XLSX con dipendenze facoltative e i quattro casi originari del Field Lab v0.3. I [report di esempio](examples/en/report.html) sono sintetici.
 - Gli adattatori delle piattaforme sono provati con risposte simulate. Serve un host autorizzato per collegare account. [Integrazioni](docs/connectors.md) · [Fonti](docs/research/platform-capabilities.md).
 - READ è la modalità iniziale. PREPARE produce una proposta. WRITE è disabilitata. Nessun invio, modifica o acquisto.
 - [Architettura](docs/architecture.md) · [Migrazione](docs/migration.md) · [Dati e diritti](docs/datasets.md) · [Licenze](docs/licences.md) · [Sviluppi](docs/roadmap.md).
 
-Questa è una versione locale di valutazione. Non dimostra efficacia didattica su persone, ritorni economici futuri o compatibilità con ogni account. AiDefine è un progetto indipendente.
+Questa è una beta a scopo didattico. Non dimostra efficacia didattica su persone, ritorni economici futuri o compatibilità con ogni account. AiDefine è un progetto indipendente.
 
 ## Licenza
 

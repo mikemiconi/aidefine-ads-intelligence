@@ -1,9 +1,10 @@
 """Run with python3 -m unittest discover -s tests -v."""
+
 import json
-from pathlib import Path
 import subprocess
 import sys
 import unittest
+from pathlib import Path
 
 from field_lab import evaluate, render
 
@@ -40,7 +41,9 @@ class LabTest(unittest.TestCase):
             with self.subTest(key=key):
                 f = fixture("verified")
                 f["ga4"]["scope"][key] = {
-                    "timezone": "UTC", "end": "2027-01-09", "campaign": "another-campaign"
+                    "timezone": "UTC",
+                    "end": "2027-01-09",
+                    "campaign": "another-campaign",
                 }[key]
                 r = evaluate(f)
                 self.assertEqual(r["action"], "investigate")
@@ -70,11 +73,19 @@ class LabTest(unittest.TestCase):
             evaluate(f)
 
     def test_cli_examples_exit_and_no_causality_claim(self):
-        for name, action in (("missing", "MEASURE FIRST"), ("verified", "BOUNDED TEST"), ("zero", "HOLD"), ("mismatch", "INVESTIGATE")):
+        for name, action in (
+            ("missing", "MEASURE FIRST"),
+            ("verified", "BOUNDED TEST"),
+            ("zero", "HOLD"),
+            ("mismatch", "INVESTIGATE"),
+        ):
             with self.subTest(name=name):
                 run = subprocess.run(
                     [sys.executable, "field_lab.py", f"fixtures/measurement_{name}.json"],
-                    cwd=ROOT, capture_output=True, text=True, check=True,
+                    cwd=ROOT,
+                    capture_output=True,
+                    text=True,
+                    check=True,
                 )
                 self.assertIn(f"Decision: {action}", run.stdout)
                 self.assertIn("Platform attribution is not incremental lift", run.stdout)
@@ -82,7 +93,9 @@ class LabTest(unittest.TestCase):
     def test_cli_bad_input(self):
         run = subprocess.run(
             [sys.executable, "field_lab.py", "fixtures/nonexistent.json"],
-            cwd=ROOT, capture_output=True, text=True,
+            cwd=ROOT,
+            capture_output=True,
+            text=True,
         )
         self.assertEqual(run.returncode, 2)
         self.assertIn("Invalid fixture:", run.stderr)

@@ -9,7 +9,7 @@ from pathlib import Path, PurePosixPath
 
 ROOT = Path(__file__).resolve().parents[1]
 LIST = "release.files"
-VERSION = "0.2.0"
+VERSION = "0.2.1"
 FORBIDDEN = {
     ".git",
     ".env",

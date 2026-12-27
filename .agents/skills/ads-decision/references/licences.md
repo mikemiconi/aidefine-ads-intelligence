@@ -1,5 +1,7 @@
 # Dependencies and credits · Dipendenze e crediti
 
+The optional Italian interactive workbook uses the Python standard library to build a standalone HTML file. The browser runs native HTML, CSS and JavaScript with no extra runtime library, storage service or network requests. Local and hosted editions use the same AiDefine assets and unmodified Montserrat WOFF2 described below. The standalone page embeds the complete SIL OFL notice under the method and licence section.
+
 These notes cover AiDefine Ads Intelligence and the preserved educational lab.
 
 AiDefine created these fictional campaigns for the lab. Michele Miconi’s book is a companion reference. The package contains no book manuscript, platform assets or advertiser reports. The notices on this page cover third-party components only.

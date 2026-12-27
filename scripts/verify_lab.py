@@ -15,6 +15,7 @@ def main():
     parser.add_argument("--markdown", action="store_true")
     args = parser.parse_args()
     import practice
+    from aidefine_ads.handoff import review
     from aidefine_ads.health import check
     from aidefine_ads.lab import analyze_case, read_case
 
@@ -27,7 +28,7 @@ def main():
 
     require(facts["ok"] and len(expected) == facts["case_count"] == 16, "doctor")
     rows = [
-        "# Risultati sui casi sintetici · 0.2.0",
+        "# Risultati sui casi sintetici · " + facts["version"],
         "",
         "Profilo STRICT. Gli importi sono in euro. Le decisioni attese sono fissate nel file di test esterno alla skill. Ogni riga verifica i dati economici e le risposte corrette in italiano e inglese.",
         "",
@@ -77,6 +78,20 @@ def main():
         picks = practice.parse_choices(expected[cid][mode].split(), "it", cid, mode)
         out = practice.feedback(cid, "it", {**picks, code[0]: code}, mode)
         require(f"{points}/100" in out and error in out, "critical " + cid)
+        retry = practice.feedback(cid, "it", picks, mode, first={**picks, code[0]: code})
+        require(
+            "Correzione assistita" in retry
+            and "100/100" in retry
+            and f"Primo tentativo · {points}/100 · {error}" in retry
+            and "autorizzati €0" in retry,
+            "assisted retry " + cid,
+        )
+    handoff = "36 0 signed once 36 manual fault".split()
+    require(review(handoff).passed, "handoff")
+    for pos in range(len(handoff)):
+        incomplete = handoff.copy()
+        incomplete[pos] = "absent"
+        require(not review(incomplete).passed, "handoff field " + str(pos))
     if args.markdown:
         print("\n".join(rows))
     else:
@@ -87,6 +102,8 @@ def main():
                     cases=len(expected),
                     mode_language_runs=64,
                     critical_checks=2,
+                    retry_checks=2,
+                    handoff_checks=8,
                     authorized_extra=0,
                 )
             )
