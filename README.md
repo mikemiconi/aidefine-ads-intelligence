@@ -2,7 +2,7 @@
 
 **Teach me** now ends with a required start and stop rehearsal. Write the operator instructions yourself, complete any correction and request **Test me** on an unseen case. A fresh chat can start directly with Test me. [Guide and review criteria](docs/lab/handoff.md).
 
-**ChatGPT Ads · Free practice for media buyers · Codex skill**
+**ChatGPT Ads · Free practice for media buyers · Codex, ChatGPT and Claude.ai**
 
 **Version 0.2.1 · Public beta** · Open the [interactive workbook in Italian](https://mikemiconi.github.io/aidefine-ads-intelligence/quaderno.html) or create a local copy with `python3 -B scripts/render_review.py Quaderno-interattivo.html`. The workbook keeps the first result visible during assisted retries and identifies the choices behind each critical warning.
 
@@ -21,11 +21,13 @@ Hold the additional €60. The CRM tag is not an attributed registration. A miss
 
 Practice with the free [Ads Field Lab](docs/lab/README.md) and [workbook](workbook/chatgpt-ads.en.pdf), or review an authorized aggregate export. Python validates observations, calculates KPIs and applies explicit decision rules. The `ads-decision` skill explains the evidence, what could change the decision and what a person needs to approve. The exercises accompany Michele Miconi’s [Italian book on ChatGPT Ads](https://www.amazon.it/dp/B0HKJSNCQY).
 
-## Three ways to start
+## Choose how to start
 
 1. **Browser.** The [interactive lesson](https://mikemiconi.github.io/aidefine-ads-intelligence/en.html) uses the four original Python verdicts. No ad account, uploads or sign-up.
 2. **Codex.** Download [the skill ZIP](https://github.com/mikemiconi/aidefine-ads-intelligence/releases/download/v0.2.1/ads-decision.zip), extract the folder into `.agents/skills/` in a new project and open that project root. Type `$ads-decision start`. Choose **Teach me** or **Test me**.
-3. **Python.** Use the steps below for the same deterministic rules. For ChatGPT, see the [workspace requirements](docs/installation.md). In a regular ChatGPT conversation choose **+ → AiDefine Ads Intelligence** by searching for AiDefine. Ask to start the lab. Confirm the installed version with `doctor`.
+3. **ChatGPT.** In a [workspace with skills enabled](docs/installation.md#chatgpt), open a regular chat, choose **+**, search for AiDefine and select **AiDefine Ads Intelligence**. Ask to start the lab and confirm the installed version with `doctor`.
+4. **[Claude.ai in a browser](docs/installation.md#claudeai-in-a-browser).** Upload [ads-decision.zip](https://github.com/mikemiconi/aidefine-ads-intelligence/releases/download/v0.2.1/ads-decision.zip) under **Plugins → Add → Upload plugin**. In a new chat, send “Start the ads-decision skill in English.” Choose `Teach me 01` for guided practice.
+5. **Python.** [Run the same decision rules locally](#run-locally).
 
 The installed skill includes **16 synthetic cases**. Classic grades five choices worth 20 points each. Advanced grades seven dimensions. C asks for native Ads CPA. A critical budget error remains visible even with a high numeric score. Free text alone receives no grade. Teach me provides an ungraded demonstration.
 

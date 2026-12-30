@@ -4,7 +4,7 @@ Con **Teach me**, dopo l’esempio scrivi la consegna obbligatoria di avvio e st
 
 ## Versione 0.2.1
 
-Scarica [la skill per ChatGPT](https://github.com/mikemiconi/aidefine-ads-intelligence/releases/download/v0.2.1/ads-decision.zip) o [il progetto per Codex](https://github.com/mikemiconi/aidefine-ads-intelligence/releases/download/v0.2.1/aidefine-ads-intelligence.zip). Per provare solo gli esercizi nel browser, apri il [quaderno interattivo](https://mikemiconi.github.io/aidefine-ads-intelligence/quaderno.html). Dopo una riscrittura corretta in Porto, il tutor mostra «Correzione assistita» e la consegna di riferimento. Prima del test successivo attende la tua richiesta.
+Scarica [la skill per ChatGPT e Claude.ai](https://github.com/mikemiconi/aidefine-ads-intelligence/releases/download/v0.2.1/ads-decision.zip) o [il progetto per Codex](https://github.com/mikemiconi/aidefine-ads-intelligence/releases/download/v0.2.1/aidefine-ads-intelligence.zip). Per provare solo gli esercizi nel browser, apri il [quaderno interattivo](https://mikemiconi.github.io/aidefine-ads-intelligence/quaderno.html). Dopo una riscrittura corretta in Porto, il tutor mostra «Correzione assistita» e la consegna di riferimento. Prima del test successivo attende la tua richiesta.
 
 In chat chiedi `Test me 04 Classic` e rispondi con cinque codici. Se vuoi riprovare, invia di nuovo tutti e cinque i codici nello stesso contesto e chiedi il confronto col primo tentativo. Non trattare una soluzione già vista come una prova indipendente.
 
@@ -43,9 +43,39 @@ Nel profilo provato il solo comando digitato nella chat temporanea non ha carica
 
 [Guida ufficiale ChatGPT](https://help.openai.com/en/articles/20001066-skills-in-chatgpt) · [Guida Codex](https://developers.openai.com/codex/skills). Verifica del 21 dicembre 2026.
 
+## Claude.ai nel browser
+
+Il laboratorio usa campagne simulate. Per il primo esercizio bastano la skill e una chat, senza account pubblicitari o dati dei clienti.
+
+1. **Controlla i permessi.** In Claude.ai verifica che siano abilitate l’esecuzione di codice, la creazione di file e le skill personali. In uno spazio aziendale può servire l’intervento di un amministratore.
+2. **Installa la skill.** Scarica [ads-decision.zip della beta 0.2.1](https://github.com/mikemiconi/aidefine-ads-intelligence/releases/download/v0.2.1/ads-decision.zip) e lascialo compresso. In [Plugin](https://claude.ai/plugins) scegli **I tuoi plugin → Aggiungi → Carica plugin** e seleziona `ads-decision.zip`. Verifica che **Ads decision** sia attiva. Se vedi ancora **Personalizza**, usa **Personalizza → Skill → + → Crea skill → Carica una skill**.
+3. **Avvia una nuova chat.** Scrivi «Avvia la skill ads-decision in italiano». Per controllare l’installazione chiedi «Dalla cartella della skill esegui `python3 -B scripts/analyze.py doctor` e mostrami il risultato». Apri l’attività di Claude e verifica l’esecuzione dello script. Per questa versione cerca `"ok": true`, `"version": "0.2.1"` e `"case_count": 16`.
+4. **Fai il primo esercizio.** Scrivi `Teach me 01`. Dopo l’esempio, spiega a un collega quando avviare e fermare il test nella simulazione Porto. Se manca un controllo, riscrivi la consegna completa. Dopo la conferma chiedi `Test me` per affrontare un caso nuovo.
+
+**Per iniziare senza aiuti**, apri un’altra chat e scrivi «Usa la skill ads-decision. Test me 01 Classic, in italiano». Scegli un codice per ciascun gruppo da A a E e invia le cinque scelte insieme. Se hai già visto il caso 01, chiedi un caso inedito.
+
+Se Claude non riesce a eseguire lo script, controlla i permessi e la skill installata oppure [prova quattro casi nel quaderno](https://mikemiconi.github.io/aidefine-ads-intelligence/quaderno.html). [Guida ufficiale di Anthropic](https://support.claude.com/en/articles/12512180-use-skills-in-claude).
+
+La prova sulla beta 0.2.1 ha coperto installazione, diagnostica, lezione guidata, esercizi e correzione su un profilo Claude.ai nel browser. Claude Code e le app native restano da verificare.
+
 ## English quick setup
 
 Extract the full development archive into a fresh directory and open its root in Codex. Alternatively extract only the skill ZIP under a fresh project's `.agents/skills`. Confirm a single `ads-decision/SKILL.md`, then select the skill and request `$ads-decision start`. The commands above run from the installed skill directory. Eligible ChatGPT workspaces can use Plugins → Skills → Add → Upload from your computer. In a regular ChatGPT chat choose **+**, search for AiDefine and select **AiDefine Ads Intelligence**. Ask for the doctor check and start the lab. Expect version `0.2.1`. In the tested account a temporary chat could not access the native package. For practice use `python3 -B scripts/practice.py show 02 --lang en` and submit all five codes with `grade 02 CODE_A CODE_B CODE_C CODE_D CODE_E --lang en` in place of `show 02 --lang en`. Replace the five placeholders with your choices. Use the local CLI if skills or execution are unavailable.
+
+### Claude.ai in a browser
+
+The lab uses simulated campaigns. You can complete the first exercise without an ad account or client data.
+
+1. **Check permissions.** Enable code execution, file creation and personal skills in Claude.ai. A workspace administrator may need to enable these features.
+2. **Install the skill.** Download [ads-decision.zip for beta 0.2.1](https://github.com/mikemiconi/aidefine-ads-intelligence/releases/download/v0.2.1/ads-decision.zip) and keep it zipped. In [Plugins](https://claude.ai/plugins), choose **Your plugins → Add → Upload plugin** and select `ads-decision.zip`. Check that **Ads decision** is enabled. If your sidebar still shows **Customize**, use **Customize → Skills → + → Create skill → Upload a skill**.
+3. **Start a new chat.** Send “Start the ads-decision skill in English.” To check the installation, ask “From the skill folder, run `python3 -B scripts/analyze.py doctor` and show me the result.” Expand Claude’s activity to confirm that the script ran. For this release, look for `"ok": true`, `"version": "0.2.1"` and `"case_count": 16`.
+4. **Try the first exercise.** Enter `Teach me 01`. After the example, write instructions for a colleague to start and stop the test in the Porto simulation. If a check is missing, rewrite the complete instructions. Once Claude confirms they are complete, request `Test me` for a new case.
+
+**To start without hints**, open a fresh chat and enter “Use the ads-decision skill. Test me 01 Classic, in English.” Choose one code per group from A to E and submit all five together. If you have already seen case 01, ask for an unseen case.
+
+If Claude cannot run the script, check permissions and the installed skill or [try four cases online](https://mikemiconi.github.io/aidefine-ads-intelligence/en.html). [Anthropic’s setup guide](https://support.claude.com/en/articles/12512180-use-skills-in-claude).
+
+The beta 0.2.1 check covered installation, diagnostics, guided practice, testing and grading on one Claude.ai browser account. Claude Code and native apps remain untested.
 
 ## Source and optional packages
 
