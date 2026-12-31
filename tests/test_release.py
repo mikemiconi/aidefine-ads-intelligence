@@ -50,6 +50,9 @@ class SiteLinks(HTMLParser):
 
 
 class Distribution(unittest.TestCase):
+    sources: dict[str, bytes]
+    runtime: dict[str, bytes]
+
     @classmethod
     def setUpClass(cls):
         cls.sources = build.verified()
@@ -131,6 +134,17 @@ class Distribution(unittest.TestCase):
             (folder / build.LIST).write_text("0" * 64 + "  link.py\n")
             with self.assertRaises(ValueError):
                 build.verified(folder, refresh=True)
+
+    def test_single_installable_skill_matches_release(self):
+        # A partial source template named SKILL.md shadows the usable package in skills.sh.
+        self.assertFalse(any(Path(p).name == "SKILL.md" for p in self.sources))
+        self.assertFalse((ROOT / "skill" / "SKILL.md").exists())
+        package = ROOT / ".agents" / "skills" / "ads-decision"
+        for path, data in self.runtime.items():
+            with self.subTest(path=path):
+                self.assertEqual((package / path).read_bytes(), data)
+        for path in ("SKILL.md", "scripts/practice.py", "scripts/aidefine_ads/cli.py"):
+            self.assertIn(path, self.runtime)
 
     def test_isolated_skill_and_legacy(self):
         with tempfile.TemporaryDirectory() as d:

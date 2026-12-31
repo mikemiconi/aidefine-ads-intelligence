@@ -75,7 +75,7 @@ def verified(root=ROOT, refresh=False):
         lines.append(digest + "  " + name)
         items[name] = body
     for name in (
-        "skill/SKILL.md",
+        "skill/SKILL.md.in",
         "skill/scripts/analyze.py",
         "field_lab.py",
         "practice.py",
@@ -97,7 +97,10 @@ def verified(root=ROOT, refresh=False):
 def skill_tree(items):
     output = {}
     for name, body in items.items():
-        if name.startswith("skill/"):
+        # Only the complete .agents package should be discoverable by skill installers.
+        if name == "skill/SKILL.md.in":
+            dest = "SKILL.md"
+        elif name.startswith("skill/"):
             dest = name[6:]
         elif name.startswith("src/aidefine_ads/") and name.endswith((".py", ".json")):
             dest = "scripts/" + name[4:]

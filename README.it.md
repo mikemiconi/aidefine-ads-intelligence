@@ -14,6 +14,19 @@ Nel quaderno scegli una risposta per gruppo, poi verifica l’intera serie. Se c
 
 **Posso investire altri 60 € su ChatGPT Ads?** Il laboratorio gratuito di AiDefine permette di esercitarsi su questa domanda. Il nuovo motore legge anche export aggregati autorizzati, controlla il perimetro di misurazione e calcola i KPI in Python. La skill `ads-decision` spiega il risultato, esplicita ciò che manca e prepara un eventuale test da sottoporre a una persona.
 
+## Installazione con skills.sh in Codex
+
+In un progetto nuovo, con Node.js, Git e Python 3.11 o successivo, esegui
+
+```sh
+npx skills add mikemiconi/aidefine-ads-intelligence --skill ads-decision -a codex
+python3 -I -B .agents/skills/ads-decision/scripts/analyze.py doctor
+```
+
+Scegli l’installazione nel progetto. Apri la cartella in una nuova sessione Codex, seleziona `$ads-decision` e chiedi `Test me 04 Classic, in italiano`. Il comando `doctor` controlla il motore offline. Per provare l’intero percorso, rispondi alle cinque domande e verifica che ricevi il punteggio.
+
+Il [client di skills.sh](https://skills.sh/docs/faq) può segnalare l’installazione per i conteggi aggregati. Per disattivare la telemetria imposta `DISABLE_TELEMETRY=1` per il comando di installazione. Il laboratorio non invia le risposte degli esercizi.
+
 ## Prima prova
 
 Per iniziare dal browser, [rispondi al cliente](https://mikemiconi.github.io/aidefine-ads-intelligence/#demo). Non servono account o file. Per provare solo la skill **in Codex**, estrai la cartella `ads-decision` in `.agents/skills/` in un nuovo progetto. All’avvio scegli **Teach me** per vedere un esempio o **Test me** per decidere in autonomia.

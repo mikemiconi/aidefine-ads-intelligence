@@ -33,6 +33,19 @@ The installed skill includes **16 synthetic cases**. Classic grades five choices
 
 [Migration guide](docs/migration-v0.2.0.md) · [Test report](TEST_REPORT.md) · [Matrix with solutions](docs/validation-matrix.md)
 
+## Install with skills.sh for Codex
+
+From a new project with Node.js, Git and Python 3.11+ available, run
+
+```sh
+npx skills add mikemiconi/aidefine-ads-intelligence --skill ads-decision -a codex
+python3 -I -B .agents/skills/ads-decision/scripts/analyze.py doctor
+```
+
+Choose project scope. Open that folder in a fresh Codex session, select `$ads-decision` and ask for `Test me 04 Classic`. The offline check verifies the bundled engine. Getting a graded exercise in Codex checks the full path.
+
+The [skills CLI](https://skills.sh/docs/faq) can report aggregate installation counts. Set `DISABLE_TELEMETRY=1` for the install command to opt out. The lab does not send exercise results.
+
 ## Run locally
 
 Open the extracted project root in Codex and ask `$ads-decision start`. The development archive includes a built skill there. From source, generate it with [the builder](docs/installation.md). For direct use on macOS or Linux, start in this directory with Python 3.11+.
