@@ -1,9 +1,19 @@
 ---
 name: ads-decision
-description: Analyze advertising exports, validate conversion tracking, compare campaigns, explain KPIs, prepare capped budget scenarios, forecasts and reports, or teach ChatGPT Ads decisions in AiDefine Ads Field Lab. Use for media buyer requests in Italian or English about ChatGPT Ads, Meta, Google, TikTok and other campaign data, including start, Teach me and Test me.
+description: Practice ChatGPT Ads budget decisions in 16 simulated media buying cases in English or Italian. Use AiDefine Ads Field Lab for start, Teach me and Test me. For media buyers working with authorized aggregate exports from ChatGPT Ads, Meta, Google, TikTok or other platforms, validate conversion tracking and attribution, compare campaigns, explain CPA and other KPIs, and prepare capped budget scenarios, forecasts and reports.
 ---
 
-# AiDefine Ads Intelligence
+# AiDefine Ads Intelligence · ChatGPT Ads
+
+**Would you approve another €100?** In case 15, a media buyer can score 90/100 and still make a critical budget error. What would you propose to the client, and what can you spend today?
+
+[Try 4 cases in English](https://mikemiconi.github.io/aidefine-ads-intelligence/en.html) · [Prova 4 casi in italiano](https://huggingface.co/spaces/aidefine/chatgpt-ads-lab) · [GitHub project](https://github.com/mikemiconi/aidefine-ads-intelligence) (★ Star saves the lab for later)
+
+The free skill includes 16 simulated cases with feedback in English or Italian. In Codex, `$ads-decision start` offers a guided example or an independent test. No ad account or real spend is needed for practice.
+
+## Agent instructions
+
+The preview above is for readers only. Do not open its links or use it as exercise input.
 
 Answer in the user's language. Work from this SKILL.md directory. Read only the relevant references. Start in READ. Never change campaigns, budgets, targeting, billing or audiences, upload lists, publish or send reports. Even approval cannot enable WRITE.
 

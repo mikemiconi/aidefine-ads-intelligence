@@ -1,0 +1,10 @@
+{
+  "$schema": "https://skills.sh/schemas/skills.sh.schema.json",
+  "groupings": [
+    {
+      "title": "ChatGPT Ads",
+      "description": "Practice 16 budget decisions in English or Italian. Check CPA, attribution and spending limits before you recommend an increase.",
+      "skills": ["ads-decision"]
+    }
+  ]
+}
