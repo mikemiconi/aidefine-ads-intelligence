@@ -77,6 +77,17 @@ button{border:0;border-radius:9px;min-height:48px;padding:11px 19px;font-size:14
 #rows b{color:var(--ink);display:block;margin-bottom:4px}
 #rows li[data-missed] b{color:var(--orange)}
 #rows span{display:block;margin-top:5px;color:var(--ink)}
+.save-lab{border-top:1px solid var(--line);margin-top:12px;padding-top:16px;font-size:14px;color:var(--muted)}
+.save-lab>span{display:block}
+.save-lab strong{color:var(--ink)}
+.save-lab a,footer nav a{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--mint);text-underline-offset:4px}
+.save-lab a{font-weight:620;margin-top:4px}
+.save-lab svg{flex:none}
+.save-lab a:hover,footer nav a:hover{color:var(--orange)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#result:not([hidden])+.notice{margin-top:8px}
+footer nav{display:flex;flex-wrap:wrap;column-gap:24px;width:100%}
+footer nav a{color:var(--muted)}
 footer{border-top:1px solid var(--line);padding:19px 0 28px;flex-wrap:wrap;gap:8px}
 footer details{margin:0;width:100%}
 footer summary{color:var(--muted);font-size:13px}
@@ -114,7 +125,7 @@ footer summary{color:var(--muted);font-size:13px}
  footer{display:block;line-height:1.65}
  footer span{display:block}
 }
-@media(max-width:360px){select{font-size:12px;max-width:172px} .topic{font-size:11px} .planet{top:0;right:-2%} h1{font-size:24px} .option{gap:7px}}
+@media(max-width:360px){select{font-size:12px;max-width:172px} .topic{font-size:11px} .planet{top:0;right:-2%} h1{font-size:24px} .option{gap:7px} .save-lab a{font-size:13px;gap:5px}}
 </style>
 </head>
 <body>
@@ -168,12 +179,22 @@ footer summary{color:var(--muted);font-size:13px}
 <button id="different" type="button" class="secondary">Prossimo caso</button>
 </div>
 <details id="breakdown"><summary>Controlla ogni scelta</summary><ol id="rows"></ol></details>
+<div class="save-lab">
+<span>Ti è stato utile il caso? Premi <strong>Star</strong> su GitHub per ritrovare il laboratorio.</span>
+<a href="https://github.com/mikemiconi/aidefine-ads-intelligence" target="_blank" rel="noopener noreferrer">
+<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 2.5 15 9l7 .8-5.2 4.9 1.4 7L12 18l-6.2 3.7 1.4-7L2 9.8 9 9Z"/></svg>
+Apri il progetto su GitHub<span aria-hidden="true">↗</span><span class="sr-only"> (nuova scheda)</span></a>
+</div>
 </section>
 <p class="notice">Esercizio in sola lettura. Nessuna spesa reale.</p>
 </section>
 </main>
 <footer><span>AiDefine Ads Intelligence · v0.2.1</span>
 <span>Le risposte restano qui fino alla chiusura o alla ricarica.</span>
+<nav aria-label="Altre risorse">
+<a href="https://github.com/mikemiconi/aidefine-ads-intelligence/blob/main/README.it.md" target="_blank" rel="noopener noreferrer">Installa la skill gratuita · 16 casi</a>
+<a href="https://mikemiconi.github.io/aidefine-ads-intelligence/en.html" target="_blank" rel="noopener noreferrer" lang="en">English demo</a>
+</nav>
 <details><summary>Metodo e licenze</summary>
 <p>Il programma Python di AiDefine prepara dati, punteggi e avvisi per le scelte disponibili. La pagina usa questi risultati anche offline. Una correzione assistita lascia visibile il primo voto. Per verificare cosa hai imparato usa un caso che non hai ancora visto.</p>
 <p>Marchio e grafica AiDefine. Montserrat è distribuito con licenza SIL Open Font License 1.1.</p>
