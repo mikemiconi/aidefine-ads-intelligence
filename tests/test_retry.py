@@ -139,6 +139,21 @@ class Workbook(unittest.TestCase):
         self.assertIn("default-src 'none'", self.page)
         self.assertIn("data:image/webp;base64,", self.page)
 
+    def test_optional_star_is_only_in_the_result(self):
+        project = 'href="https://github.com/mikemiconi/aidefine-ads-intelligence"'
+        for doc in (self.page, render_review.render(self.items).decode()):
+            with self.subTest(standalone=doc == self.page):
+                result = doc.split('<section id="result"', 1)[1].split("</section>", 1)[0]
+                self.assertIn("hidden", result.split(">", 1)[0])
+                self.assertEqual(doc.count(project), 1)
+                self.assertIn(project, result)
+                self.assertIn("Star", result)
+                self.assertLess(result.index('id="breakdown"'), result.index(project))
+                self.assertIn('target="_blank" rel="noopener noreferrer"', result)
+                self.assertNotIn("onclick=", result)
+                self.assertNotIn("sendBeacon", doc)
+                self.assertNotIn("window.open(", doc)
+
     def test_every_answer_combination(self):
         for d in self.docs:
             cid, mode = d["id"], d["mode"].lower()

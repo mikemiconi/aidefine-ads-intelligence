@@ -217,6 +217,16 @@ class Distribution(unittest.TestCase):
         self.assertIn(b"20", files["index.html"])
         self.assertFalse(any(f.endswith((".py", ".env", ".db")) for f in files))
         self.assertNotIn(b"fetch(", files["assets/site.js"])
+        self.assertIn("assets/chatgpt-ads.png", files)
+        for language in ("index.html", "en.html"):
+            cards = files[language].decode().split('<article class="case"')[1:]
+            self.assertEqual(len(cards), 4)
+            self.assertEqual(sum('class="save-lab"' in card for card in cards), 1)
+            closing = cards[-1].split("<template>")[1].split("</template>")[0]
+            self.assertIn('class="save-lab"', closing)
+            self.assertIn("Star", closing)
+            self.assertIn('href="https://github.com/mikemiconi/aidefine-ads-intelligence"', closing)
+            self.assertIn('target="_blank" rel="noopener noreferrer"', closing)
         self.assertLess(
             sum(
                 len(v)

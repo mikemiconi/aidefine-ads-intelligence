@@ -71,6 +71,8 @@ dd{margin:0;text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
 .response{padding-top:24px;font-size:15px;color:var(--muted)}
 .response strong{color:var(--text);font-size:16px}
 .response p{margin:8px 0}
+.save-lab{border-top:1px solid var(--line);font-size:14px;padding-top:8px;margin-top:12px}
+.save-lab a{min-height:44px;text-decoration:underline;text-underline-offset:4px}
 .next{padding:10px 0;color:var(--orange);font-weight:650}
 .under{font-size:14px}
 .start{padding:92px 0;border-block:1px solid var(--line);background:#09132a}

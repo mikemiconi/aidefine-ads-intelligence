@@ -1,22 +1,35 @@
-# AiDefine Ads Intelligence
+# AiDefine Ads Intelligence · ChatGPT Ads
+
+[English](README.md) · **Laboratorio gratuito per media buyer** · Beta pubblica 0.2.1
+
+**Daresti il via ad altri 100 €?** La campagna raggiunge gli obiettivi di CPA e volume. Il cliente fissa un tetto di 100 € per il test e accetta una perdita massima di 40 € sulla spesa aggiuntiva. L’extra è ancora da approvare. Quanto proponi? Quanto puoi spendere già oggi?
+
+<details>
+<summary>Verifica la tua decisione</summary>
+
+Puoi proporre fino a **40 €**. La spesa aggiuntiva autorizzata oggi è **0 €**. Se il test da 100 € non generasse alcun ritorno, supereresti di 60 € la perdita massima. Se il cliente approva 40 €, ferma il test a quella cifra o prima se si interrompe la misurazione.
+
+Il caso ti è stato utile? Premi **Star** su GitHub per ritrovare il laboratorio alla prossima revisione del budget.
+
+</details>
+
+[Apri il quaderno gratuito](https://mikemiconi.github.io/aidefine-ads-intelligence/quaderno.html) · [Prova su Hugging Face](https://huggingface.co/spaces/aidefine/chatgpt-ads-lab) · [Scarica la skill](https://github.com/mikemiconi/aidefine-ads-intelligence/releases/download/v0.2.1/ads-decision.zip)
+
+Per la sfida dei 100 € seleziona **Caso 15 · Advanced** nel menu «Esercizio». Puoi ottenere 90/100 e commettere un errore critico. Il quaderno ti mostra la scelta da rivedere e conserva il primo voto fino alla ricarica.
+
+## Come funziona
+
+La skill include **16 casi simulati di ChatGPT Ads** per Codex, ChatGPT e Claude.ai. Python calcola gli indicatori e applica i limiti concordati. Tu decidi cosa proporre al cliente, chi deve approvare la spesa e quando fermare il test. Puoi esercitarti senza account pubblicitari e senza spendere.
+
+[Codex con Skills.sh](#installazione-con-skillssh-in-codex) · [ChatGPT](docs/installation.md#chatgpt) · [Claude.ai](docs/installation.md#claudeai-nel-browser) · [Progetto completo e impronte digitali](https://github.com/mikemiconi/aidefine-ads-intelligence/releases/tag/v0.2.1)
 
 Con **Teach me**, dopo l’esempio scrivi la consegna obbligatoria di avvio e stop. Se manca un controllo, riscrivi la consegna per intero. Dopo la conferma chiedi **Test me** su un caso inedito. Per un esame diretto senza aiuti usa una nuova conversazione. [Guida e criteri](docs/lab/handoff.md).
 
-**ChatGPT Ads · Laboratorio gratuito per media buyer · Codex, ChatGPT e Claude.ai**
-
-**Versione 0.2.1 · Beta pubblica** · Apri il [quaderno interattivo](https://mikemiconi.github.io/aidefine-ads-intelligence/quaderno.html). Per creare una copia offline dalla cartella del progetto, esegui `python3 -B scripts/render_review.py Quaderno-interattivo.html`.
-
-Nel quaderno scegli una risposta per gruppo, poi verifica l’intera serie. Se compare un errore critico, il pulsante «Rivedi» riapre la scelta responsabile. La correzione assistita mantiene visibile il primo voto fino alla ricarica. I casi 04, 15, 02 e 06 usano le stesse regole Python della skill. La pagina non richiede un account.
-
-[Prova quattro casi online](https://mikemiconi.github.io/aidefine-ads-intelligence/) · [Scarica la skill](https://github.com/mikemiconi/aidefine-ads-intelligence/releases/download/v0.2.1/ads-decision.zip) · [Progetto completo](https://github.com/mikemiconi/aidefine-ads-intelligence/releases/download/v0.2.1/aidefine-ads-intelligence.zip) · [Versione e impronte digitali](https://github.com/mikemiconi/aidefine-ads-intelligence/releases/tag/v0.2.1)
-
-[English](README.md) · [Installazione](docs/installation.md) · [Capacità verificate](docs/capabilities.md) · [Prove eseguite](docs/test-execution.md)
-
-**Posso investire altri 60 € su ChatGPT Ads?** Il laboratorio gratuito di AiDefine permette di esercitarsi su questa domanda. Il nuovo motore legge anche export aggregati autorizzati, controlla il perimetro di misurazione e calcola i KPI in Python. La skill `ads-decision` spiega il risultato, esplicita ciò che manca e prepara un eventuale test da sottoporre a una persona.
+[Installazione](docs/installation.md) · [Capacità verificate](docs/capabilities.md) · [Prove eseguite](docs/test-execution.md)
 
 ## Installazione con skills.sh in Codex
 
-In un progetto nuovo, con Node.js, Git e Python 3.11 o successivo, esegui
+Apri la [scheda ads-decision](https://skills.sh/mikemiconi/aidefine-ads-intelligence/ads-decision) oppure esegui questi comandi in un nuovo progetto con Node.js, Git e Python 3.11 o successivo.
 
 ```sh
 npx skills add mikemiconi/aidefine-ads-intelligence --skill ads-decision -a codex
@@ -40,6 +53,8 @@ La skill include **16 casi sintetici**. In Classic, Test me chiede cinque scelte
 **[In Claude.ai nel browser](docs/installation.md#claudeai-nel-browser)** carica [ads-decision.zip](https://github.com/mikemiconi/aidefine-ads-intelligence/releases/download/v0.2.1/ads-decision.zip) da **Plugin → Aggiungi → Carica plugin**. In una nuova chat scrivi «Avvia la skill ads-decision in italiano». Con `Teach me 01` inizi l’esempio guidato.
 
 **In Codex**, se hai scaricato il progetto completo, estrailo in una cartella nuova. Apri **la radice del progetto** e scrivi `$ads-decision start`. Per cominciare senza installare nulla, apri il [lab italiano](docs/lab/README.it.md), il [quaderno](workbook/chatgpt-ads.it.pdf) oppure il [report dimostrativo](examples/it/report.pdf). Il laboratorio accompagna [ChatGPT Ads — Dalle conversazioni ai clienti](https://www.amazon.it/dp/B0HKJSNCQY) di Michele Miconi.
+
+Per una copia offline del quaderno, esegui `python3 -B scripts/render_review.py Quaderno-interattivo.html` nella cartella del progetto.
 
 Con Python 3.11 o superiore, dalla cartella del progetto su macOS o Linux, puoi eseguire la stessa prova direttamente.
 

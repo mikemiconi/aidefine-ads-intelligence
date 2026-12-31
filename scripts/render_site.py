@@ -141,11 +141,19 @@ def exercise(items, lang):
             if case == "verified" and lang == "it"
             else ""
         )
+        closing = ""
+        if i == len(CASES) - 1:
+            closing = (
+                '<div class="save-lab"><p>{{star}}</p>'
+                '<a class="textlink" href="https://github.com/mikemiconi/aidefine-ads-intelligence" '
+                'target="_blank" rel="noopener noreferrer">{{repository}} '
+                '<span aria-hidden="true">↗</span></a></div>'
+            )
         out.append(f"""<article class="case" data-solution="{ACTIONS.index(outcome)}" aria-label="{label}" {"hidden" if i else ""}>
         <div><h3 tabindex="-1">{label}</h3><dl>{facts}</dl></div>
         <div class="decision"><h3>{title}</h3><div class="choices">{options}</div>
         <div class="feedback" aria-live="polite" aria-atomic="true"></div>
-        <template><div class="response"><strong></strong><p>{esc(answer)}</p>{workbook}<button class="next" type="button">{nextlabel} <span aria-hidden="true">→</span></button></div></template>
+        <template><div class="response"><strong></strong><p>{esc(answer)}</p>{workbook}<button class="next" type="button">{nextlabel} <span aria-hidden="true">→</span></button>{closing}</div></template>
         </div></article>""")
     return "".join(out)
 
@@ -167,11 +175,10 @@ def render(items, outputs, version):
         ]
         index = items["website/page.html"].decode()
         words = json.loads(items["website/" + lang + ".json"])
+        index = index.replace("{{exercises}}", exercise(items, lang))
         for key, text in words.items():
             index = index.replace("{{" + key + "}}", html.escape(text))
-        index = index.replace("{{exercises}}", exercise(items, lang)).replace(
-            "{{version}}", version
-        )
+        index = index.replace("{{version}}", version)
         if "{{" in index:
             raise ValueError("Missing translation")
         files["index.html" if lang == "it" else "en.html"] = index.encode()

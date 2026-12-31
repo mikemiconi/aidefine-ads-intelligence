@@ -1,23 +1,31 @@
-# AiDefine Ads Intelligence
+# AiDefine Ads Intelligence · ChatGPT Ads
 
-**Teach me** now ends with a required start and stop rehearsal. Write the operator instructions yourself, complete any correction and request **Test me** on an unseen case. A fresh chat can start directly with Test me. [Guide and review criteria](docs/lab/handoff.md).
+[Italiano](README.it.md) · **Free practice for media buyers** · Public beta 0.2.1
 
-**ChatGPT Ads · Free practice for media buyers · Codex, ChatGPT and Claude.ai**
-
-**Version 0.2.1 · Public beta** · Open the [interactive workbook in Italian](https://mikemiconi.github.io/aidefine-ads-intelligence/quaderno.html) or create a local copy with `python3 -B scripts/render_review.py Quaderno-interattivo.html`. The workbook keeps the first result visible during assisted retries and identifies the choices behind each critical warning.
-
-[Try four decisions](https://mikemiconi.github.io/aidefine-ads-intelligence/en.html) · [Download ads-decision.zip](https://github.com/mikemiconi/aidefine-ads-intelligence/releases/download/v0.2.1/ads-decision.zip) · [Full project](https://github.com/mikemiconi/aidefine-ads-intelligence/releases/download/v0.2.1/aidefine-ads-intelligence.zip) · [Release and checksums](https://github.com/mikemiconi/aidefine-ads-intelligence/releases/tag/v0.2.1)
-
-A client spent €240 and sees 18 registrations tagged in the CRM. Ads reports page views only. Would you authorize another €60? Try the case before opening the solution.
+**Would you approve another €100?** Your campaign meets its CPA and volume targets. The client set a €100 test cap and a €40 maximum loss on the extra spend. Nothing extra has been approved. How much would you propose, and how much can you spend today?
 
 <details>
-<summary>Check the decision</summary>
+<summary>Check your decision</summary>
 
-Hold the additional €60. The CRM tag is not an attributed registration. A missing count cannot establish a zero or a CPA. Confirm one registration reaches the correct event exactly once, then retrieve the attributed total for the same reporting period.
+Propose up to **€40**. You can spend **€0** extra today. Without a guaranteed return, a €100 test could exceed the loss limit by €60. If the client approves €40, stop at that amount or sooner if tracking fails.
+
+If this helped, select **Star** on GitHub to find the lab before your next budget review.
 
 </details>
 
-[Italiano](README.it.md) · [Installation](docs/installation.md) · [Capabilities](docs/capabilities.md) · [Test evidence](docs/test-execution.md)
+[Try four cases in English](https://mikemiconi.github.io/aidefine-ads-intelligence/en.html) · [Open the Italian workbook](https://mikemiconi.github.io/aidefine-ads-intelligence/quaderno.html) · [Download the skill](https://github.com/mikemiconi/aidefine-ads-intelligence/releases/download/v0.2.1/ads-decision.zip)
+
+For the question above, select **Caso 15 · Advanced** in the Italian workbook or on [Hugging Face](https://huggingface.co/spaces/aidefine/chatgpt-ads-lab). A score of 90/100 can still flag a critical budget error. The workbook keeps your first score visible while you correct the decision.
+
+## Practice with the skill
+
+The skill includes **16 simulated ChatGPT Ads cases** for Codex, ChatGPT and Claude.ai. Python checks the calculations and the budget rules. You explain what the data supports, who must approve a test and when to stop. No ad account or real spend is needed.
+
+[Codex via Skills.sh](#install-with-skillssh-for-codex) · [ChatGPT setup](docs/installation.md#chatgpt) · [Claude.ai setup](docs/installation.md#claudeai-in-a-browser) · [Full project and checksums](https://github.com/mikemiconi/aidefine-ads-intelligence/releases/tag/v0.2.1)
+
+Choose **Teach me** for an example and a required start and stop rehearsal. Write the operator instructions yourself, complete any correction and request **Test me** on an unseen case. A fresh chat can start directly with Test me. [Guide and review criteria](docs/lab/handoff.md).
+
+[Installation](docs/installation.md) · [Capabilities](docs/capabilities.md) · [Test evidence](docs/test-execution.md)
 
 Practice with the free [Ads Field Lab](docs/lab/README.md) and [workbook](workbook/chatgpt-ads.en.pdf), or review an authorized aggregate export. Python validates observations, calculates KPIs and applies explicit decision rules. The `ads-decision` skill explains the evidence, what could change the decision and what a person needs to approve. The exercises accompany Michele Miconi’s [Italian book on ChatGPT Ads](https://www.amazon.it/dp/B0HKJSNCQY).
 
@@ -35,7 +43,7 @@ The installed skill includes **16 synthetic cases**. Classic grades five choices
 
 ## Install with skills.sh for Codex
 
-From a new project with Node.js, Git and Python 3.11+ available, run
+Open the [ads-decision listing](https://skills.sh/mikemiconi/aidefine-ads-intelligence/ads-decision) or run the following in a new project with Node.js, Git and Python 3.11+ available.
 
 ```sh
 npx skills add mikemiconi/aidefine-ads-intelligence --skill ads-decision -a codex
@@ -47,6 +55,8 @@ Choose project scope. Open that folder in a fresh Codex session, select `$ads-de
 The [skills CLI](https://skills.sh/docs/faq) can report aggregate installation counts. Set `DISABLE_TELEMETRY=1` for the install command to opt out. The lab does not send exercise results.
 
 ## Run locally
+
+To create a portable copy of the Italian workbook, run `python3 -B scripts/render_review.py Quaderno-interattivo.html` in the project root.
 
 Open the extracted project root in Codex and ask `$ads-decision start`. The development archive includes a built skill there. From source, generate it with [the builder](docs/installation.md). For direct use on macOS or Linux, start in this directory with Python 3.11+.
 

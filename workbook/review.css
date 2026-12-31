@@ -68,6 +68,17 @@ button{border:0;border-radius:9px;min-height:48px;padding:11px 19px;font-size:14
 #rows b{color:var(--ink);display:block;margin-bottom:4px}
 #rows li[data-missed] b{color:var(--orange)}
 #rows span{display:block;margin-top:5px;color:var(--ink)}
+.save-lab{border-top:1px solid var(--line);margin-top:12px;padding-top:16px;font-size:14px;color:var(--muted)}
+.save-lab>span{display:block}
+.save-lab strong{color:var(--ink)}
+.save-lab a,footer nav a{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--mint);text-underline-offset:4px}
+.save-lab a{font-weight:620;margin-top:4px}
+.save-lab svg{flex:none}
+.save-lab a:hover,footer nav a:hover{color:var(--orange)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#result:not([hidden])+.notice{margin-top:8px}
+footer nav{display:flex;flex-wrap:wrap;column-gap:24px;width:100%}
+footer nav a{color:var(--muted)}
 footer{border-top:1px solid var(--line);padding:19px 0 28px;flex-wrap:wrap;gap:8px}
 footer details{margin:0;width:100%}
 footer summary{color:var(--muted);font-size:13px}
@@ -105,4 +116,4 @@ footer summary{color:var(--muted);font-size:13px}
  footer{display:block;line-height:1.65}
  footer span{display:block}
 }
-@media(max-width:360px){select{font-size:12px;max-width:172px} .topic{font-size:11px} .planet{top:0;right:-2%} h1{font-size:24px} .option{gap:7px}}
+@media(max-width:360px){select{font-size:12px;max-width:172px} .topic{font-size:11px} .planet{top:0;right:-2%} h1{font-size:24px} .option{gap:7px} .save-lab a{font-size:13px;gap:5px}}
